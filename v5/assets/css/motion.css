@@ -1,0 +1,60 @@
+/* ============================================================
+   Motion sample page
+   ============================================================ */
+body{background:var(--bg)}
+.m-head{padding:clamp(36px,5vw,64px) 0 0}
+.m-head h1{font-size:clamp(2rem,3.4vw,3rem);margin-top:14px}
+.m-head .lead{margin-top:16px}
+
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px;
+  padding:14px;border:1px solid var(--line);background:var(--plate)}
+.controls .grp{display:flex;gap:6px;align-items:center;margin-right:8px}
+.controls .lbl{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  margin-right:4px}
+.ctl{min-height:38px;padding:0 14px;font-size:.8rem;border:1px solid var(--line);
+  background:transparent;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+.ctl.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.demo{margin-top:clamp(40px,6vw,80px);padding-top:clamp(28px,4vw,44px);border-top:1px solid var(--line)}
+.demo-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline}
+.demo-tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;color:var(--accent2)}
+.demo h2{font-size:1.5rem;margin-top:6px}
+.demo .spec{font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-top:6px}
+.demo-body{margin-top:24px}
+
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:22px;background:var(--plate);border:1px solid var(--line)}
+.card b{display:block;font-family:var(--serif);font-size:1.1rem}
+.card span{font-size:.78rem;color:var(--ink2)}
+
+.wide{overflow:hidden}
+.wide img{width:100%;aspect-ratio:21/9;object-fit:cover}
+
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.nums div{padding:22px;border:1px solid var(--line);background:var(--plate)}
+.nums b{display:block;font-family:var(--serif);font-size:clamp(1.8rem,3vw,2.6rem);line-height:1}
+.nums span{font-size:.74rem;color:var(--ink2)}
+
+.hscroll .ph{width:min(46vw,300px);border:1px solid var(--line);background:var(--plate)}
+.hscroll .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.hscroll .ph figcaption{font-size:.7rem;color:var(--ink2);padding:8px 10px}
+
+.sticky-demo{height:150vh;position:relative;background:var(--plate);border:1px solid var(--line)}
+.sticky-demo .sticky-head{padding:16px 20px;border-bottom:1px solid var(--line)}
+.sticky-demo .sticky-head b{font-family:var(--serif);font-size:1.2rem}
+.sticky-demo .fill{padding:24px 20px;display:grid;gap:14px}
+.sticky-demo .fake{height:120px;border:1px dashed var(--line);display:grid;place-items:center;
+  font-size:.72rem;color:var(--muted)}
+
+.spec-table{margin-top:clamp(40px,6vw,70px);border-top:1px solid var(--ink)}
+.spec-row{display:grid;grid-template-columns:80px 1.2fr 2fr;gap:16px;padding:14px 0;
+  border-bottom:1px solid var(--line);font-size:.84rem}
+.spec-row b{font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--accent2)}
+.spec-row code{font-family:var(--mono);font-size:.74rem;color:var(--ink2)}
+
+@media (max-width:860px){
+  .grid6{grid-template-columns:1fr 1fr}
+  .nums{grid-template-columns:1fr}
+  .spec-row{grid-template-columns:60px 1fr;gap:8px}
+  .spec-row p{grid-column:1/-1}
+}

@@ -1,0 +1,58 @@
+/* ============================================================
+   Theme B · 冷白 + 深蓝 · 实验室档案感
+   ============================================================ */
+:root{
+  --bg:#F6F8F8;
+  --bg2:#FFFFFF;
+  --plate:#FFFFFF;
+  --ink:#0B1B26;
+  --ink2:#4F6068;
+  --muted:#8C9AA1;
+  --line:rgba(11,27,38,.11);
+  --line-strong:rgba(11,27,38,.28);
+  --accent:#0B3A44;
+  --accent-dark:#062830;
+  --accent2:#2E6F74;
+  --dark:#07171F;
+  --dark-ink:#E8F1F1;
+  --r-btn:6px;
+}
+
+body{letter-spacing:.005em}
+h1,h2{letter-spacing:0}
+.hero h1{font-size:clamp(2.3rem,4.2vw,3.6rem)}
+.hero h1 em{font-style:normal;color:var(--accent)}
+
+.eyebrow{font-family:var(--mono);font-size:.66rem;letter-spacing:.22em;color:var(--accent2)}
+.eyebrow::before{width:10px;height:10px;background:var(--accent);opacity:1;border-radius:1px}
+.eyebrow .idx{font-family:var(--mono);color:var(--muted);font-size:.66rem}
+
+.hero-media{border:1px solid var(--line)}
+.hero-media::before{content:"FIG. 01 — SMT NANOSCALE ACTIVE PEPTIDE";position:absolute;z-index:2;
+  top:0;left:0;right:0;padding:8px 12px;font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;
+  color:var(--ink2);background:rgba(255,255,255,.86);border-bottom:1px solid var(--line)}
+.hero-media figcaption{font-family:var(--mono);font-size:.62rem;letter-spacing:.12em}
+
+.stats{border-top:1px solid var(--ink);margin-top:clamp(34px,5vw,56px)}
+.stat{padding:18px 18px 0}
+.stat b{font-family:var(--mono);font-size:clamp(1.5rem,2.4vw,2.1rem);letter-spacing:-.01em}
+.stat span{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted)}
+
+.usage-list{border-top:1px solid var(--ink)}
+.usage-row{grid-template-columns:100px 1.15fr 1fr;border-bottom:1px solid var(--line)}
+.usage-row time{font-family:var(--mono);font-size:1.05rem;letter-spacing:.04em;color:var(--ink)}
+.usage-row h3 small{font-family:var(--mono);letter-spacing:.16em;color:var(--muted)}
+
+.tier{border-radius:0;padding:22px;position:relative}
+.tier-hot{border-top:3px solid var(--accent)}
+.tier-hot::before{content:"MOST CHOSEN";position:absolute;top:10px;right:12px;
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;color:var(--accent2)}
+.tier h3{font-family:var(--sans);font-size:.95rem;font-weight:600;letter-spacing:.02em}
+.tier .price{font-family:var(--mono);font-size:2rem}
+.tier .price em{font-family:var(--mono);font-size:.34em}
+.tier .desc{font-size:.8rem}
+
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-dark)}
+.foot{background:var(--dark)}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SMT · 动效样张 Motion Spec</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="../assets/css/base.css">
+<link rel="stylesheet" href="../assets/css/theme-a.css">
+<link rel="stylesheet" href="../assets/css/motion.css">
+<script>document.documentElement.classList.add('js-motion');</script>
+</head>
+<body class="theme-a">
+
+<header class="top">
+  <div class="wrap top-in">
+    <div class="brand">SMT<small>SINGAPORE</small></div>
+    <div class="meta">Motion spec · v5</div>
+    <a class="btn btn-wa" href="https://wa.me/6500000000" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="m-head">
+    <div class="eyebrow"><span class="idx">00</span> Motion</div>
+    <h1>全站只有 5 种动效</h1>
+    <p class="lead">这一页就是最终参数。在这里调好，A / B 两版和三屏页面全部自动跟随，不再逐个板块改。</p>
+
+    <div class="controls">
+      <div class="grp">
+        <span class="lbl">速度</span>
+        <button class="ctl" data-speed="0.7">0.7×</button>
+        <button class="ctl on" data-speed="1">1×</button>
+        <button class="ctl" data-speed="1.3">1.3×</button>
+      </div>
+      <div class="grp">
+        <span class="lbl">动效</span>
+        <button class="ctl" id="toggle-motion">减弱动效：关</button>
+      </div>
+      <button class="ctl" id="replay">重播当前屏</button>
+    </div>
+  </section>
+
+  <!-- M1 -->
+  <section class="demo">
+    <div class="demo-head">
+      <span class="demo-tag">M1</span>
+      <h2>渐显上移</h2>
+    </div>
+    <p class="spec">opacity 0→1 · translateY 10px→0 · 600ms · stagger 70ms · 只播一次</p>
+    <div class="demo-body grid6">
+      <div class="card m-reveal"><b>一</b><span>进入视口后淡入</span></div>
+      <div class="card m-reveal" style="--i:1"><b>二</b><span>每项延迟 70ms</span></div>
+      <div class="card m-reveal" style="--i:2"><b>三</b><span>只播一次</span></div>
+      <div class="card m-reveal" style="--i:3"><b>四</b><span>不循环</span></div>
+      <div class="card m-reveal" style="--i:4"><b>五</b><span>位移仅 10px</span></div>
+      <div class="card m-reveal" style="--i:5"><b>六</b><span>参数在 motion.js</span></div>
+    </div>
+  </section>
+
+  <!-- M2 -->
+  <section class="demo">
+    <div class="demo-head">
+      <span class="demo-tag">M2</span>
+      <h2>图片缓推</h2>
+    </div>
+    <p class="spec">scale 1.04→1.00 · 1200ms · 仅桌面 ≥1024 · 手机上直接显示</p>
+    <div class="demo-body wide m-zoom">
+      <img src="../assets/img/lab-clean.webp" alt="实验室" loading="lazy">
+    </div>
+  </section>
+
+  <!-- M3 -->
+  <section class="demo">
+    <div class="demo-head">
+      <span class="demo-tag">M3</span>
+      <h2>数字滚动</h2>
+    </div>
+    <p class="spec">900ms · easeOutCubic · 进入视口播一次 · 千分位自动加逗号</p>
+    <div class="demo-body nums">
+      <div class="m-reveal"><b data-count="7212">7,212</b><span>条肽</span></div>
+      <div class="m-reveal" style="--i:1"><b data-count="90.5" data-decimals="1" data-suffix="%">90.5%</b><span>≤1000 Da</span></div>
+      <div class="m-reveal" style="--i:2"><b data-count="33">33</b><span>道工序</span></div>
+    </div>
+  </section>
+
+  <!-- M4 -->
+  <section class="demo">
+    <div class="demo-head">
+      <span class="demo-tag">M4</span>
+      <h2>横向滑动带</h2>
+    </div>
+    <p class="spec">CSS scroll-snap + 指针拖拽 · 无第三方库 · 手机上原生滑动</p>
+    <div class="demo-body hscroll">
+      <figure class="ph"><img src="../assets/img/vial-table.webp" alt="" loading="lazy"><figcaption>清晨 · 一支</figcaption></figure>
+      <figure class="ph"><img src="../assets/img/powder.webp" alt="" loading="lazy"><figcaption>粉末 · 调开</figcaption></figure>
+      <figure class="ph"><img src="../assets/img/giftbox.webp" alt="" loading="lazy"><figcaption>礼盒 · 三十支</figcaption></figure>
+      <figure class="ph"><img src="../assets/img/vial-box.webp" alt="" loading="lazy"><figcaption>独立小瓶</figcaption></figure>
+      <figure class="ph"><img src="../assets/img/life-home.webp" alt="" loading="lazy"><figcaption>家中日常</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- M5 -->
+  <section class="demo">
+    <div class="demo-head">
+      <span class="demo-tag">M5</span>
+      <h2>章节标题钉住</h2>
+    </div>
+    <p class="spec">position:sticky + 1px 进度线 · 进度由滚动位置驱动 · 不用 GSAP 也可以</p>
+    <div class="demo-body">
+      <div class="sticky-demo" data-sticky>
+        <div class="sticky-head">
+          <b>07 · 证据与价格</b>
+          <div class="sticky-progress"><i></i></div>
+        </div>
+        <div class="fill">
+          <div class="fake">滚动观察标题与进度线</div>
+          <div class="fake">内容继续向下</div>
+          <div class="fake">标题保持钉住</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- spec -->
+  <section class="spec-table">
+    <div class="spec-row"><b>M1</b><code>--m-reveal: 600ms</code><p>渐显上移，stagger 70ms，只播一次。文本与小图默认用它。</p></div>
+    <div class="spec-row"><b>M2</b><code>--m-zoom: 1200ms</code><p>图片 1.04→1.00，仅桌面；手机不缩放，避免卡顿。</p></div>
+    <div class="spec-row"><b>M3</b><code>countDuration: 900</code><p>数字滚动，easeOutCubic，进入视口播一次。</p></div>
+    <div class="spec-row"><b>M4</b><code>scroll-snap + drag</code><p>横向带，原生滚动 + 指针拖拽，无库。</p></div>
+    <div class="spec-row"><b>M5</b><code>position: sticky</code><p>标题钉住 + 1px 进度线，随滚动推进。</p></div>
+    <div class="spec-row"><b>全局</b><code>--m-speed</code><p>0.7 / 1 / 1.3 三档，只影响时长，不影响位移与曲线。减弱动效时全部静止。</p></div>
+  </section>
+
+  <p class="tiny" style="margin:30px 0 0">说明：以上参数即最终规格。确认后，页面里除这 5 种之外不会再出现别的动效。</p>
+</main>
+
+<nav class="switcher" aria-label="设计稿切换">
+  <span>REVIEW</span>
+  <a href="../a/">A 暖纸</a>
+  <a href="../b/">B 冷白</a>
+  <a class="on" href="./">动效样张</a>
+</nav>
+
+<script src="../assets/js/motion.js"></script>
+<script>
+(function () {
+  var speedBtns = document.querySelectorAll('[data-speed]');
+  speedBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      speedBtns.forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      window.SMTMotion.setSpeed(parseFloat(b.getAttribute('data-speed')));
+    });
+  });
+
+  var motionBtn = document.getElementById('toggle-motion');
+  var off = false;
+  motionBtn.addEventListener('click', function () {
+    off = !off;
+    document.documentElement.classList.toggle('no-motion', off);
+    motionBtn.classList.toggle('on', off);
+    motionBtn.textContent = '减弱动效：' + (off ? '开' : '关');
+  });
+
+  document.getElementById('replay').addEventListener('click', function () {
+    window.SMTMotion.replay();
+  });
+})();
+</script>
+</body>
+</html>

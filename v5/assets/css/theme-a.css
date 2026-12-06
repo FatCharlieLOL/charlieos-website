@@ -1,0 +1,49 @@
+/* ============================================================
+   Theme A · 暖纸 + 深海 · 杂志感
+   ============================================================ */
+:root{
+  --bg:#F5EFE2;
+  --bg2:#E9DFCB;
+  --plate:#FBF7EE;
+  --ink:#12262C;
+  --ink2:#55666A;
+  --muted:#8D989B;
+  --line:rgba(18,38,44,.14);
+  --line-strong:rgba(18,38,44,.34);
+  --accent:#0E3A44;
+  --accent-dark:#08272E;
+  --accent2:#B08A52;
+  --dark:#061A22;
+  --dark-ink:#EDF5F2;
+  --r-btn:999px;
+}
+
+body{letter-spacing:.01em}
+.hero h1{line-height:1.1}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero h1::after{content:"";display:block;width:72px;height:1px;background:var(--accent2);
+  margin-top:26px;opacity:.8}
+.hero .lead b{color:var(--ink);font-weight:600}
+
+.hero-media{border:1px solid var(--line);box-shadow:0 30px 70px rgba(18,38,44,.10)}
+.hero-media figcaption{font-family:var(--serif);font-size:.9rem;letter-spacing:.02em}
+
+.sec-head{max-width:44em}
+.sec-head h2{margin-top:14px}
+.sec-head .lead{margin-top:16px}
+.eyebrow .idx{color:var(--accent2);font-size:.95rem;letter-spacing:.04em;margin-right:2px}
+
+.stat b{color:var(--accent)}
+.stat span{font-size:.8rem}
+
+.usage-row time{color:var(--accent)}
+.usage-thumb{border:1px solid var(--line)}
+
+.tier{position:relative;transition:border-color .25s,transform .25s}
+.tier:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.tier-hot{background:var(--bg)}
+.tier-hot::before{content:"最多人选";position:absolute;top:-11px;left:18px;
+  font-size:.64rem;letter-spacing:.18em;color:var(--bg);background:var(--accent);
+  padding:4px 10px;border-radius:999px}
+
+.foot .brand small{color:rgba(232,241,241,.5)}

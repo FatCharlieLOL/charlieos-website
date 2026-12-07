@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SMT · 40+ 保健品网站风格图鉴</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+  :root{
+    --paper:#F5EFE2; --paper2:#FBF7EE; --ink:#12262C; --ink2:#55666A; --muted:#8D989B;
+    --line:rgba(18,38,44,.14); --accent:#0E3A44; --gold:#B08A52;
+    --serif:'Cormorant Garamond','Noto Serif SC',Georgia,serif;
+    --sans:'Noto Sans SC',-apple-system,'Microsoft YaHei',sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+    font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0;line-height:1.2}
+  p{margin:0}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1120px,92vw);margin:0 auto}
+  .top{padding:26px 0;border-bottom:1px solid var(--line);display:flex;
+    justify-content:space-between;align-items:center;gap:16px}
+  .brand{font-family:var(--serif);letter-spacing:.3em;font-size:1.1rem}
+  .top .meta{font-size:.7rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+
+  header.hero{padding:clamp(44px,6vw,84px) 0 clamp(28px,4vw,48px)}
+  .eyebrow{font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  h1{font-size:clamp(2.1rem,4.2vw,3.4rem);margin-top:16px}
+  .lead{margin-top:20px;font-size:1.02rem;color:var(--ink2);max-width:44em;line-height:1.95}
+
+  .conclusions{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+  .cc{background:var(--paper2);border:1px solid var(--line);padding:20px 22px}
+  .cc b{display:block;font-size:.95rem}
+  .cc span{display:block;margin-top:6px;font-size:.84rem;color:var(--ink2);line-height:1.8}
+  .cc em{font-style:normal;font-family:var(--serif);font-size:1.3rem;color:var(--gold);margin-right:8px}
+
+  section.family{padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
+  .fam-head{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+  .fam-head h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+  .fam-head span{font-size:.72rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .fam-desc{margin-top:12px;color:var(--ink2);max-width:46em;font-size:.92rem}
+
+  .site{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(18px,3vw,36px);
+    margin-top:34px;align-items:start}
+  .shot{border:1px solid var(--line);background:var(--paper2);overflow:hidden}
+  .shot img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .shot figcaption{font-size:.7rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:10px}
+  .shot figcaption a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
+  .analysis h3{font-size:1.22rem}
+  .analysis h3 small{display:block;font-family:var(--sans);font-size:.66rem;letter-spacing:.18em;
+    color:var(--muted);text-transform:uppercase;margin-bottom:6px}
+  dl{margin:14px 0 0;display:grid;gap:8px}
+  dt{font-size:.72rem;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+  dd{margin:0;font-size:.86rem;color:var(--ink2);line-height:1.75}
+  .steal{margin-top:14px;padding:12px 14px;border-left:2px solid var(--gold);
+    background:rgba(176,138,82,.08);font-size:.84rem;color:var(--ink2)}
+  .steal b{color:var(--ink);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
+    display:block;margin-bottom:4px}
+
+  table{width:100%;border-collapse:collapse;margin-top:26px;font-size:.8rem}
+  th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);
+    font-weight:500;border-bottom:1px solid var(--ink)}
+  td b{font-weight:600}
+  .tag{display:inline-block;font-size:.64rem;padding:2px 8px;border:1px solid var(--line);
+    border-radius:999px;color:var(--ink2);margin-right:4px;white-space:nowrap}
+  .tag.no{border-color:rgba(180,60,40,.4);color:#8C3A28}
+
+  .decisions{padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--line)}
+  .dec{display:grid;grid-template-columns:36px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .dec .n{font-family:var(--serif);font-size:1.2rem;color:var(--gold)}
+  .dec b{font-size:.95rem}
+  .dec p{margin-top:4px;font-size:.85rem;color:var(--ink2)}
+
+  .notes{margin-top:30px;padding:18px 20px;background:var(--paper2);border:1px solid var(--line);
+    font-size:.8rem;color:var(--ink2);line-height:1.85}
+  .notes b{color:var(--ink)}
+
+  .foot{margin-top:40px;padding:24px 0 60px;border-top:1px solid var(--line);
+    font-size:.72rem;color:var(--muted)}
+
+  @media (max-width:900px){
+    .conclusions{grid-template-columns:1fr}
+    .site{grid-template-columns:1fr}
+    table{font-size:.74rem}
+    th,td{padding:10px 6px}
+  }
+</style>
+</head>
+<body>
+
+<div class="top wrap">
+  <div class="brand">SMT<small style="display:block;font-family:var(--sans);font-size:.5rem;letter-spacing:.3em;color:var(--gold);margin-top:3px">SINGAPORE</small></div>
+  <div class="meta">Reference atlas · 2026-12-07</div>
+</div>
+
+<header class="hero wrap">
+  <div class="eyebrow">Style Research</div>
+  <h1>40+ 保健品网站，好看的都是怎么做的</h1>
+  <p class="lead">
+    采集方式：2026-12-07，用本机浏览器以 1440×900 桌面首屏截图，逐个站点人工拆解（配色 / 字体 / 摄影 / 版式 / 信任 / 动效）。
+    选站标准：主打 30–55 岁、客单价中高、以「成分与证据」而非「折扣」为核心的国际与亚洲保健品品牌。
+  </p>
+
+  <div class="conclusions">
+    <div class="cc"><b><em>01</em>越贵越安静</b><span>Ritual、Elysium、Thorne 三类高价品牌的共同点：首屏只有一句话、一个按钮、一张图，没有任何徽章堆叠。</span></div>
+    <div class="cc"><b><em>02</em>证据放在导航里</b><span>Ritual 的 Our Standards、Elysium 的 Science 都是一级导航——把「可查证」当成一个栏目，而不是一段文案。</span></div>
+    <div class="cc"><b><em>03</em>用真实的脸，不用 3D</b><span>Thorne 用半张真实人脸承担首屏情绪，Elysium 用「粉末倒进水里」的瞬间；3D 渲染只出现在更年轻的 Heights。</span></div>
+    <div class="cc"><b><em>04</em>字号就是年龄友好度</b><span>面向 40+ 的站点，首屏标题都在 48–64px、正文 16–18px；面向 25 岁的 HUM 反而用发光粗体和折扣条。</span></div>
+  </div>
+</header>
+
+<!-- family 1 -->
+<section class="family wrap">
+  <div class="fam-head"><h2>一 · 编辑式优雅</h2><span>Editorial Calm</span></div>
+  <p class="fam-desc">把保健品当杂志专题拍：大标题、留白、克制配色，产品只是画面的一部分。最接近我们 A 版的方向。</p>
+
+  <article class="site">
+    <figure class="shot">
+      <img src="shots/ritual.webp" alt="Ritual 首页">
+      <figcaption><span>ritual.com · 首屏</span><a href="https://ritual.com/" target="_blank" rel="noopener">访问</a></figcaption>
+    </figure>
+    <div class="analysis">
+      <h3><small>Reference 01</small>Ritual</h3>
+      <dl>
+        <div><dt>色彩</dt><dd>深靛蓝字 + 高饱和天蓝摄影底 + 纯白；几乎没有第三种颜色。</dd></div>
+        <div><dt>字体</dt><dd>衬线大标（约 52px，两行），正文无衬线；标题中一个词用<em>斜体</em>做重音。</dd></div>
+        <div><dt>摄影</dt><dd>手举产品贴近脸部的大特写，敢裁切；人物皮肤真实、不磨皮。</dd></div>
+        <div><dt>版式</dt><dd>左图右文 55/45，导航只有 Menu / Our Standards 两项。</dd></div>
+        <div><dt>信任</dt><dd>把「Our Standards（我们的标准）」放进一级导航，透明即卖点。</dd></div>
+      </dl>
+      <div class="steal"><b>可以借鉴</b>标题里用一个斜体或换色的词做重音；给「检测与标准」一个一级入口。</div>
+    </div>
+  </article>
+
+  <article class="site">
+    <figure class="shot">
+      <img src="shots/elysium.webp" alt="Elysium 首页">
+      <figcaption><span>elysiumhealth.com · 首屏</span><a href="https://www.elysiumhealth.com/" target="_blank" rel="noopener">访问</a></figcaption>
+    </figure>
+    <div class="analysis">
+      <h3><small>Reference 02</small>Elysium Health</h3>
+      <dl>
+        <div><dt>色彩</dt><dd>米白 #F4F3F0 + 深海军蓝；整页唯一亮色来自产品本身的红。</dd></div>
+        <div><dt>字体</dt><dd>无衬线大标 + 一个斜体下划线词（longevity）；正文小而密，像论文摘要。</dd></div>
+        <div><dt>摄影</dt><dd>「正在被使用」的瞬间：一只手把粉末倒进玻璃杯，浅景深白背景。</dd></div>
+        <div><dt>版式</dt><dd>左文右图，图下一条媒体 logo 带（TIME / VOGUE / WIRED…）。</dd></div>
+        <div><dt>信任</dt><dd>媒体背书 + Science 一级导航 + Register Index（成分索引）。</dd></div>
+      </dl>
+      <div class="steal"><b>可以借鉴</b>产品使用瞬间图 + 一条「被谁报道过」的 logo 带，比堆证书更轻。</div>
+    </div>
+  </article>
+</section>
+
+<!-- family 2 -->
+<section class="family wrap">
+  <div class="fam-head"><h2>二 · 临床真实</h2><span>Clinical Realism</span></div>
+  <p class="fam-desc">不用图表证明专业，用一张真实的、带毛孔的脸。适合「信任比漂亮更重要」的品类。</p>
+
+  <article class="site">
+    <figure class="shot">
+      <img src="shots/thorne.webp" alt="Thorne 首页">
+      <figcaption><span>thorne.com · 首屏</span><a href="https://www.thorne.com/" target="_blank" rel="noopener">访问</a></figcaption>
+    </figure>
+    <div class="analysis">
+      <h3><small>Reference 03</small>Thorne</h3>
+      <dl>
+        <div><dt>色彩</dt><dd>全幅人像压图，白字压左下；导航纯白、黑色 logo。</dd></div>
+        <div><dt>字体</dt><dd>超大无衬线粗体（约 64px），左对齐，两行断句。</dd></div>
+        <div><dt>摄影</dt><dd>极近人像（半张脸），真实皮肤纹理与阴影，完全不修图。</dd></div>
+        <div><dt>版式</dt><dd>单图 + 左下三行文案 + 一个白底黑字方块按钮；顶部一条细通知。</dd></div>
+        <div><dt>信任</dt><dd>专业感来自「真实」而不是「科技感」；FSA/HSA 支付提示。</dd></div>
+      </dl>
+      <div class="steal"><b>可以借鉴</b>首屏敢用一张真实的脸；主按钮做成白底黑字方块，比圆角更「医疗」。</div>
+    </div>
+  </article>
+</section>
+
+<!-- family 3 -->
+<section class="family wrap">
+  <div class="fam-head"><h2>三 · 科学能量 / 年轻化</h2><span>Science Energy</span></div>
+  <p class="fam-desc">更强的视觉冲击力，但观众更年轻。对 40+ 来说，借「结构」不借「刺激」。</p>
+
+  <article class="site">
+    <figure class="shot">
+      <img src="shots/timeline.webp" alt="Timeline 首页">
+      <figcaption><span>timeline.com · 首屏</span><a href="https://www.timeline.com/" target="_blank" rel="noopener">访问</a></figcaption>
+    </figure>
+    <div class="analysis">
+      <h3><small>Reference 04</small>Timeline</h3>
+      <dl>
+        <div><dt>色彩</dt><dd>深灰底 + 高饱和红（线粒体隐喻）+ 黑色导航，冲击力强。</dd></div>
+        <div><dt>字体</dt><dd>粗无衬线标题；小号大写间距标签（POWERED BY mitopure）。</dd></div>
+        <div><dt>摄影</dt><dd>3D 微距渲染，抽象生物形态，不是真实照片。</dd></div>
+        <div><dt>版式</dt><dd>全幅 + 左下文案 + 白底方块按钮。</dd></div>
+        <div><dt>信任</dt><dd>「clinically proven」+ Science 导航。</dd></div>
+      </dl>
+      <div class="steal"><b>可以借鉴</b>只借「科学叙事」的结构（标签 + 一句机制 + 一个证据入口）；红色刺激感不要。</div>
+    </div>
+  </article>
+
+  <article class="site">
+    <figure class="shot">
+      <img src="shots/heights.webp" alt="Heights 首页">
+      <figcaption><span>heights.com · 首屏</span><a href="https://www.heights.com/" target="_blank" rel="noopener">访问</a></figcaption>
+    </figure>
+    <div class="analysis">
+      <h3><small>Reference 05</small>Heights</h3>
+      <dl>
+        <div><dt>色彩</dt><dd>天空蓝 + 白 + 深蓝，清爽但偏「年轻消费品牌」。</dd></div>
+        <div><dt>字体</dt><dd>几何粗体，字距紧，标题 56px 左右。</dd></div>
+        <div><dt>摄影</dt><dd>3D 产品渲染 + 云朵布景，全合成，无真人。</dd></div>
+        <div><dt>版式</dt><dd>左文案右产品，底部媒体 logo 与评分。</dd></div>
+        <div><dt>信任</dt><dd>「4.8/5 · 14,000+ reviews」直接压在标题上方。</dd></div>
+      </dl>
+      <div class="steal"><b>可以借鉴</b>评分与评价数量前置、紧贴主标题；3D 渲染对 40+ 偏轻，不建议。</div>
+    </div>
+  </article>
+</section>
+
+<!-- family 4 -->
+<section class="family wrap">
+  <div class="fam-head"><h2>四 · 两个反面参照</h2><span>What to avoid</span></div>
+  <p class="fam-desc">这两个都很有效，但服务的是另一群人——一个追大众权威，一个追年轻潮流。</p>
+
+  <article class="site">
+    <figure class="shot">
+      <img src="shots/byhealth.webp" alt="汤臣倍健首页">
+      <figcaption><span>by-health.com · 首屏</span><a href="https://www.by-health.com/" target="_blank" rel="noopener">访问</a></figcaption>
+    </figure>
+    <div class="analysis">
+      <h3><small>Reference 06</small>汤臣倍健</h3>
+      <dl>
+        <div><dt>色彩</dt><dd>白 + 灰黑 + 品牌红；双色口号（灰 / 红）切割标题。</dd></div>
+        <div><dt>字体</dt><dd>超大中文黑体（约 96px），压在人物两侧。</dd></div>
+        <div><dt>摄影</dt><dd>代言人正面半身 + 产品全家福，均棚拍。</dd></div>
+        <div><dt>版式</dt><dd>居中构图、信息密度极高，底部整屏合规小字。</dd></div>
+        <div><dt>信任</dt><dd>代言人 + 品牌规模 + 蓝帽标识。</dd></div>
+      </dl>
+      <div class="steal"><b>可以借鉴</b>中文大字的「分量感」、合规小字压在最底部的位置；双色口号不要。</div>
+    </div>
+  </article>
+
+  <article class="site">
+    <figure class="shot">
+      <img src="shots/hum.webp" alt="HUM Nutrition 首页">
+      <figcaption><span>humnutrition.com · 首屏</span><a href="https://www.humnutrition.com/" target="_blank" rel="noopener">访问</a></figcaption>
+    </figure>
+    <div class="analysis">
+      <h3><small>Reference 07</small>HUM Nutrition</h3>
+      <dl>
+        <div><dt>色彩</dt><dd>黑 + 霓虹红渐变 + 亮蓝标签条，高饱和、强对比。</dd></div>
+        <div><dt>字体</dt><dd>超粗大写 + 发光描边，字距紧。</dd></div>
+        <div><dt>摄影</dt><dd>产品单瓶特写 + 光晕，近乎广告海报。</dd></div>
+        <div><dt>版式</dt><dd>左标题右产品，顶部常驻折扣按钮（BUILD ROUTINE +30% OFF）。</dd></div>
+        <div><dt>信任</dt><dd>「>99% purity」徽章 + Clinically Tested 标签。</dd></div>
+      </dl>
+      <div class="steal"><b>可以借鉴</b>卖点做成「徽章」而非长句；霓虹、发光、折扣条会让 40+ 觉得「这是给我女儿买的」。</div>
+    </div>
+  </article>
+</section>
+
+<!-- table -->
+<section class="family wrap">
+  <div class="fam-head"><h2>横向对比</h2><span>Side by side</span></div>
+  <table>
+    <thead><tr><th>站点</th><th>客群</th><th>首屏结构</th><th>标题字号</th><th>色彩策略</th><th>证据形式</th><th>对 SMT</th></tr></thead>
+    <tbody>
+      <tr><td><b>Ritual</b></td><td>25–45 女性</td><td>左图右文</td><td>~52px 衬线</td><td>双色高饱和</td><td>标准栏目</td><td><span class="tag">主参考</span></td></tr>
+      <tr><td><b>Elysium</b></td><td>40–65 高知</td><td>左文右图 + 媒体条</td><td>~44px 无衬线</td><td>米白 + 海军蓝</td><td>论文 / 媒体</td><td><span class="tag">主参考</span></td></tr>
+      <tr><td><b>Thorne</b></td><td>35–60 专业人群</td><td>全幅人像压字</td><td>~64px 粗体</td><td>单图 + 白字</td><td>医学真实感</td><td><span class="tag">摄影参考</span></td></tr>
+      <tr><td><b>Timeline</b></td><td>35–60 科技男</td><td>全幅 3D 图</td><td>~44px 粗体</td><td>红 + 深灰</td><td>临床声明</td><td><span class="tag no">慎用</span></td></tr>
+      <tr><td><b>Heights</b></td><td>25–40</td><td>左文右产品</td><td>~56px 粗体</td><td>天空蓝</td><td>评分 14k+</td><td><span class="tag no">偏年轻</span></td></tr>
+      <tr><td><b>汤臣倍健</b></td><td>全年龄</td><td>居中 + 代言人</td><td>~96px 黑体</td><td>白 + 红</td><td>代言 / 蓝帽</td><td><span class="tag no">反面</span></td></tr>
+      <tr><td><b>HUM</b></td><td>20–35 女性</td><td>左标题右产品</td><td>~64px 发光</td><td>霓虹红</td><td>纯度徽章</td><td><span class="tag no">反面</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- decisions -->
+<section class="decisions wrap">
+  <div class="fam-head"><h2>落到我们的 A 版：8 个决定</h2><span>Decisions</span></div>
+
+  <div class="dec"><span class="n">01</span><div><b>首屏用一张「真实的手 / 脸」，不用 3D</b>
+    <p>现有 A 版用木桌小瓶是对的，但情绪不够。补拍一张「手握小瓶、清晨光」后替换，参照 Thorne 的裁切力度。</p></div></div>
+
+  <div class="dec"><span class="n">02</span><div><b>标题里保留一个重音词</b>
+    <p>Ritual 用斜体、Elysium 用下划线。中文不用斜体，改用「把修护放进每天」的「放进」换成金色或加一条细下划线。</p></div></div>
+
+  <div class="dec"><span class="n">03</span><div><b>一级导航增加「检测与标准」</b>
+    <p>对齐 Ritual 的 Our Standards。内容就是现有的论文、TÜV/SGS 编号、SC 许可，但独立成页，而不是塞在第四屏。</p></div></div>
+
+  <div class="dec"><span class="n">04</span><div><b>加一条「被报道 / 被引用」的 logo 带</b>
+    <p>Elysium 的做法。我们没有媒体，就用：期刊名、检测机构名、颁奖机构名，排成一行灰度 logo。</p></div></div>
+
+  <div class="dec"><span class="n">05</span><div><b>补一张「正在使用」的瞬间图</b>
+    <p>Elysium 的倒粉镜头。我们对应的是「撕开小瓶」「倒入口中」「手心调开」——这是现在最缺的图。</p></div></div>
+
+  <div class="dec"><span class="n">06</span><div><b>评价前置，但只用真实数字</b>
+    <p>Heights 把 4.8/5 · 14,000+ 压在标题上方。我们没有 14,000，就写「3 位使用者 · 真实访谈」或实际的复购数据，不编。</p></div></div>
+
+  <div class="dec"><span class="n">07</span><div><b>主按钮改成近方块</b>
+    <p>Thorne / Elysium 的方块按钮比圆角更「专业」。A 版现在是 999 圆角，建议改成 6–8px 圆角，只保留 WhatsApp 一个圆角例外。</p></div></div>
+
+  <div class="dec"><span class="n">08</span><div><b>合规小字固定在最底部一行</b>
+    <p>汤臣倍健做得对：合规声明永远在页脚最底、不干扰阅读。我们保持现有做法，并把它做成 11px 的小字带。</p></div></div>
+
+  <div class="notes">
+    <b>采集说明与限制</b><br>
+    · 全部为 2026-12-07 桌面 1440×900 首屏截图，仅用于内部分析；<br>
+    · Seed、Eu Yan Sang、Brand's、Swisse 等站点有反爬或依赖 JS，未能截到有效首屏，因此未纳入结论；<br>
+    · 亚洲「滋补 / 药油」类参考缺失，这一类的视觉语言（参茸、红金、书法）与我们要走的「暖纸杂志感」不同，暂不参考；<br>
+    · 以上为视觉分析，不构成对任何品牌功效与合规的背书。
+  </div>
+</section>
+
+<div class="foot wrap">
+  <span>SMT · 风格图鉴 · 2026-12-07 · 内部参考，请勿外传</span>
+</div>
+
+</body>
+</html>

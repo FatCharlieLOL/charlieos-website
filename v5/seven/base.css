@@ -53,8 +53,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .sec h2{font-size:clamp(1.7rem,2.8vw,2.5rem);margin:14px 0 0}
 .sec .lead{margin-top:14px}
 
-.rows{margin-top:36px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:96px 1fr;gap:8px 24px;padding:20px 0;
+.rows{margin-top:36px;border-top:1px solid var(--line)}.row{display:grid;grid-template-columns:96px 1fr;gap:8px 24px;padding:20px 0;
   border-bottom:1px solid var(--line);align-items:baseline}
 .row time{font-family:var(--serif);font-size:1.45rem;color:var(--accent);line-height:1}
 .row h3{font-size:1.05rem}
@@ -69,6 +68,18 @@ h1 em{font-style:normal;color:var(--accent)}
 .tier .p em{font-style:normal;font-family:var(--sans);font-size:.4em;letter-spacing:.14em;
   color:var(--ink2);margin-right:6px}
 .tier .btn{margin-top:auto;width:100%}
+
+/* benefits */
+.benefits{padding:clamp(56px,8vw,100px) 0;border-bottom:1px solid var(--line)}
+.benefits h2{font-size:clamp(1.7rem,2.8vw,2.5rem);margin:14px 0 0}
+.benefits .lead{margin-top:14px}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,24px);margin-top:36px}
+.ben{border-top:1px solid var(--ink);padding-top:16px}
+.ben b{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,2.6vw,2.4rem);line-height:1;color:var(--ink)}
+.ben i{font-style:normal;display:block;margin-top:8px;font-size:.68rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ink2)}
+.ben p{margin-top:10px;font-size:.84rem;color:var(--ink2);line-height:1.8}
+.ben-note{margin-top:22px;font-size:.72rem;color:var(--ink2);opacity:.75;line-height:1.8}
 
 /* footer */
 .foot{background:#0B1115;color:#E9EEEC;padding:40px 0 54px}
@@ -93,4 +104,5 @@ h1 em{font-style:normal;color:var(--accent)}
   .hero-copy{padding:28px 0 36px}
   .tiers{grid-template-columns:1fr}
   .row{grid-template-columns:64px 1fr}
+  .ben-grid{grid-template-columns:1fr 1fr}
 }

@@ -4,48 +4,41 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>SMT · V7（HUM 风格）</title>
+<title>SMT · V7（深海纸 风格）</title>
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="base.css">
 <style>
-body.r7{--bg:#0A0A0A;--ink:#F5F5F5;--ink2:#B9B9B9;--line:rgba(255,255,255,.14);--accent:#E23B2E;--plate:#111;--bar:#0A0A0A}
-.r7 .bar{border-bottom:1px solid rgba(255,255,255,.1)}
-.r7 .brand,.r7 .brand small{color:#F5F5F5}
-.r7 .brand small{color:rgba(245,245,245,.55)}
-.r7 .tag{color:rgba(255,255,255,.5)}
-.r7 .hero{background:radial-gradient(70% 70% at 76% 46%,rgba(226,59,46,.5),transparent 68%);
-  min-height:88vh;border-bottom:none}
-.r7 .hero-media{background:transparent}
-.r7 .hero-media img{width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(72% 72% at 50% 50%,#000 48%,transparent 80%);mask-image:radial-gradient(72% 72% at 50% 50%,#000 48%,transparent 80%);filter:drop-shadow(0 30px 80px rgba(226,59,46,.35))}
-.r7 h1{font-family:var(--sans);font-weight:900;font-size:clamp(2.8rem,5vw,4.4rem);
-  text-shadow:0 0 26px rgba(226,59,46,.55);color:#fff}
-.r7 .lead{color:#B9B9B9}
-.r7 .eb{color:#E23B2E}
-.r7 .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;width:max-content;
-  border:1px solid rgba(226,59,46,.6);border-radius:999px;color:#FF8A7A;font-size:.74rem;
-  letter-spacing:.08em;box-shadow:inset 0 0 24px rgba(226,59,46,.35)}
-.r7 .btn-a{background:#E23B2E;border-radius:4px}
-.r7 .btn-b{border-color:rgba(255,255,255,.35);color:#fff;border-radius:4px}
-.r7 .tier{background:#111}
-.r7 .row time{color:#E23B2E}
+body.r7{--bg:#F5EFE2;--ink:#12262C;--ink2:#55666A;--line:rgba(18,38,44,.14);--accent:#0E3A44;--plate:#FBF7EE;--bar:#F5EFE2}
+.r7 .hero{grid-template-columns:1fr 1fr;min-height:88vh;border-bottom:none}
+.r7 .hero-media{background:#0B3A45;position:relative}
+.r7 .hero-media img{width:100%;height:100%;object-fit:cover}
+.r7 .v7-vial{position:absolute;left:56%;bottom:9%;width:clamp(120px,12vw,190px);
+  border-radius:14px;border:1px solid rgba(255,255,255,.55);
+  box-shadow:0 26px 60px rgba(0,0,0,.4);transform:rotate(-2deg);z-index:2}
+.r7 h1{font-size:clamp(2.5rem,4.3vw,3.8rem)}
+.r7 h1 em{font-style:italic;color:#0E3A44}
+.r7 .btn-a{background:#0E3A44}
+.r7 .btn-b{border-color:#0E3A44;color:#0E3A44}
+.r7 .tier{background:#FBF7EE}
+@media (max-width:900px){.r7 .v7-vial{display:none}}
 </style>
 </head>
 <body class="r7">
 
 <header class="bar"><div class="wrap in">
   <div class="brand">SMT<small>SINGAPORE</small></div>
-  <div class="tag">V7 · HUM 风格</div>
+  <div class="tag">V7 · 深海纸 风格</div>
   <a class="wa" href="https://wa.me/6500000000" target="_blank" rel="noopener">WhatsApp</a>
 </div></header>
 
 <main>
 <section class="hero">
-  <figure class="hero-media"><img src="../assets/img/bottle-single.webp" alt="SMT 小瓶" fetchpriority="high"></figure>
+  <figure class="hero-media"><img src="../assets/img/hero-sea.webp" alt="深海光线" fetchpriority="high"></figure>
   <div class="hero-copy">
-    <div class="eb">Pure Nanoscale Peptide</div>
-    <h1>一支，<br>就够了</h1>
-    <p class="lead">7,212 条肽逐条鉴定，90.5% 在 1000 道尔顿以下。每天两支，内服外用。</p>
-    <span class="badge">90.5% ≤1000 Da · 7,212 条肽</span>
+    <div class="eb">Deep Sea · Warm Paper</div>
+    <h1>40 岁以后，<br><em>把深海放进日常</em></h1>
+    <p class="lead">深海巨型飞乌贼，酶解成 7,212 条小分子肽，90.5% 在 1000 道尔顿以下。早晚各一支，洁面后半支调开轻拍。</p>
+    <img class="v7-vial" src="../assets/img/vial-box.webp" alt="SMT 小瓶">
     <div class="cta">
       <a class="btn btn-a" href="https://wa.me/6500000000" target="_blank" rel="noopener">WhatsApp 咨询</a>
       <a class="btn btn-b" href="#usage">看怎么用</a>
@@ -138,7 +131,7 @@ body.r7{--bg:#0A0A0A;--ink:#F5F5F5;--ink2:#B9B9B9;--line:rgba(255,255,255,.14);-
     <div class="brand">SMT<small>SINGAPORE</small></div>
     <p style="margin-top:14px">Sheng Peptide Biotechnology (S) Pte Ltd<br>UEN 202040732D<br>2 Jurong East Street 21, #02-146/147, IMM Building, Singapore 609601</p>
   </div>
-  <div class="tiny">设计探索 · V7（参考 HUM）· 非最终页面 · 图片与文案上线前需合规复核</div>
+  <div class="tiny">设计探索 · V7（参考 深海纸）· 非最终页面 · 图片与文案上线前需合规复核</div>
 </div></footer>
 
 <nav class="sw" aria-label="版本切换">
@@ -151,6 +144,7 @@ body.r7{--bg:#0A0A0A;--ink:#F5F5F5;--ink2:#B9B9B9;--line:rgba(255,255,255,.14);-
 <a href="5.html">5</a>
 <a href="6.html">6</a>
 <a class="on" href="7.html">7</a>
+<a href="8.html">8</a>
 <a href="index.html">全部</a>
 </nav>
 

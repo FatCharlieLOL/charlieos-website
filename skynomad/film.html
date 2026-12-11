@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SN-T6-B · 展开动画</title>
+<style>
+  :root{
+    --ink:#1c1f23; --sub:#6b7280; --line:#e6e8eb; --acc:#c0392b;
+    --paper:#f6f5f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased}
+
+  /* ---------- 影片段 ---------- */
+  .film{position:relative;height:460vh}
+  .sticky{position:sticky;top:0;height:100vh;overflow:hidden;
+    display:flex;align-items:center;justify-content:center}
+  .frame{position:relative;width:min(80vw,1000px);aspect-ratio:4/3;
+    display:flex;align-items:center;justify-content:center}
+  .frame img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none;
+    mix-blend-mode:multiply;filter:drop-shadow(0 24px 50px rgba(40,36,30,.10))}
+  .vignette{position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%,rgba(255,255,255,0) 45%,rgba(246,245,242,.85) 100%)}
+
+  .cap{position:absolute;left:clamp(24px,6vw,110px);bottom:clamp(48px,9vh,100px);
+    max-width:min(520px,44vw);pointer-events:none}
+  .cap .n{font-size:11px;letter-spacing:.22em;color:var(--acc);font-weight:700}
+  .cap h2{font-size:clamp(26px,3.4vw,46px);font-weight:800;letter-spacing:-.02em;
+    line-height:1.12;margin:10px 0 8px}
+  .cap p{font-size:clamp(12px,1.15vw,15px);line-height:1.7;color:var(--sub)}
+  .cap{transition:opacity .45s ease, transform .45s ease}
+  .cap.out{opacity:0;transform:translateY(14px)}
+
+  .hud{position:absolute;right:clamp(20px,4vw,60px);top:50%;transform:translateY(-50%);
+    display:flex;flex-direction:column;gap:16px;align-items:flex-end}
+  .hud .tick{display:flex;align-items:center;gap:9px;font-size:10.5px;color:#a9afb8;
+    letter-spacing:.06em;transition:.3s}
+  .hud .tick i{width:18px;height:1.5px;background:#cfd4da;transition:.3s}
+  .hud .tick.on{color:var(--ink);font-weight:700}
+  .hud .tick.on i{width:34px;background:var(--acc);height:2px}
+
+  .bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(0,0,0,.06)}
+  .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .08s linear}
+
+  .hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);
+    font-size:11px;color:#9aa1aa;letter-spacing:.1em;display:flex;gap:8px;align-items:center}
+  .hint span{animation:bob 1.8s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(4px);opacity:1}}
+
+  .load{position:fixed;inset:0;background:var(--paper);display:grid;place-items:center;
+    z-index:50;transition:opacity .6s;font-size:12px;color:var(--sub);letter-spacing:.14em}
+  .load.done{opacity:0;pointer-events:none}
+
+  /* ---------- 尾段 ---------- */
+  .tail{padding:min(16vh,140px) clamp(24px,8vw,120px);background:#fff;border-top:1px solid var(--line)}
+  .tail .eyebrow{font-size:11px;letter-spacing:.22em;color:var(--acc);font-weight:700}
+  .tail h1{font-size:clamp(30px,4.2vw,58px);font-weight:800;letter-spacing:-.025em;margin:14px 0 18px}
+  .tail p{max-width:660px;color:var(--sub);font-size:15px;line-height:1.8}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);margin-top:48px}
+  .grid div{background:#fff;padding:26px 22px}
+  .grid b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .grid span{display:block;font-size:11.5px;color:var(--sub);margin-top:8px;letter-spacing:.04em}
+  .foot{padding:36px clamp(24px,8vw,120px);font-size:11.5px;color:#a2a8b0;border-top:1px solid var(--line);background:#fff}
+</style>
+</head>
+<body>
+
+<div class="load" id="load">LOADING 0%</div>
+
+<section class="film" id="film">
+  <div class="sticky">
+    <div class="frame">
+      <img id="shot" alt="SN-T6-B 展开动画">
+      <div class="vignette"></div>
+    </div>
+
+    <div class="cap" id="cap">
+      <div class="n" id="capN">01 / 04</div>
+      <h2 id="capH">收拢 · 700 × 700</h2>
+      <p id="capP">四块 350×350 的方板并排铺成一张平板，只有 14 mm 厚。托盘和四臂完全藏在板下。</p>
+    </div>
+
+    <div class="hud" id="hud">
+      <div class="tick" data-i="0"><span>收拢</span><i></i></div>
+      <div class="tick" data-i="1"><span>四臂伸出</span><i></i></div>
+      <div class="tick" data-i="2"><span>横板</span><i></i></div>
+      <div class="tick" data-i="3"><span>竖板</span><i></i></div>
+    </div>
+
+    <div class="bar"><i id="prog"></i></div>
+    <div class="hint"><span>↓</span> 向下滚动展开</div>
+  </div>
+</section>
+
+<section class="tail">
+  <div class="eyebrow">SN-T6-B</div>
+  <h1>一张能变成方桌的方板</h1>
+  <p>中央托盘里的一个太阳轮带动四个行星轮，四根齿条同步伸出，撑住四块板的中心。
+     展开后中间留 200 宽的十字缝，两块带卡口的木板对插填平，顶面齐平。</p>
+  <div class="grid">
+    <div><b>700→900</b><span>收拢 / 展开 对边 mm</span></div>
+    <div><b>14 mm</b><span>收拢厚度</span></div>
+    <div><b>0.81 ㎡</b><span>展开面积</span></div>
+    <div><b>6 件</b><span>零件总数</span></div>
+    <div><b>2 块</b><span>十字搭接补板</span></div>
+  </div>
+</section>
+
+<div class="foot">Blender 5.3 · Cycles 渲染 · 110 帧</div>
+
+<script>
+(function(){
+  const N = 110;
+  const IMGS = [];
+  let ready = 0;
+  const loadEl = document.getElementById('load');
+  for (let i = 1; i <= N; i++){
+    const im = new Image();
+    im.onload = im.onerror = () => {
+      ready++;
+      if (ready % 8 === 0 || ready === N) loadEl.textContent = 'LOADING ' + Math.round(ready/N*100) + '%';
+      if (ready === N){
+        loadEl.classList.add('done');
+        setTimeout(() => { loadEl.style.display = 'none'; }, 700);
+      }
+    };
+    im.src = 'anim/f_' + String(i).padStart(4,'0') + '.jpg';
+    IMGS.push(im);
+  }
+
+  const film = document.getElementById('film');
+  const shot = document.getElementById('shot');
+  const prog = document.getElementById('prog');
+  const cap  = document.getElementById('cap');
+  const capN = document.getElementById('capN');
+  const capH = document.getElementById('capH');
+  const capP = document.getElementById('capP');
+  const ticks= [...document.querySelectorAll('.hud .tick')];
+
+  const CAPS = [
+    {n:'01 / 04', h:'收拢 · 700 × 700',
+     p:'四块 350×350 的方板并排铺成一张平板，只有 14 mm 厚。托盘和四臂完全藏在板下。'},
+    {n:'02 / 04', h:'四臂同步伸出',
+     p:'中央太阳轮同时带动四个行星轮，四根齿条等量外移——四角不可能不同步。每根臂端托住一块板的中心。'},
+    {n:'03 / 04', h:'横板落下',
+     p:'900×200 的长板从上方落下，顶面中间预先开了 200×200 的卡口，卡口朝上。'},
+    {n:'04 / 04', h:'竖板咬合 · 齐平',
+     p:'第二块板的底面开同样的卡口，压上去正好咬住。两块各让一半厚度，顶面与台面完全齐平。'}
+  ];
+  const RANGES = [[0,0.14],[0.14,0.53],[0.53,0.78],[0.78,1.01]];
+
+  let cur = -1, curCap = -1, forcedP = null;
+
+  function clamp(v,a,b){ return v<a?a:v>b?b:v; }
+
+  function update(){
+    const rect = film.getBoundingClientRect();
+    const total = film.offsetHeight - window.innerHeight;
+    let p = forcedP !== null ? forcedP : clamp((-rect.top) / total, 0, 1);
+
+    const idx = Math.round(p * (N - 1));
+    if (idx !== cur){
+      cur = idx;
+      shot.src = IMGS[idx].src;
+    }
+    prog.style.width = (p * 100).toFixed(1) + '%';
+
+    let ci = 0;
+    for (let i = 0; i < RANGES.length; i++){
+      if (p >= RANGES[i][0] && p < RANGES[i][1]) ci = i;
+    }
+    if (ci !== curCap){
+      curCap = ci;
+      cap.classList.add('out');
+      setTimeout(() => {
+        capN.textContent = CAPS[ci].n;
+        capH.textContent = CAPS[ci].h;
+        capP.textContent = CAPS[ci].p;
+        cap.classList.remove('out');
+      }, 180);
+      ticks.forEach((t,i) => t.classList.toggle('on', i === ci));
+    }
+  }
+
+  window.addEventListener('scroll', update, {passive:true});
+  window.addEventListener('resize', update);
+
+  // 键盘：左右逐帧
+  window.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    e.preventDefault();
+    const total = film.offsetHeight - window.innerHeight;
+    const step = total / (N - 1) * (e.key === 'ArrowRight' ? 1 : -1);
+    window.scrollBy({top: step, behavior: 'auto'});
+  });
+
+  // ?p=0.62 用于截图定格
+  const qs = new URLSearchParams(location.search);
+  if (qs.has('p')){
+    forcedP = clamp(parseFloat(qs.get('p')) || 0, 0, 1);
+    loadEl.style.display = 'none';
+  }
+
+  shot.src = IMGS[0].src;
+  update();
+  if (forcedP !== null){ cur = -1; curCap = -1; update(); }
+})();
+</script>
+</body>
+</html>
+
+

@@ -1,7 +1,4 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
-<title>SN-T6-C 工程制造文件</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>SN-T6-C</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 :root{--ink:#1b1e22;--sub:#666e78;--line:#e3e6ea;--acc:#b8452f;--paper:#fbfaf8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);
@@ -56,9 +53,7 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
   @page{size:A4;margin:16mm 14mm}
   .noprint{display:none}
 }
-</style></head><body>
-<div class="page" id="doc">
-<h1>10 · SN-T6-C 工程制造文件</h1>
+</style></head><body><div class="page" id="doc"><h1>10 · SN-T6-C 工程制造文件</h1>
 <div class="tw"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>图号</td><td>SN-T6-C</td></tr><tr><td>版本</td><td>v1.0（可打样）</td></tr><tr><td>日期</td><td>2026-12-11</td></tr><tr><td>适用</td><td>小米澎程 N70 中岛杯托位 · 900×900 展开方桌</td></tr><tr><td>前置文件</td><td><a href="09-四角同步机构方案.md">09 机构方案</a>　<a href="08-多方案对比.md">08 方案对比</a></td></tr></tbody></table></div>
 <p><strong>本文件给谁看</strong>：结构工程师、打样厂、装配工人。 <strong>看完应该能做出来</strong>：每一件的材料、尺寸、公差、加工方式、装配顺序、检验方法都在里面。</p>
 <hr>
@@ -90,6 +85,7 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
 <div class="tw"><table><thead><tr><th>件号</th><th>名称</th><th>数量</th><th>材料</th><th>尺寸</th><th>工艺</th><th>关键公差</th></tr></thead><tbody><tr><td>A1</td><td>外臂</td><td>4</td><td>6061 方管</td><td>46×26×2，L=150</td><td>型材切割 + 端头 R6</td><td>直线度 0.3/150</td></tr><tr><td>A2</td><td>内臂</td><td>4</td><td>6061 方管</td><td>36×18×2，L=150</td><td>同上</td><td>与外臂间隙 0.15–0.25</td></tr><tr><td>A3</td><td>臂端托板</td><td>4</td><td>6061</td><td>70×70×6，四角 R8</td><td>CNC</td><td>共面 ±0.05</td></tr><tr><td>A4</td><td>板固定螺钉</td><td>8</td><td>304</td><td>M5×12 蝶形</td><td>标准件</td><td>—</td></tr></tbody></table></div>
 <p><strong>四根 A3 必须共面 ±0.05</strong>，这是台面不翘的前提。</p>
 <h3>3.4 底座组</h3>
+<blockquote><strong>v2 变更（2026-12-14）</strong>：底座已升级为<strong>双杯托 + 连杆</strong>，见 <a href="11-双杯托底座方案.md">11-双杯托底座方案</a>。 下表 B 组为原单杯托版，尺寸以 11 号文件与图 SN-T6-C-04 / 05 为准。</blockquote>
 <div class="tw"><table><thead><tr><th>件号</th><th>名称</th><th>数量</th><th>材料</th><th>尺寸</th><th>工艺</th></tr></thead><tbody><tr><td>B1</td><td>杯托塞体</td><td>1</td><td>6061</td><td>Ø52→Ø74×52 锥壳</td><td>车 + 阳极</td></tr><tr><td>B2</td><td>顶块</td><td>3</td><td>TPU 90A</td><td>12×20×40，R4</td><td>注塑</td></tr><tr><td>B3</td><td>螺杆</td><td>1</td><td>304</td><td>M8×70</td><td>车</td></tr><tr><td>B4</td><td>锥形推块</td><td>1</td><td>304</td><td>Ø22→Ø38</td><td>车</td></tr><tr><td>B5</td><td>滚花环</td><td>1</td><td>6061</td><td>Ø80×16，48 道滚花</td><td>车 + 滚花</td></tr><tr><td>B6</td><td>法兰</td><td>1</td><td>6061</td><td>Ø110×8，外缘 R4</td><td>车</td></tr><tr><td>B7</td><td>硅胶垫</td><td>4</td><td>硅胶 60A</td><td>Ø12×2</td><td>模压</td></tr><tr><td>B8</td><td>推力轴承</td><td>1</td><td>GCr15</td><td>51105</td><td>标准件</td></tr><tr><td>B9</td><td>深沟球轴承</td><td>1</td><td>GCr15</td><td>6205-2RS</td><td>标准件</td></tr><tr><td>B10</td><td>立柱</td><td>1</td><td>6061</td><td>Ø58×22</td><td>车</td></tr><tr><td>B11</td><td>摩擦锁手柄</td><td>1</td><td>6061</td><td>30×8×7，R2.5</td><td>CNC</td></tr></tbody></table></div>
 <hr>
 <h2>4. 圆角与安全规范（<strong>重点</strong>）</h2>
@@ -143,5 +139,4 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
 <div class="tw"><table><thead><tr><th>风险</th><th>影响</th><th>对策</th></tr></thead><tbody><tr><td>木面板受潮变形</td><td>拼缝不均</td><td>六面封边 + 木蜡油两遍</td></tr><tr><td>铝蜂窝板边压塌</td><td>边缘软</td><td>边条加强（铝型材包边）</td></tr><tr><td>齿条间隙大</td><td>台面晃</td><td>弹簧压紧 + 双齿条</td></tr><tr><td>锁爪磨损</td><td>锁不紧</td><td>不锈钢衬套可换</td></tr><tr><td>孩子误操作</td><td>夹手</td><td>所有运动间隙 ≥12 mm；锁需两段操作</td></tr></tbody></table></div>
 <hr>
 <h2>12. 一句话总结给厂里</h2>
-<blockquote><strong>底座和臂四套通用，只换台面和外观件。</strong> 台面四块必须等高、四臂托板必须共面、所有边必须倒圆。</blockquote>
-</div></body></html>
+<blockquote><strong>底座和臂四套通用，只换台面和外观件。</strong> 台面四块必须等高、四臂托板必须共面、所有边必须倒圆。</blockquote></div></body></html>

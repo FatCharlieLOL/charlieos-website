@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><title>SN-T6-C</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--ink:#1b1e22;--sub:#666e78;--line:#e3e6ea;--acc:#b8452f;--paper:#fbfaf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.75 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",serif;
+ -webkit-font-smoothing:antialiased}
+.page{max-width:920px;margin:0 auto;padding:64px 40px 120px;background:#fff;
+ border-left:1px solid var(--line);border-right:1px solid var(--line)}
+h1{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px}
+h1+p{color:var(--sub)}
+h2{font-size:22px;font-weight:800;margin:48px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+h3{font-size:16.5px;font-weight:800;margin:30px 0 10px;color:#243040}
+h4{font-size:14.5px;font-weight:700;margin:22px 0 8px}
+p{margin:10px 0;color:#2c333b}
+strong{font-weight:700;color:#111}
+pre{background:#f6f5f2;border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:16px 0}
+pre code{background:none;padding:0;font-size:12.5px;line-height:1.6}
+code{background:#f2f1ee;padding:1px 5px;border-radius:4px;font-size:13px;
+ font-family:ui-monospace,Consolas,monospace}
+blockquote{margin:18px 0;padding:14px 18px;background:#fdf7f5;border-left:3px solid var(--acc);
+ color:#4a3b36;border-radius:0 6px 6px 0}
+blockquote strong{color:var(--acc)}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+hr{border:none;border-top:1px solid var(--line);margin:36px 0}
+a{color:#b8452f;text-decoration:none;border-bottom:1px solid #e7c9c1}
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+thead th{background:#f6f5f2;text-align:left;font-weight:700;padding:10px 12px;
+ border-bottom:1px solid var(--line);white-space:nowrap}
+tbody td{padding:9px 12px;border-bottom:1px solid #f0f1f3;vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fcfcfb}
+figure{margin:22px 0;text-align:center}
+figure img{max-width:100%;border-radius:8px}
+figcaption{font-size:12px;color:var(--sub);margin-top:8px}
+.front{background:#fff;border-bottom:1px solid var(--line);padding:0 0 26px;margin-bottom:8px}
+.badge{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--acc);
+ font-weight:700;margin-bottom:10px}
+@media print{
+  body{background:#fff;font-size:10.5pt;line-height:1.62}
+  .page{max-width:none;padding:0;border:none}
+  h1{font-size:22pt}
+  h2{font-size:14pt;page-break-after:avoid;margin-top:22pt}
+  h3{font-size:11.5pt;page-break-after:avoid}
+  table{font-size:8.6pt}
+  thead th{background:#f2f2f0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  tbody tr:nth-child(even){background:#fafafa !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  blockquote{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  figure{page-break-inside:avoid}
+  .tw{page-break-inside:auto}
+  tr{page-break-inside:avoid}
+  @page{size:A4;margin:16mm 14mm}
+  .noprint{display:none}
+}
+</style></head><body><div class="page" id="doc"><h1>11 · 双杯托底座方案（v2）</h1>
+<div class="tw"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>图号</td><td>SN-T6-C-04 / 05</td></tr><tr><td>版本</td><td>v2.0</td></tr><tr><td>日期</td><td>2026-12-14</td></tr><tr><td>变更</td><td>底座由「单杯托 + Ø110 法兰」改为「<strong>双杯托 + 连杆</strong>」</td></tr><tr><td>前置</td><td><a href="09-四角同步机构方案.md">09 机构方案</a>　<a href="10-工程制造文件.md">10 工程制造文件</a></td></tr></tbody></table></div>
+<hr>
+<h2>1. 为什么要改</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>原因</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td>更稳</td><td>两个支点形成<strong>力偶</strong>，抗倾覆能力约为单点的 2.2 倍</td></tr><tr><td>2</td><td>中岛受力小</td><td>单点时力矩全压在一个 Ø110 面上；双点时一拉一压，<strong>单点垂直力减半</strong></td></tr><tr><td>3</td><td>有先例</td><td>短视频里那位博主也是两杯托 + 连杆，结构被验证过</td></tr><tr><td>4</td><td>好拆</td><td>两个塞拧松即可整体取下，不用碰法兰压盘</td></tr></tbody></table></div>
+<blockquote><strong>注意</strong>：折叠腿<strong>不能取消</strong>。3g 冲击下力偶仍需 550 N/点，超过杯托塞许用。 具体见 §5 验算。</blockquote>
+<hr>
+<h2>2. 总体结构</h2>
+<figure><img src="drawings/SN-T6-C-04-双杯托底座.png" alt="双杯托底座"><figcaption>双杯托底座</figcaption></figure>
+<p>*图 11-1　双杯托底座总图（SN-T6-C-04）*</p>
+<pre><code>                      ┌──── 台面 900×900 ────┐
+                    ┌─┴──────────────────────┴─┐
+                    │  托盘 220×220×36         │
+                    └──────────┬───────────────┘
+                      回转单元 Ø74×22
+                    ┌──────────┴───────────────┐
+                    │  连杆 240×50×10           │
+                 ┌──┴──┐                  ┌────┴──┐
+                 │立柱B│                  │ 立柱C │
+                 └──┬──┘                  └────┬──┘
+              Ø95法兰  │                    │ Ø95法兰
+                 ═════╧════════════════════════╧═════  中岛顶面 z=0
+                  ┌────┐                  ┌────┐
+                  │杯托塞│                │杯托塞│
+                  └────┘                  └────┘</code></pre>
+<hr>
+<h2>3. 高度链（z=0 为中岛顶面）</h2>
+<div class="tw"><table><thead><tr><th>件</th><th>z 范围</th><th>高</th></tr></thead><tbody><tr><td>杯托塞</td><td>−52 ~ 0</td><td>52</td></tr><tr><td>下法兰</td><td>0 ~ 10</td><td>10</td></tr><tr><td>立柱</td><td>10 ~ 60</td><td>50</td></tr><tr><td>连杆</td><td>60 ~ 70</td><td>10</td></tr><tr><td>中心凸台</td><td>70 ~ 78</td><td>8</td></tr><tr><td>回转单元</td><td>78 ~ 100</td><td>22</td></tr><tr><td>托盘</td><td>100 ~ 136</td><td>36</td></tr><tr><td>台面</td><td>136 ~ 150</td><td>14</td></tr></tbody></table></div>
+<p><strong>台面高 150 mm</strong>，比单杯托版（139）高 11 mm。 按 N70 中岛顶面 ≈650 估算，桌面 <strong>≈800 mm</strong>。</p>
+<hr>
+<h2>4. 零件表（B 组，双杯托版）</h2>
+<div class="tw"><table><thead><tr><th>件号</th><th>名称</th><th>数量</th><th>材料</th><th>尺寸</th><th>说明</th></tr></thead><tbody><tr><td>B1</td><td>杯托塞</td><td><strong>2</strong></td><td>6061 + TPU 顶块</td><td>Ø52→Ø74×52</td><td>同原 B1，锥壳 + 3 顶块 + M8 螺杆</td></tr><tr><td>B2</td><td>滚花锁紧环</td><td><strong>2</strong></td><td>6061</td><td>Ø80×8</td><td>手拧</td></tr><tr><td>B3</td><td>下法兰</td><td><strong>2</strong></td><td>6061</td><td>Ø95×10，外缘 R4</td><td>压中岛面，底面 4 颗硅胶垫</td></tr><tr><td>B4</td><td>立柱</td><td><strong>2</strong></td><td>6061</td><td>Ø40×50，顶 M8 内螺纹</td><td>光洁度 Ra1.6</td></tr><tr><td>B5</td><td><strong>连杆</strong></td><td><strong>1</strong></td><td>6061-T6</td><td>240×50×10，中心凸台 Ø80×8</td><td>图 05</td></tr><tr><td>B6</td><td>回转单元</td><td>1</td><td>—</td><td>Ø74×22</td><td>51105 + 6205 + 摩擦锁</td></tr><tr><td>B7</td><td>托盘</td><td>1</td><td>6061</td><td>220×220×36</td><td>含太阳轮 / 4 行星轮 / 4 齿条</td></tr><tr><td>B8</td><td>台面</td><td>1</td><td>—</td><td>900×900×14</td><td>4× P1 + 十字补板</td></tr></tbody></table></div>
+<p><strong>取消</strong>：原单杯托版的 Ø110 法兰、Ø58 立柱。</p>
+<hr>
+<h2>5. 抗倾覆验算</h2>
+<h3>5.1 载荷</h3>
+<div class="tw"><table><thead><tr><th>项</th><th>数值</th></tr></thead><tbody><tr><td>台面 + 机构自重</td><td>6.2 kg（一般版）/ 9.4 kg（质感版）</td></tr><tr><td>静载（书、餐具）</td><td>5 kg，作用在边缘 450 mm</td></tr><tr><td>静力矩</td><td>5×9.8×0.45 = <strong>22 N·m</strong></td></tr><tr><td>3g 冲击力矩</td><td>22×3 = <strong>66 N·m</strong></td></tr></tbody></table></div>
+<h3>5.2 单杯托（v1）</h3>
+<p>Ø110 法兰接触半径 55 mm，靠摩擦和接触面：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>数值</th></tr></thead><tbody><tr><td>静力矩 22 N·m 需垂直力</td><td>22000/55 = <strong>400 N</strong></td></tr><tr><td>法兰预压（手拧）</td><td>约 300 N</td></tr><tr><td>结论</td><td>静载勉强，靠橡胶垫摩擦</td></tr></tbody></table></div>
+<h3>5.3 双杯托（v2）</h3>
+<p>两杯托中心距 s ≈ 120 mm（<strong>需实车实测</strong>）：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>数值</th></tr></thead><tbody><tr><td>静力矩 22 N·m / s</td><td>22000/120 = <strong>183 N</strong>（一拉一压）</td></tr><tr><td>3g 冲击 66 N·m / s</td><td>66000/120 = <strong>550 N</strong></td></tr><tr><td>杯托塞许用（推拉）</td><td>50–80 N（塑料卡扣级）</td></tr><tr><td>结论</td><td>静载需 183 N &gt; 许用 → <strong>仍需折叠腿分摊</strong></td></tr></tbody></table></div>
+<p><strong>提升倍数</strong>：s / 55 = 120/55 ≈ <strong>2.2 倍</strong>。</p>
+<blockquote>中岛负载：单点把全部力矩压在一个面上；双点分成一拉一压，<strong>每个接触点垂直力减半</strong>， 局部压应力约降一半。</blockquote>
+<hr>
+<h2>6. 连杆（B5）</h2>
+<figure><img src="drawings/SN-T6-C-05-连杆.png" alt="连杆"><figcaption>连杆</figcaption></figure>
+<p>*图 11-2　连杆零件图（SN-T6-C-05）*</p>
+<div class="tw"><table><thead><tr><th>项</th><th>数值</th></tr></thead><tbody><tr><td>外形</td><td>240×50×10，两端 Ø50 圆头</td></tr><tr><td>中心凸台</td><td>Ø80×8，4×M5 均布于 Ø68（接回转单元）</td></tr><tr><td>两端</td><td>2×M8 通孔，中心距 <strong>120±0.1</strong></td></tr><tr><td>可调</td><td>两端做 ±8 长圆孔 → 中心距 104–136</td></tr><tr><td>材料</td><td>6061-T6，硬质阳极 15 μm</td></tr><tr><td>平面度</td><td>0.1/240</td></tr><tr><td>垂直度</td><td>装上后两立柱 ≤0.5°</td></tr></tbody></table></div>
+<p><strong>为什么不直接把托盘放在一根柱子上</strong>： 连杆把两个杯托连成一体，绕中心的自由旋转被消除； 同时把台面载荷从中心分配到两个杯托点上。</p>
+<hr>
+<h2>7. 关键尺寸待实测</h2>
+<blockquote>⚠️ <strong>N70 双杯托中心距必须实车测量后再下料。</strong></blockquote>
+<div class="tw"><table><thead><tr><th>项</th><th>现状</th><th>处理</th></tr></thead><tbody><tr><td>杯托中心距 s</td><td>按 <strong>120</strong> 设计</td><td>连杆做 ±8 长圆孔，104–136 可调</td></tr><tr><td>杯托内径</td><td>按 Ø60–90</td><td>杯托塞锥壳 Ø52→Ø74 适配</td></tr><tr><td>杯托深度</td><td>按 40</td><td>塞高 52，可调</td></tr></tbody></table></div>
+<p><strong>测法</strong>：两个杯托放一片硬纸板，用铅笔描内圈，量两圆心； 或直接卡尺量两杯托内壁。</p>
+<hr>
+<h2>8. 装配顺序</h2>
+<div class="tw"><table><thead><tr><th>序</th><th>动作</th></tr></thead><tbody><tr><td>1</td><td>两个杯托塞塞入杯托，拧滚花环胀紧</td></tr><tr><td>2</td><td>下法兰压在中岛面（4 颗硅胶垫朝下）</td></tr><tr><td>3</td><td>两根立柱旋入法兰（M8）</td></tr><tr><td>4</td><td>连杆套上两根立柱，M8 锁紧</td></tr><tr><td>5</td><td>装回转单元 + 托盘</td></tr><tr><td>6</td><td>四块台面板卡入四臂，放十字补板</td></tr></tbody></table></div>
+<p><strong>拆卸</strong>：逆序，1 分钟。</p>
+<hr>
+<h2>9. 和 v1 的对照</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>v1 单杯托</th><th>v2 双杯托</th></tr></thead><tbody><tr><td>支点</td><td>1</td><td>2</td></tr><tr><td>抗倾覆</td><td>基准</td><td><strong>2.2×</strong></td></tr><tr><td>中岛局部受力</td><td>全在一个面</td><td>分两点</td></tr><tr><td>台面高度</td><td>139</td><td>150</td></tr><tr><td>拆装</td><td>拧法兰</td><td>拧两个塞</td></tr><tr><td>零件数</td><td>11</td><td>9（少一个法兰、多一根连杆）</td></tr><tr><td>图纸</td><td>09 / 原 04</td><td><strong>04 / 05</strong></td></tr></tbody></table></div></div></body></html>

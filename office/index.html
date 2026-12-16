@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>成都 · 工作室 / 仓库 / 车库选址看板</title>
+<style>
+  :root{
+    --bg:#f4f7f5;
+    --panel:#ffffff;
+    --ink:#172521;
+    --muted:#64756f;
+    --line:#e2eae6;
+    --green:#1f7a5c;
+    --green-2:#e7f3ee;
+    --orange:#c96a08;
+    --orange-2:#fff3e3;
+    --red:#b83b2e;
+    --red-2:#fdecea;
+    --blue:#2563eb;
+    --blue-2:#eaf1ff;
+    --purple:#7c3aed;
+    --gray:#64748b;
+    --gray-2:#f1f5f4;
+    --shadow:0 10px 30px rgba(18,45,38,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:14px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:18px 22px 12px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:280px}
+  .logo{
+    width:46px;height:46px;flex:0 0 46px;border-radius:14px;
+    background:linear-gradient(135deg,#1f7a5c,#2ea37a);
+    color:#fff;font-weight:800;font-size:16px;letter-spacing:.5px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(31,122,92,.28);
+  }
+  .brand h1{font-size:19px;margin:0 0 2px;font-weight:700;letter-spacing:.3px}
+  .brand p{margin:0;color:var(--muted);font-size:12px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);
+    background:#fff;
+    padding:9px 14px;
+    border-radius:10px;
+    font-size:13px;
+    transition:.15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{border-color:#c9d8d2;background:#fbfdfc}
+  .btn.primary{
+    background:linear-gradient(135deg,#1f7a5c,#2a9b77);
+    border-color:#1f7a5c;color:#fff;
+    box-shadow:0 6px 14px rgba(31,122,92,.22);
+  }
+  .btn.primary:hover{filter:brightness(1.04);background:linear-gradient(135deg,#1f7a5c,#2a9b77)}
+  .btn.danger{color:var(--red);border-color:#f1c9c4}
+  .btn.danger:hover{background:var(--red-2)}
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    padding:6px 22px 12px;
+  }
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;
+    box-shadow:0 4px 16px rgba(18,45,38,.03);
+  }
+  .stat span{display:block;color:var(--muted);font-size:12px}
+  .stat b{display:block;font-size:26px;line-height:1.2;margin:3px 0 2px;letter-spacing:.5px}
+  .stat small{color:#8a9994;font-size:11px}
+
+  .filters{
+    display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;
+    padding:0 22px 14px;
+  }
+  .field{display:flex;flex-direction:column;gap:4px;min-width:120px}
+  .field.grow{flex:1;min-width:220px}
+  .field label{font-size:11px;color:var(--muted);padding-left:2px}
+  .field input,.field select{
+    border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:9px 11px;outline:none;width:100%;
+  }
+  .field input:focus,.field select:focus{border-color:#8fc2af;box-shadow:0 0 0 3px rgba(31,122,92,.1)}
+  .check{
+    display:flex;align-items:center;gap:6px;font-size:12px;color:#3d524c;
+    padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    user-select:none;white-space:nowrap;
+  }
+  .check input{accent-color:var(--green);width:15px;height:15px;margin:0}
+
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:16px;
+    padding:0 22px 18px;
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .panel-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:14px 16px 10px;
+  }
+  .panel-head h2{margin:0;font-size:15px}
+  .panel-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+  .pill{
+    background:var(--green-2);color:var(--green);
+    border:1px solid #cfe8de;border-radius:999px;
+    padding:4px 10px;font-size:12px;white-space:nowrap;
+  }
+  .map-panel{display:flex;flex-direction:column;min-height:620px}
+  .map-box{position:relative;flex:1;min-height:520px;background:#e9efec}
+  #map{width:100%;height:100%;min-height:520px}
+  .map-overlay{
+    position:absolute;inset:0;z-index:20;
+    background:rgba(238,244,241,.82);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:22px;
+  }
+  .map-overlay.hidden{display:none}
+  .overlay-card{
+    max-width:390px;text-align:center;background:#fff;border-radius:16px;
+    border:1px solid var(--line);padding:24px 28px;box-shadow:0 18px 50px rgba(18,45,38,.14);
+  }
+  .overlay-icon{font-size:30px;line-height:1;margin-bottom:8px}
+  .overlay-card h3{margin:0 0 6px;font-size:16px}
+  .overlay-card p{margin:0 0 14px;color:var(--muted);font-size:12px}
+  .overlay-card .tiny{margin:10px 0 0;color:#92a29c}
+  .map-hint{
+    padding:8px 16px;font-size:11px;color:#7d8e88;border-top:1px solid var(--line);
+    background:#fbfdfc;
+  }
+
+  .table-panel{display:flex;flex-direction:column;min-height:620px;max-height:720px}
+  .table-scroll{flex:1;overflow:auto;padding:0 6px 6px}
+  table{width:100%;border-collapse:collapse;min-width:600px}
+  thead th{
+    position:sticky;top:0;z-index:2;
+    background:#f8fbfa;color:#6b7d76;font-weight:600;font-size:11px;
+    text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td:nth-child(5), thead th:nth-child(5){white-space:nowrap}
+  tbody td{
+    padding:11px 7px;border-bottom:1px solid #edf3f0;vertical-align:top;
+  }
+  tbody tr{cursor:pointer;transition:background .12s ease}
+  tbody tr:hover{background:#f7fbf9}
+  tbody tr.selected{
+    background:#eef8f4;
+    box-shadow:inset 3px 0 0 var(--green);
+  }
+  tbody tr.selected .row-title{color:var(--green)}
+  .row-title{font-weight:650;font-size:12.5px;line-height:1.4;color:#22332e}
+  .row-title.hit{color:var(--green)}
+  .row-meta{font-size:11px;color:#7b8c86;margin-top:3px;line-height:1.4}
+  .row-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .tag{
+    display:inline-flex;align-items:center;gap:3px;
+    font-size:10px;line-height:1.5;border-radius:5px;padding:1px 5px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .tag-green{background:#e9f6f0;color:#157250;border-color:#cde9de}
+  .tag-orange{background:#fff3e3;color:#a45a05;border-color:#f4dabb}
+  .tag-red{background:#fdecea;color:#a83225;border-color:#f5cbc5}
+  .tag-gray{background:#f1f5f4;color:#5f716b;border-color:#e1e9e5}
+  .typebadge{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:600;
+    color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);
+    border:1px solid color-mix(in srgb,var(--c) 25%,#fff);
+    white-space:nowrap;
+  }
+  .dot{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--pin,#64748b);
+    border:2px solid #fff;
+    box-shadow:0 3px 10px rgba(0,0,0,.28);
+    color:#fff;font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease,box-shadow .15s ease;
+    cursor:pointer;
+  }
+  .dot.selected{
+    box-shadow:0 0 0 6px rgba(37,99,235,.22),0 4px 12px rgba(0,0,0,.35);
+    transform:scale(1.18);
+  }
+  .status{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .status.active{color:#17805c}
+  .status.expired{color:#b83b2e}
+  .status.pending{color:#c96a08}
+  .status.gray{color:#7b8c86}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
+  .num small{font-size:10px;color:#879791;margin-left:1px}
+  .rent{font-weight:650}
+  .rent.within{color:var(--green)}
+  .muted{color:#92a29c}
+  .table-note{
+    padding:10px 16px 12px;border-top:1px solid var(--line);
+    font-size:11px;color:#899994;background:#fbfdfc;
+  }
+  .empty{padding:46px 16px;text-align:center;color:#889993;font-size:12px}
+
+  footer{padding:0 22px 26px}
+  details.sources{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;box-shadow:0 4px 16px rgba(18,45,38,.03);
+  }
+  details.sources summary{cursor:pointer;font-weight:600;font-size:12.5px;color:#3a5049}
+  .source-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px}
+  .source-grid h4{margin:0 0 6px;font-size:12px;color:#3a5049}
+  .source-grid ul{margin:0;padding-left:18px;color:#63766f;font-size:12px}
+  .source-grid li{margin:4px 0}
+  .tiny{font-size:11px;color:#93a29d}
+  .foot-note{font-size:11px;color:#93a29d;margin:10px 2px 0;line-height:1.6}
+
+  /* modal */
+  .modal{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(16,32,27,.46);
+    display:none;align-items:center;justify-content:center;padding:20px;
+    backdrop-filter:blur(3px);
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    background:#fff;border-radius:18px;width:min(560px,100%);
+    max-height:92vh;display:flex;flex-direction:column;
+    box-shadow:0 26px 80px rgba(10,28,22,.32);
+    overflow:hidden;
+  }
+  .modal-card.wide{width:min(820px,100%)}
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 20px;border-bottom:1px solid var(--line);
+  }
+  .modal-head h3{margin:0;font-size:16px}
+  .icon-btn{
+    width:30px;height:30px;border:0;background:#f4f8f6;border-radius:8px;
+    font-size:18px;line-height:1;color:#61746d;
+  }
+  .icon-btn:hover{background:#e9f1ed}
+  .modal-body{padding:18px 20px;overflow:auto}
+  .modal-foot{
+    display:flex;justify-content:flex-end;gap:8px;
+    padding:14px 20px;border-top:1px solid var(--line);background:#fbfdfc;
+  }
+  .steps{margin:0 0 16px;padding-left:20px;color:#5d716a;font-size:12px}
+  .steps li{margin:5px 0}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  .form-grid .full{grid-column:1/-1}
+  .form-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#52665f}
+  .form-grid input,.form-grid select,.form-grid textarea{
+    border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;outline:none;width:100%;
+  }
+  .form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{
+    border-color:#8fc2af;box-shadow:0 0 0 3px rgba(31,122,92,.1);
+  }
+  .form-grid textarea{resize:vertical;min-height:52px}
+  .key-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:12px;color:#52665f}
+  .key-field input{border:1px solid var(--line);border-radius:9px;padding:9px 10px;outline:none}
+  .key-field input:focus{border-color:#8fc2af;box-shadow:0 0 0 3px rgba(31,122,92,.1)}
+  .key-help{background:#f7fbf9;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12px;color:#5e716a;margin-top:4px}
+  .key-help code{background:#edf4f1;border-radius:4px;padding:1px 4px;font-size:11px}
+
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#18342b;color:#fff;padding:10px 16px;border-radius:10px;
+    font-size:12.5px;opacity:0;pointer-events:none;transition:.2s ease;z-index:200;
+    max-width:86vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22);
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* info window */
+  .iw{width:308px;max-width:100%;padding:2px 0}
+  .iw-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;align-items:center}
+  .iw h3{margin:0 0 5px;font-size:14px;line-height:1.4}
+  .iw-addr{font-size:11.5px;color:#6c7f78;margin-bottom:10px;line-height:1.45}
+  .iw-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-bottom:10px}
+  .iw-grid div{display:flex;flex-direction:column;gap:1px}
+  .iw-grid span{font-size:10px;color:#93a29d}
+  .iw-grid b{font-size:12px;font-weight:650;color:#2b4039}
+  .iw-note{font-size:11px;color:#687b74;background:#f7faf9;border-radius:8px;padding:8px 9px;margin:0 0 9px;line-height:1.55}
+  .iw-foot{font-size:11px;color:#6a7d76;margin-bottom:6px}
+  .iw-link{font-size:11.5px;font-weight:600}
+
+  @media (max-width: 1100px){
+    .layout{grid-template-columns:1fr}
+    .map-panel,.table-panel{min-height:auto;max-height:none}
+    .map-box,#map{min-height:430px}
+    .table-panel{max-height:640px}
+  }
+  @media (max-width: 760px){
+    .topbar{padding:14px 14px 8px}
+    .brand h1{font-size:16px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 14px 10px}
+    .filters{padding:0 14px 12px}
+    .layout{padding:0 14px 14px}
+    .source-grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .stat b{font-size:22px}
+    .map-box,#map{min-height:360px}
+    footer{padding:0 14px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">CD</div>
+    <div>
+      <h1>成都 · 工作室 / 仓库 / 车库选址看板</h1>
+      <p>预算 ≤1.5万/年可接受（1万内最佳）· 有限公司注册 · 可停车优先 · 城区/天府新区/郫都专项</p>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="btnAdd">＋ 录入房源</button>
+    <button class="btn" id="btnKey">高德 Key</button>
+    <button class="btn" id="btnImport">导入 JSON</button>
+    <button class="btn" id="btnExport">导出 JSON</button>
+    <input type="file" id="fileImport" accept="application/json,.json" hidden />
+  </div>
+</header>
+
+<section class="stats" aria-label="概览">
+  <div class="stat"><span>候选房源</span><b id="statTotal">0</b><small>公开挂牌 / 摘录</small></div>
+  <div class="stat"><span>预算内线索</span><b id="statBudget">0</b><small id="statBudgetSub">年租 ≤ 1 万元 · 含待确认</small></div>
+  <div class="stat"><span>官方来源</span><b id="statOfficial">0</b><small>公共资源 / 农交所 / 园区</small></div>
+  <div class="stat"><span>挂网中</span><b id="statActive">0</b><small>仍在公告期内</small></div>
+</section>
+
+<section class="filters" aria-label="筛选">
+  <div class="field grow">
+    <label for="fSearch">搜索</label>
+    <input id="fSearch" type="search" placeholder="名称、地址、来源、备注…" />
+  </div>
+  <div class="field">
+    <label for="fType">类型</label>
+    <select id="fType"><option value="">全部类型</option></select>
+  </div>
+  <div class="field">
+    <label for="fDistrict">区域</label>
+    <select id="fDistrict"><option value="">全部区域</option></select>
+  </div>
+  <div class="field">
+    <label for="fStatus">状态</label>
+    <select id="fStatus"><option value="">全部状态</option></select>
+  </div>
+  <label class="check"><input type="checkbox" id="fBudget" /> 仅 ≤1万/年</label>
+  <label class="check"><input type="checkbox" id="fSoftBudget" /> ≤1.5万（放宽）</label>
+  <label class="check"><input type="checkbox" id="fParking" /> 有停车</label>
+</section>
+
+<main class="layout">
+  <section class="panel map-panel">
+    <div class="panel-head">
+      <div>
+        <h2>地图</h2>
+        <p>点击标记 → 表格高亮；点击表格行 → 地图定位</p>
+      </div>
+      <span class="pill" id="locatedInfo">0 已定位</span>
+    </div>
+    <div class="map-box">
+      <div id="map"></div>
+      <div id="mapOverlay" class="map-overlay"></div>
+    </div>
+    <div class="map-hint" id="mapHint">地图标记为地址近似定位；挂牌价格与状态以原始公告/电话为准。</div>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="panel-head">
+      <div>
+        <h2>候选房源</h2>
+        <p>按年租从低到高排序；行与地图标记双向联动</p>
+      </div>
+      <span class="pill" id="countPill">0 条</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>名称 / 来源</th>
+            <th>类型</th>
+            <th>面积</th>
+            <th>年租</th>
+            <th>区域</th>
+            <th>状态</th>
+            <th>可注册</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="table-note">
+      提示：车库/车位通常不能作为公司住所；仓库、厂房、商办需核对产权用途与不动产核验。所有“可注册”结论都应在签约前向属地市场监管部门确认。
+    </div>
+  </section>
+</main>
+
+<footer>
+  <details class="sources">
+    <summary>数据来源与合规说明（点击展开）</summary>
+    <div class="source-grid">
+      <div>
+        <h4>优先来源（官方 / 半官方）</h4>
+        <ul>
+          <li><a href="https://www.cdggzy.com/" target="_blank" rel="noopener">成都市公共资源交易服务中心</a> — 国有企业、行政事业单位资产出租公告。</li>
+          <li><a href="https://www.cdaee.com/nccq/" target="_blank" rel="noopener">四川省农村产权综合交易平台</a> — 粮企、村集体等资产出租。</li>
+          <li><a href="https://dbxq.chengdu.gov.cn/" target="_blank" rel="noopener">成都东部新区管委会</a> — 园区载体、招商、外贸政策。</li>
+          <li>园区运营方、国企载体招商联系人、街道/投促部门。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>本页的处理边界</h4>
+        <ul>
+          <li>不采集、不展示小红书等平台的“低价引流”信息。</li>
+          <li>58 / 安居客等商业平台只做人工浏览摘录，不批量抓取、不转售数据。</li>
+          <li>每条记录保留来源链接、公告日期、截止时间与核实状态。</li>
+          <li>价格、停车、可注册性都以电话确认和现场踏勘为准。</li>
+        </ul>
+      </div>
+    </div>
+    <p class="tiny">本页是本地工具原型，数据存于当前浏览器；高德 Key 仅保存在本机 localStorage，不会上传。公开挂牌可能已成交、延期或变更，请以原始公告为准。</p>
+  </details>
+  <p class="foot-note">v0.5 原型 · 全成都 47 条官方线索（五城区/天府新区/郫都已专项覆盖）· 预算 ≤1.5万可谈 · 有限公司注册地址需另行核验 · 外贸政策见 trade-policy-zh.md</p>
+</footer>
+
+<!-- Key modal -->
+<div class="modal" id="keyModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+    <div class="modal-head">
+      <h3 id="keyModalTitle">高德地图 Key</h3>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <ol class="steps">
+        <li>打开 <a href="https://lbs.amap.com/" target="_blank" rel="noopener">lbs.amap.com</a>（高德开放平台），注册并登录，完成开发者实名认证。</li>
+        <li>进入控制台 → 应用管理 → 创建新应用 → 添加 Key。</li>
+        <li>服务平台选择 <b>Web端（JS API）</b>，创建后会得到 Key 和「安全密钥」。</li>
+        <li>把 Key 与安全密钥填在下面；本页面只做本地展示，Key 不会上传。</li>
+      </ol>
+      <label class="key-field">Web端（JS API）Key
+        <input id="keyInput" type="text" autocomplete="off" placeholder="例如：2f8c…" />
+      </label>
+      <label class="key-field">安全密钥（jscode）
+        <input id="codeInput" type="text" autocomplete="off" placeholder="与 Key 配套的 securityJsCode" />
+      </label>
+      <div class="key-help">
+        控制台：<a href="https://console.amap.com/dev/key/app" target="_blank" rel="noopener">console.amap.com/dev/key/app</a> ·
+        文档：<a href="https://lbs.amap.com/api/javascript-api-v2/prerequisites" target="_blank" rel="noopener">JS API 2.0 准备</a>
+        <br />本地打开测试时，建议先不要在控制台设置域名白名单；如果设置了，需要加入你实际访问的域名。
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>取消</button>
+      <button class="btn primary" id="saveKey">保存并重载</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add listing modal -->
+<div class="modal" id="addModal" aria-hidden="true">
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-head">
+      <h3 id="addModalTitle">录入房源</h3>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="addForm">
+        <div class="form-grid">
+          <label class="full">名称 *
+            <input name="name" required placeholder="例如：XX园区 X 栋 X 层" />
+          </label>
+          <label>区域 / 区县
+            <input name="district" list="districtList" value="成都东部新区" />
+          </label>
+          <label>类型 *
+            <select name="type" required>
+              <option value="仓库">仓库</option>
+              <option value="车库/车位">车库 / 车位</option>
+              <option value="办公室/工作室">办公室 / 工作室</option>
+              <option value="园区/厂房">园区 / 厂房</option>
+              <option value="商铺">商铺</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label>面积（㎡）
+            <input name="area" type="number" min="0" step="0.01" placeholder="例如 80" />
+          </label>
+          <label>月租（元）
+            <input name="monthlyRent" type="number" min="0" step="0.01" placeholder="与年租二选一即可" />
+          </label>
+          <label>年租（元）
+            <input name="annualRent" type="number" min="0" step="0.01" placeholder="与月租二选一即可" />
+          </label>
+          <label>可注册状态
+            <select name="registerStatus">
+              <option value="待核实">待核实</option>
+              <option value="可注册（待确认）">可注册（待确认）</option>
+              <option value="已确认可注册">已确认可注册</option>
+              <option value="不可注册">不可注册</option>
+            </select>
+          </label>
+          <label>停车
+            <select name="parking">
+              <option value="待核实">待核实</option>
+              <option value="有">有</option>
+              <option value="无">无</option>
+              <option value="路边/公共">路边 / 公共</option>
+            </select>
+          </label>
+          <label>挂牌状态
+            <select name="status">
+              <option value="在挂">在挂</option>
+              <option value="已截止">已截止</option>
+              <option value="已租/售">已租 / 售</option>
+              <option value="参考">参考</option>
+            </select>
+          </label>
+          <label>来源
+            <select name="source">
+              <option value="成都公共资源交易">成都公共资源交易</option>
+              <option value="成都农交所">成都农交所</option>
+              <option value="园区/管委会招商">园区 / 管委会招商</option>
+              <option value="58同城（手动浏览）">58同城（手动浏览）</option>
+              <option value="安居客（手动浏览）">安居客（手动浏览）</option>
+              <option value="其他平台（手动浏览）">其他平台（手动浏览）</option>
+              <option value="中介/朋友">中介 / 朋友</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label class="full">地址 *（用于地图定位）
+            <input name="address" required placeholder="尽量写到门牌号或园区楼栋" />
+          </label>
+          <label class="full">来源链接
+            <input name="sourceUrl" type="url" placeholder="https://…" />
+          </label>
+          <label>联系人
+            <input name="contact" />
+          </label>
+          <label>电话
+            <input name="phone" />
+          </label>
+          <label class="full">备注
+            <textarea name="notes" rows="2" placeholder="产权用途、是否可注册、停车、押付方式、截止时间…"></textarea>
+          </label>
+        </div>
+        <datalist id="districtList">
+          <option value="成都东部新区"></option>
+          <option value="简阳市"></option>
+          <option value="锦江区"></option>
+          <option value="龙泉驿区"></option>
+          <option value="双流区"></option>
+          <option value="成华区"></option>
+          <option value="青白江区"></option>
+          <option value="新都区"></option>
+          <option value="其他"></option>
+        </datalist>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>取消</button>
+      <button class="btn primary" id="saveAdd">保存到本机</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   成都 · 工作室/仓库/车库选址看板  v0.1
+   - 单文件、本地优先；数据存 localStorage
+   - 高德 JS API 2.0：Key + securityJsCode 在页面内填写
+   ============================================================ */
+
+const APP_CONFIG = {
+  amapKey: "772ded388b0bd94eb027115ac9ca91d0",
+  amapSecurityCode: "00a9193bc04f902ac0e0428bab49aea3"
+};
+
+const LS_SETTINGS = "chengduStudioFinder.settings.v1";
+const LS_USER = "chengduStudioFinder.userListings.v1";
+const BUDGET = 10000;
+const SOFT_BUDGET = 15000;
+
+const TYPE_COLORS = {
+  "仓库": "#c96a08",
+  "车库/车位": "#7c3aed",
+  "办公室/工作室": "#2563eb",
+  "园区/厂房": "#1f7a5c",
+  "商铺": "#a45a05",
+  "其他": "#64748b"
+};
+const TYPE_CHARS = {
+  "仓库": "仓",
+  "车库/车位": "车",
+  "办公室/工作室": "办",
+  "园区/厂房": "园",
+  "商铺": "铺",
+  "其他": "址"
+};
+
+/* ---------- 初始公开挂牌线索（均为公开公告摘录） ---------- */
+const SEED = [
+  {
+    id: "seed-nongjiao-1",
+    name: "东部新区石板西路71号仓房（539.52㎡）",
+    district: "成都东部新区",
+    type: "仓库",
+    area: 539.52,
+    annualRent: 7510,
+    address: "成都东部新区石板凳镇石板西路71号",
+    lng: 104.491718,
+    lat: 30.316065,
+    registerStatus: "待核实",
+    parking: "待核实",
+    status: "已截止",
+    source: "成都农交所·简阳",
+    sourceUrl: "https://zc.cdaee.com:18080/jianyangnccq/jyxx/018003/018003001/018003001001/20260428/57878012-d4c3-481c-b375-409e590f323b.html",
+    contact: "苏玻（交易机构）/ 刘老师",
+    phone: "15908417125 / 028-60939726",
+    announcedAt: "2026-04-28",
+    deadline: "2026-05-27 16:00",
+    official: true,
+    notes: "国有粮企资产，仓储用途，砖木结构，1 层，简装；挂牌单价 7510 元/年，5 年期，第 3 年起租金上涨 5%，交易保证金 500 元。公告报名已截止，是否延牌/重新挂牌需电话确认；能否作为有限公司注册地址需向登记机关核实。"
+  },
+  {
+    id: "seed-chengtou-1",
+    name: "城投智能网联产业园 B1 栋 2 层 02 号（665.35㎡）",
+    district: "成都东部新区",
+    type: "办公室/工作室",
+    area: 665.35,
+    monthlyRent: 13307,
+    annualRent: 159684,
+    address: "成都东部新区简阳大道三段666号",
+    lng: 104.547644,
+    lat: 30.410937,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=69A5F1FC82614E98994B52505E8DB3C0",
+    contact: "业主方 028-81369966",
+    phone: "028-81369966",
+    announcedAt: "2026-12-11",
+    deadline: "2026-12-25 16:00",
+    official: true,
+    notes: "国有企业资产，研发办公，20 元/㎡/月，租期 5 年，无租金递增；竞买保证金 13,307 元；报名截止 2026-12-25 16:00。面积和年租远超预算，仅作区域官方租金参考。"
+  },
+  {
+    id: "seed-jianzhou-1",
+    name: "简州新城新经济产业园 A 区（厂房招商）",
+    district: "成都东部新区",
+    type: "园区/厂房",
+    area: null,
+    annualRent: null,
+    address: "成都东部新区简州新城新经济产业园",
+    lng: 104.48458,
+    lat: 30.496722,
+    registerStatus: "待核实",
+    parking: "待核实",
+    status: "在挂",
+    source: "简州新城管委会（公众号）",
+    sourceUrl: "https://mp.weixin.qq.com/s?__biz=MzUxMTY0OTI5MA%3D%3D&mid=2247552305&idx=1&sn=bffdc972db234feb6bbb114060ae2242",
+    contact: "园区招商",
+    phone: "",
+    announcedAt: "",
+    deadline: "",
+    official: true,
+    notes: "公众号招商信息：A 区有标准双层厂房等载体，面积选择较灵活。公开招商表格显示部分报价：9# 厂房 3F 整层 2565㎡，13 元/㎡/月；办公研发楼 4F 整层 2473㎡，23 元/㎡/月；均为整层、可定制，具体以招商方为准。面积大、年租远超预算，可作为区域租金参考。"
+  },
+  {
+    id: "seed-yunlong-89",
+    name: "简阳市云龙镇原云龙粮站8、9仓（467.26㎡）",
+    district: "简阳市",
+    cluster: "云龙粮站",
+    type: "仓库",
+    area: 467.26,
+    annualRent: 7177,
+    address: "简阳市云龙镇文化路59号17幢1层",
+    lng: 104.567529,
+    lat: 30.390209,
+    registerStatus: "待核实",
+    parking: "待核实",
+    status: "已截止",
+    source: "成都农交所·简阳",
+    sourceUrl: "https://zc.cdaee.com:18080/jianyangnccq/jyxx/018003/018003001/018003001001/20260318/90d5dd5e-1846-46c8-89da-f809e3e28738.html",
+    contact: "苏老师 / 刘老师",
+    phone: "15908417125 / 028-60939726",
+    announcedAt: "2026-03-18",
+    deadline: "2026-06-01 16:00",
+    official: true,
+    notes: "国有粮企资产，生产用房/仓储，砖木结构，1 层，简装；挂牌单价 7,177 元/年，5 年期，第 3 年起租金上涨 5%，交易保证金 500 元。公告报名截止 2026-06-01；公告期满无合格意向可延牌（5 个工作日一周期），当前状态需电话确认。位于简阳市云龙镇，非东部新区，距主城较远。"
+  },
+  {
+    id: "seed-yunlong-10",
+    name: "简阳市云龙镇原云龙粮站10号仓（598.90㎡）",
+    district: "简阳市",
+    cluster: "云龙粮站",
+    type: "仓库",
+    area: 598.9,
+    annualRent: 9199,
+    address: "简阳市云龙镇文化路39号19幢1层",
+    lng: 104.567529,
+    lat: 30.390209,
+    registerStatus: "待核实",
+    parking: "待核实",
+    status: "已截止",
+    source: "成都农交所·简阳",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002007/002007001/20260318/ee914706-87ce-4dc7-b9df-519457caf1f1.html",
+    contact: "刘老师",
+    phone: "028-60939726",
+    announcedAt: "2026-03-18",
+    deadline: "",
+    official: true,
+    notes: "国有粮企资产，仓库，其他结构，1 层，简装；挂牌单价 9,199 元/年，5 年期，第 3 年起租金上涨 5%，交易保证金 500 元。公告日期 2026-03-18；当前状态需电话确认。位于简阳市云龙镇，非东部新区。"
+  },
+  {
+    id: "seed-shipan-c-1",
+    name: "石盘C 山水云居 C1/6#-2-2（68.53㎡）",
+    district: "成都东部新区",
+    cluster: "石盘C 山水云居",
+    type: "商铺",
+    area: 68.53,
+    monthlyRent: 822.36,
+    annualRent: 9868.32,
+    address: "成都东部新区石盘街道山水云居",
+    lng: 104.411952,
+    lat: 30.480985,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都简投城市运营（公共资源交易）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=AC4584F8594A4C7D93298BFA5CF4A8D7",
+    resultUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=B5CCFB21AA9B4D3D92D949D8844171FD",
+    contact: "简投城市运营 / 代老师",
+    phone: "028-81365560 / 18281114716",
+    announcedAt: "2026-09-30",
+    deadline: "2026-10-20 16:00",
+    official: true,
+    notes: "石盘C 山水云居社区商业，2 层；起拍价 12 元/㎡/月（年租约 9,868 元）。2026-10-21 结果公示为流标（无有效报价），可电话询问是否仍可承租或等待下一批；租期 1-3 年、无递增、保证金 5,000 元；表内为起拍租金，不含物业费。可否作为公司注册地址需核实。"
+  },
+  {
+    id: "seed-shipan-c-2",
+    name: "石盘C 山水云居 C1/1#-2-6（72.58㎡）",
+    district: "成都东部新区",
+    cluster: "石盘C 山水云居",
+    type: "商铺",
+    area: 72.58,
+    monthlyRent: 798.38,
+    annualRent: 9580.56,
+    address: "成都东部新区石盘街道山水云居",
+    lng: 104.411952,
+    lat: 30.480985,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都简投城市运营（公共资源交易）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=AC4584F8594A4C7D93298BFA5CF4A8D7",
+    resultUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=B5CCFB21AA9B4D3D92D949D8844171FD",
+    contact: "简投城市运营 / 代老师",
+    phone: "028-81365560 / 18281114716",
+    announcedAt: "2026-09-30",
+    deadline: "2026-10-20 16:00",
+    official: true,
+    notes: "石盘C 山水云居社区商业，2 层；起拍价 11 元/㎡/月（年租约 9,581 元）。2026-10-21 结果公示为流标（无有效报价），可电话询问是否仍可承租或等待下一批；租期 1-3 年、无递增、保证金 5,000 元；表内为起拍租金，不含物业费。可否作为公司注册地址需核实。"
+  },
+  {
+    id: "seed-shipan-c-3",
+    name: "石盘C 山水云居 C1/6#-2-1（72.43㎡）",
+    district: "成都东部新区",
+    cluster: "石盘C 山水云居",
+    type: "商铺",
+    area: 72.43,
+    monthlyRent: 796.73,
+    annualRent: 9560.76,
+    address: "成都东部新区石盘街道山水云居",
+    lng: 104.411952,
+    lat: 30.480985,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都简投城市运营（公共资源交易）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=AC4584F8594A4C7D93298BFA5CF4A8D7",
+    resultUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=B5CCFB21AA9B4D3D92D949D8844171FD",
+    contact: "简投城市运营 / 代老师",
+    phone: "028-81365560 / 18281114716",
+    announcedAt: "2026-09-30",
+    deadline: "2026-10-20 16:00",
+    official: true,
+    notes: "石盘C 山水云居社区商业，2 层；起拍价 11 元/㎡/月（年租约 9,561 元）。2026-10-21 结果公示为流标（无有效报价），可电话询问是否仍可承租或等待下一批；租期 1-3 年、无递增、保证金 5,000 元；表内为起拍租金，不含物业费。可否作为公司注册地址需核实。"
+  },
+  {
+    id: "seed-pz-206",
+    name: "彭州天彭东大街17号2幢206号（16.43㎡）",
+    district: "彭州市",
+    type: "办公室/工作室",
+    area: 16.43,
+    annualRent: 1578,
+    address: "四川省成都市彭州市天彭街道东大街17号",
+    lng: 103.943659,
+    lat: 30.983721,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261209/ff1065a4-6c16-4062-ab5b-a6bfddfbcda4.html",
+    contact: "彭州国资",
+    phone: "028-83800642",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-22 16:00",
+    official: true,
+    notes: "彭州国资商业办公（非住宅），16.43㎡，起拍 1,578 元/年（约 8 元/㎡/月），5 年租期不递增，保证金低。面积很小，适合只当注册地址+偶尔放东西；能否注册公司、停车需电话确认。"
+  },
+  {
+    id: "seed-pz-205",
+    name: "彭州天彭东大街17号2幢205号（16.43㎡）",
+    district: "彭州市",
+    type: "办公室/工作室",
+    area: 16.43,
+    annualRent: 1578,
+    address: "四川省成都市彭州市天彭街道东大街17号",
+    lng: 103.943659,
+    lat: 30.983721,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261209/ff1065a4-6c16-4062-ab5b-a6bfddfbcda4.html",
+    contact: "彭州国资",
+    phone: "028-83800642",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-22 16:00",
+    official: true,
+    notes: "与 206 号同批次，16.43㎡ 起拍 1,578 元/年，5 年不递增。面积很小，适合只当注册地址；能否注册公司、停车需电话确认。"
+  },
+  {
+    id: "seed-pz-chaoyang",
+    name: "彭州致和朝阳南路300/302/306号（33.29㎡）",
+    district: "彭州市",
+    type: "商铺",
+    area: 33.29,
+    annualRent: 9957,
+    address: "四川省成都市彭州市致和街道朝阳南路300号",
+    lng: 103.948667,
+    lat: 30.974945,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261209/ff1065a4-6c16-4062-ab5b-a6bfddfbcda4.html",
+    contact: "彭州国资",
+    phone: "028-83800642",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-22 16:00",
+    official: true,
+    notes: "33.29㎡，起拍 9,957 元/年（约 25 元/㎡/月），刚好卡在 1 万元预算内。同公告还有丰林苑 126.97㎡（12,192 元/年，略超）和清白江西路 536.72㎡（39,000 元/年，折 6.06 元/㎡/月，可合租）。"
+  },
+  {
+    id: "seed-pj-jinhe",
+    name: "蒲江金鹤苑底商·文婧大道6号（33.13㎡）",
+    district: "蒲江县",
+    type: "商铺",
+    area: 33.13,
+    annualRent: 5400,
+    address: "四川省成都市蒲江县金鹤苑",
+    lng: 103.506991,
+    lat: 30.183976,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261216/86cdea7a-ec1f-4de4-b1d0-f504f5248bb4.html",
+    contact: "蒲江国资",
+    phone: "028-88555232",
+    announcedAt: "2026-12-16",
+    deadline: "2026-12-29 16:00",
+    official: true,
+    notes: "金鹤苑小区底商（鹤山街道文婧大道6号），33.13㎡，起拍 5,400 元/年（约 13.6 元/㎡/月），无递增，1-5 年可选，2026-12-16 刚发布。小区底商适合当工作室+注册地址；停车、产权用途、能否注册需电话确认。地图按『蒲江县金鹤苑』定位。"
+  },
+  {
+    id: "seed-ql-313",
+    name: "邛崃农创工坊313办公室（天府现代种业园，36㎡）",
+    district: "邛崃市",
+    type: "办公室/工作室",
+    area: 36,
+    annualRent: 8640,
+    address: "四川省成都市邛崃市天府现代种业园",
+    lng: 103.520211,
+    lat: 30.404768,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261215/a3b59d10-6072-4048-928d-b01a6f85fdeb.html",
+    contact: "种业园运营方",
+    phone: "15208416169 / 028-88771120",
+    announcedAt: "2026-12-15",
+    deadline: "2026-12-28 16:00",
+    official: true,
+    notes: "园区内办公室（农创工坊 313），36㎡，起拍 8,640 元/年（20 元/㎡/月），5 年不递增。园区办公室最适合注册公司，且可能享受园区/农业类扶持政策；停车与注册地址需电话确认。"
+  },
+  {
+    id: "seed-jy-gongyuan",
+    name: "简阳简城公园后街72号用房（24.35㎡）",
+    district: "简阳市",
+    type: "办公室/工作室",
+    area: 24.35,
+    annualRent: 9210,
+    address: "四川省成都市简阳市简城街道公园后街72号",
+    lng: 104.543641,
+    lat: 30.397456,
+    registerStatus: "待核实",
+    parking: "待核实",
+    status: "在挂",
+    source: "成德眉资交易专区（省网同步）",
+    sourceUrl: "https://www.msggzy.org.cn/front/cdmz/024005/024005001/20261214/cdmz19b18667-5af8-42a6-8ed1-0b6dddae8887.html",
+    contact: "简阳国资",
+    phone: "028-27261139",
+    announcedAt: "2026-12-14",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "原校内宿舍底楼附属通道用房，24.35㎡，起拍 9,210 元/年（约 31.5 元/㎡/月），第 2 年起每年递增 6%。注意：业态标注为『公益事业』，能否注册公司必须先电话确认；距主城较远。"
+  },
+  {
+    id: "seed-lq-parking",
+    name: "龙泉驿幸阳路388号新里桃溪川地下车位",
+    district: "龙泉驿区",
+    type: "车库/车位",
+    area: 28.5,
+    annualRent: 1560,
+    address: "四川省成都市龙泉驿区幸阳路388号",
+    lng: 104.288381,
+    lat: 30.606037,
+    registerStatus: "不可注册",
+    parking: "有",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=E92C7EB06219472194A91520195DCB9F",
+    contact: "成都建工四建",
+    phone: "028-64075760",
+    announcedAt: "2026-12",
+    deadline: "2026-12-16 16:00",
+    official: true,
+    notes: "地下车位，130 元/月（1,560 元/年），35 个月不递增，多编号可选。⚠ 报名今天（2026-12-16）16:00 截止，要买需立即报名。车位本身不能注册公司，只能解决停车；可与别处注册地址搭配。"
+  },
+  {
+    id: "seed-jt-131",
+    name: "金堂文化街131号门面（30.06㎡）",
+    district: "金堂县",
+    type: "商铺",
+    area: 30.06,
+    annualRent: 4329,
+    address: "四川省成都市金堂县赵镇文化街131号",
+    lng: 104.436286,
+    lat: 30.853896,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成德眉资交易专区（结果公示）",
+    sourceUrl: "https://www.msggzy.org.cn/front/cdmz/024005/024005002/20261215/cdmze76d8dff-9d75-4794-ac8f-736649ded941.html",
+    contact: "金堂国资",
+    phone: "028-68507281",
+    announcedAt: "2026-12",
+    deadline: "2026-12-14 已截止",
+    official: true,
+    notes: "起拍 4,329 元/年（约 12 元/㎡/月），2026-12-15 公示流标（无有效报价）。可电话问是否重挂或直接洽谈。同批 119 号（20.09㎡，3,134 元/年）也流标。"
+  },
+  {
+    id: "seed-jt-119",
+    name: "金堂文化街119号门面（20.09㎡）",
+    district: "金堂县",
+    type: "商铺",
+    area: 20.09,
+    annualRent: 3134,
+    address: "四川省成都市金堂县赵镇文化街119号",
+    lng: 104.439517,
+    lat: 30.850765,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成德眉资交易专区（结果公示）",
+    sourceUrl: "https://www.msggzy.org.cn/front/cdmz/024005/024005002/20261215/cdmze76d8dff-9d75-4794-ac8f-736649ded941.html",
+    contact: "金堂国资",
+    phone: "028-68507281",
+    announcedAt: "2026-12",
+    deadline: "2026-12-14 已截止",
+    official: true,
+    notes: "起拍 3,134 元/年（约 13 元/㎡/月），2026-12-15 公示流标（无有效报价）。可电话问是否重挂或直接洽谈。"
+  },
+  {
+    id: "seed-qbj-maoyi",
+    name: "青白江国际贸易产业园10栋1楼147号（61.63㎡）",
+    district: "青白江区",
+    type: "办公室/工作室",
+    area: 61.63,
+    annualRent: 3252,
+    address: "四川省成都市青白江区国际贸易产业园",
+    lng: 104.299327,
+    lat: 30.852368,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "已租/售",
+    source: "四川省公共资源交易信息网（结果公示）",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003002/20261216/dea23d57-8561-436c-ad1a-205163449774.html",
+    contact: "园区运营",
+    phone: "028-60302575",
+    announcedAt: "2026-12-16",
+    deadline: "已成交",
+    official: true,
+    notes: "全市官方办公最低单价标杆：4.40 元/㎡/月，61.63㎡ 年租仅 3,252 元（2026-12-16 公示成交）。同园区 4 栋 3 楼 317 号 197.85㎡ 为 6.40 元/㎡/月（15,196 元/年）。国际贸易产业园 + 低价 = 强烈建议电话问后续批次/空房；青白江还有综保区外贸生态。"
+  },
+  {
+    id: "seed-pz-37",
+    name: "彭州隆丰丰林苑37栋1层102-2-2号（126.97㎡）",
+    district: "彭州市",
+    type: "商铺",
+    area: 126.97,
+    annualRent: 12192,
+    address: "四川省成都市彭州市隆丰街道丰林苑37栋",
+    lng: 103.859592,
+    lat: 31.03752,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261209/ff1065a4-6c16-4062-ab5b-a6bfddfbcda4.html",
+    contact: "彭州国资",
+    phone: "028-83800642",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-22 16:00",
+    official: true,
+    notes: "126.97㎡，起拍 12,192 元/年（8 元/㎡/月），略超预算 2,192 元，但单价极低、面积适中；若能接受 1.2 万/年，这是面积/价格平衡最好的一条。"
+  },
+  {
+    id: "seed-jh-275",
+    name: "锦华路一段275号4栋1层附7号（11.14㎡）",
+    district: "锦江区",
+    type: "商铺",
+    area: 11.14,
+    annualRent: 2040,
+    address: "成都市锦江区锦华路一段275号",
+    lng: 104.0996,
+    lat: 30.616855,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "锦江区国资招商服务中心（阿里资产·政府频道）",
+    sourceUrl: "https://zc-paimai.taobao.com/zc/notice_detail.htm?project_id=19322742&outside_source=null",
+    contact: "成都百年春熙资产运营有限公司",
+    phone: "",
+    announcedAt: "2026-12-10",
+    deadline: "2026-12-26 10:00",
+    official: true,
+    notes: "锦江区住建交局资产，11.14㎡ 底价仅 2,040 元/年（约 170 元/月，15.3 元/㎡/月），保证金 510 元，租期 1 年无递增。公告期至 12-24，竞价 12-25 10:00 至 12-26 10:00。全市城区最低价，面积小适合当注册地址；产权用途、能否注册需电话确认（公告未列电话，走竞价平台附件）。"
+  },
+  {
+    id: "seed-zb-beibei",
+    name: "站北北街42号10栋3单元7号（52.72㎡，仅限居住）",
+    district: "成华区",
+    type: "其他",
+    area: 52.72,
+    annualRent: 10200,
+    address: "成都市成华区站北北街42号",
+    lng: 104.073305,
+    lat: 30.710541,
+    registerStatus: "不可注册",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261215/4a900ef3-ffc1-4da4-8984-2404b58b420f.html",
+    contact: "周老师",
+    phone: "028-84301863",
+    announcedAt: "2026-12-15",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "国有直管公房，52.72㎡ 起拍 850 元/月（10,200 元/年），保证金 5,000 元。11 月首挂未成交后 12-15 再挂。⚠ 公告明确『仅限于居住使用』——可当临时落脚/放东西，**不能作为公司注册和办公用途**。"
+  },
+  {
+    id: "seed-wh-shuangfeng",
+    name: "武侯双丰中路256号1栋1楼4号（46.34㎡）",
+    district: "武侯区",
+    type: "商铺",
+    area: 46.34,
+    annualRent: 13902,
+    address: "成都市武侯区双丰中路256号",
+    lng: 104.017371,
+    lat: 30.639789,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "阿里资产·政府频道（官方招租公告）",
+    sourceUrl: "https://zc-paimai.taobao.com/zc/notice_detail.htm?project_id=19381001&outside_source=null",
+    contact: "刘老师",
+    phone: "18980941701",
+    announcedAt: "2026-12-15",
+    deadline: "2026-12-29 17:00",
+    official: true,
+    notes: "底楼商业门面 46.34㎡，25 元/㎡/月＝13,902 元/年，保证金 1,000 元，50㎡ 以下免租 1 个月。**第三次挂网（前两次无人成交＝可议价信号）**；公告明确要求『工商注册地址和税务登记地址需变更为租赁地址』→ 官方认可可作注册地址，最适合注册+工作室。公告 12-15 至 12-28，竞价 12-29。"
+  },
+  {
+    id: "seed-jh-fuzi",
+    name: "锦江福字街86号附6、7号（15㎡）",
+    district: "锦江区",
+    type: "商铺",
+    area: 15,
+    annualRent: 14400,
+    address: "成都市锦江区福字街86号",
+    lng: 104.086423,
+    lat: 30.656428,
+    registerStatus: "待核实",
+    parking: "待核实",
+    status: "在挂",
+    source: "阿里资产·政府频道（官方招租公告）",
+    sourceUrl: "https://zc-paimai.taobao.com/zc/notice_detail.htm?project_id=19344561&outside_source=null",
+    contact: "伍老师 / 任老师",
+    phone: "19013270139 / 18100827603",
+    announcedAt: "2026-12-11",
+    deadline: "2026-12-26 10:00",
+    official: true,
+    notes: "锦江核心地段小商铺 15㎡，80 元/㎡/月＝14,400 元/年（略超 1.5 万一点点），保证金 3,600 元，免租 1 个月，租期 2-5 年第 4 年递增 5%。⚠ 现状出租、**无不动产证、未通水和燃气**——注册地址可行性存疑，先电话确认。公告 12-11 至 12-24，竞价 12-25 至 12-26。"
+  },
+  {
+    id: "seed-wh-dashi-35",
+    name: "武侯大石西路35号（24.48㎡）",
+    district: "武侯区",
+    type: "商铺",
+    area: 24.48,
+    annualRent: 12485,
+    address: "成都市武侯区大石西路35号",
+    lng: 104.037523,
+    lat: 30.651021,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261215/0991d601-038b-4345-a040-d4d2f6d82072.html",
+    contact: "张老师",
+    phone: "028-87018874",
+    announcedAt: "2026-12-15",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "二环内商业门面 24.48㎡，42.5 元/㎡/月＝12,485 元/年，保证金 3,700 元，租期 5 年不递增。10-26、11-18、12-15 **连续三轮挂牌前两轮无人出价＝典型可议价标的**。报名截止 12-23 16:00，报价至 12-24 10:00。"
+  },
+  {
+    id: "seed-wh-dashi-7",
+    name: "武侯大石西路7号1楼17/19/27/33号（28.38㎡×4）",
+    district: "武侯区",
+    cluster: "大石西路",
+    type: "商铺",
+    area: 28.38,
+    annualRent: 14474,
+    address: "成都市武侯区大石西路7号",
+    lng: 104.038549,
+    lat: 30.651084,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261215/0991d601-038b-4345-a040-d4d2f6d82072.html",
+    contact: "张老师",
+    phone: "028-87018874",
+    announcedAt: "2026-12-15",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "二环内商业门面，17/19/27/33 号各 28.38㎡，42.5 元/㎡/月＝14,474 元/年，保证金 3,700-4,300 元，租期 5 年不递增；同批 31 号 46.96㎡ 约 22,992 元/年（超预算）。三轮流标重挂，可议价。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-ch-huailiu",
+    name: "成华槐柳二路106号（38.15㎡，三轮流标）",
+    district: "成华区",
+    type: "商铺",
+    area: 38.15,
+    annualRent: 13734,
+    address: "成都市成华区槐柳二路106号",
+    lng: 104.145445,
+    lat: 30.645376,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成华国资（结果公示）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=B07933E1E8194A3FB3832B8058608965",
+    contact: "尹女士（成华国资）",
+    phone: "028-60813126",
+    announcedAt: "2026-09-04",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "起拍 30 元/㎡/月＝13,734 元/年，38.15㎡。**2026-02-14、03-26、09-04 至少三轮『无有效报价』流标**＝最强议价捡漏标的，直接电话问下一轮或议价。"
+  },
+  {
+    id: "seed-ch-congshu",
+    name: "成华龙潭丛树家园朱家岭一路（49.51㎡起）",
+    district: "成华区",
+    type: "商铺",
+    area: 49.51,
+    annualRent: 11882,
+    address: "成都市成华区龙潭街道朱家岭一路",
+    lng: 104.16234,
+    lat: 30.672274,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都市公共资源交易服务中心 / 成德眉资专区",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=d73bdc202fc24a1493c320c295e6b54a",
+    resultUrl: "https://www.msggzy.org.cn/front/cdmz/024005/024005002/20261117/cdmz2c1587d1-6fd9-4425-801b-6b2d3f8bfef7.html",
+    contact: "朱老师（成都交投资产）",
+    phone: "028-87099251",
+    announcedAt: "2026-11-17",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "龙潭片区多间商铺 49.51-91.16㎡，起拍 20-21 元/㎡/月（49.51㎡≈11,882 元/年）。2026-04-27、11-11、11-17 多轮流标；**05-29 曾以 9-11 元/㎡/月低价成交**＝起拍价大幅可谈。三环内侧、有停车场条件。"
+  },
+  {
+    id: "seed-jn-quanshui",
+    name: "金牛泉水东路2号8幢附9号（25.8㎡，两轮流标）",
+    district: "金牛区",
+    type: "商铺",
+    area: 25.8,
+    annualRent: 7740,
+    address: "成都市金牛区泉水东路2号",
+    lng: 104.062127,
+    lat: 30.722253,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都城投资产（cdci.cn 结果公示）",
+    sourceUrl: "https://www.cdci.cn/show-139-681-1.html",
+    resultUrl: "https://www.cdci.cn/show-139-542-1.html",
+    contact: "成都城投资产",
+    phone: "13980805217",
+    announcedAt: "2026-12-10",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "二环内泉水南苑小铺 25.8㎡，参照同类成交价 25 元/㎡/月≈7,740 元/年（2026-07-30 成交）。同批 41-60㎡ 多间，07-30、12-10 两轮『无有效报价』流标。城投资产二环内小铺反复流标＝议价空间大。"
+  },
+  {
+    id: "seed-wh-hongbeilou",
+    name: "武侯红牌楼二街小商铺（105/111/119等8间流拍）",
+    district: "武侯区",
+    type: "商铺",
+    area: 50,
+    annualRent: null,
+    address: "成都市武侯区红牌楼二街",
+    lng: 104.021683,
+    lat: 30.633492,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都城投资产（cdci.cn 结果公示）",
+    sourceUrl: "https://www.cdci.cn/show-139-675-1.html",
+    contact: "成都城投资产",
+    phone: "13980805217",
+    announcedAt: "2026-12-10",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "二环内红牌楼商圈，105/111/119/121-1/123/127/129 号等 **8 间 38.44-67.06㎡ 于 2026-12-10 全部流拍**，起拍价未公开。二环内成熟商圈小铺反复流拍＝可议价，电话问下一轮起拍价与议价空间。"
+  },
+  {
+    id: "seed-xjh-xiaojahe",
+    name: "肖家河沿街4号附12、13号（10.5㎡×2，已成交）",
+    district: "武侯区",
+    cluster: "肖家河",
+    type: "商铺",
+    area: 10.5,
+    annualRent: 5418,
+    address: "成都市武侯区肖家河沿街4号",
+    lng: 104.046294,
+    lat: 30.62854,
+    registerStatus: "待核实",
+    parking: "待核实",
+    status: "已租/售",
+    source: "四川省公共资源交易信息网（结果公示）",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003002/20261207/09d16a08-80a8-49cc-a640-c4859368502d.html",
+    contact: "军休所资产",
+    phone: "",
+    announcedAt: "2026-12-07",
+    deadline: "已成交",
+    official: true,
+    notes: "军休所资产，10.5㎡×2，**43 元/㎡/月＝5,418 元/年以起拍价成交（2026-12-07）**——城区小面积真实成交价标杆（肖家河片区，武侯/高新区交界）。同片区环四巷 14.9㎡ 起拍 125 元/㎡/月却拍到 215-295，说明位置差异极大。"
+  },
+  {
+    id: "seed-qy-shangnan",
+    name: "青羊上南大街2号1层163号（13.55㎡，流标）",
+    district: "青羊区",
+    type: "商铺",
+    area: 13.55,
+    annualRent: null,
+    address: "成都市青羊区上南大街2号",
+    lng: 104.062808,
+    lat: 30.652245,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都城投资产（cdci.cn 结果公示）",
+    sourceUrl: "https://cdci.cn/show-139-664-1.html",
+    contact: "成都城投资产",
+    phone: "13980805217",
+    announcedAt: "2026-12-01",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "市中心（天府广场旁）1 层小铺 13.55㎡，2026-12-01 结果公示流标，起拍价未公开。市中心极小面积流标铺＝议价捡漏候选，电话问起拍价。"
+  },
+  {
+    id: "seed-jh-shulin",
+    name: "锦江蜀林中街2号1栋1层92号（10㎡，流标）",
+    district: "锦江区",
+    type: "商铺",
+    area: 10,
+    annualRent: null,
+    address: "成都市锦江区蜀林中街2号",
+    lng: 104.117262,
+    lat: 30.598726,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成都城投资产（cdci.cn 结果公示）",
+    sourceUrl: "https://cdci.cn/show-139-664-1.html",
+    contact: "成都城投资产",
+    phone: "13980805217",
+    announcedAt: "2026-12-01",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "锦江区 10㎡ 极小铺，2026-12-01 结果公示流标，起拍价未公开。锦江＝用户原本偏好区域，极小面积+流标＝值得电话问下一轮起拍价。"
+  },
+  {
+    id: "seed-pd-wenmiao-25",
+    name: "郫筒文庙巷25号（16.23㎡）",
+    district: "郫都区",
+    cluster: "郫筒130号公告",
+    type: "商铺",
+    area: 16.23,
+    annualRent: 4869,
+    address: "成都市郫都区郫筒街道文庙巷25号",
+    lng: 103.885918,
+    lat: 30.807748,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（郫都公资竞告〔2026〕130号）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=5A36599A68DF49FD87FFEF344E2D0F87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "四川汇美产业发展有限公司（郫筒老城区临街小铺），16.23㎡，10 元/㎡/月＝4,869 元/年，3 年租期无递增、半年一付、保证金 5,000 元、通水通电。**2026 年 4 月、7 月两轮均流标无有效报价＝竞争极少，大概率按起拍价成交**。禁『生产型企业、电池存放仓储经营』，作办公室/工作室/注册地址没问题，但不能当仓库堆货。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-pd-nanxing-149",
+    name: "郫筒南兴巷149号（19.80㎡）",
+    district: "郫都区",
+    cluster: "郫筒130号公告",
+    type: "商铺",
+    area: 19.8,
+    annualRent: 6652.8,
+    address: "成都市郫都区郫筒街道南兴巷149号",
+    lng: 103.882964,
+    lat: 30.803979,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（郫都公资竞告〔2026〕130号）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=5A36599A68DF49FD87FFEF344E2D0F87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "19.80㎡，12 元/㎡/月＝6,652.80 元/年，3 年无递增、半年一付、保证金 5,000 元。4 月、7 月两轮流标＝大概率起拍价成交。可作工作室+注册地址，禁仓储堆货。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-pd-nanxing-143",
+    name: "郫筒南兴巷143号（21.60㎡）",
+    district: "郫都区",
+    cluster: "郫筒130号公告",
+    type: "商铺",
+    area: 21.6,
+    annualRent: 7257.6,
+    address: "成都市郫都区郫筒街道南兴巷143号",
+    lng: 103.883062,
+    lat: 30.804014,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（郫都公资竞告〔2026〕130号）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=5A36599A68DF49FD87FFEF344E2D0F87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "21.60㎡，11.1 元/㎡/月＝7,257.60 元/年，3 年无递增、半年一付、保证金 5,000 元。4 月、7 月两轮流标＝大概率起拍价成交。可作工作室+注册地址。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-pd-wenmiao-23",
+    name: "郫筒文庙巷23号（25.85㎡）",
+    district: "郫都区",
+    cluster: "郫筒130号公告",
+    type: "商铺",
+    area: 25.85,
+    annualRent: 7755,
+    address: "成都市郫都区郫筒街道文庙巷23号",
+    lng: 103.885918,
+    lat: 30.807748,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（郫都公资竞告〔2026〕130号）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=5A36599A68DF49FD87FFEF344E2D0F87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "25.85㎡，10 元/㎡/月＝7,755 元/年，3 年无递增、半年一付、保证金 5,000 元。4 月、7 月两轮流标＝大概率起拍价成交。可作工作室+注册地址。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-pd-cguanxi-48",
+    name: "郫筒成灌西路48号（28.54㎡）",
+    district: "郫都区",
+    cluster: "郫筒130号公告",
+    type: "商铺",
+    area: 28.54,
+    annualRent: 8219.52,
+    address: "成都市郫都区郫筒街道成灌西路48号",
+    lng: 103.888856,
+    lat: 30.817075,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（郫都公资竞告〔2026〕130号）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=5A36599A68DF49FD87FFEF344E2D0F87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "28.54㎡，9.6 元/㎡/月＝8,219.52 元/年，3 年无递增、半年一付、保证金 5,000 元。4 月、7 月两轮流标＝大概率起拍价成交。临街主干道（成灌西路），可作工作室+注册地址。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-pd-nanxing-146",
+    name: "郫筒南兴巷146号（37.80㎡）",
+    district: "郫都区",
+    cluster: "郫筒130号公告",
+    type: "商铺",
+    area: 37.8,
+    annualRent: 12700.8,
+    address: "成都市郫都区郫筒街道南兴巷146号",
+    lng: 103.883129,
+    lat: 30.803866,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（郫都公资竞告〔2026〕130号）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=5A36599A68DF49FD87FFEF344E2D0F87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "37.80㎡，11.2 元/㎡/月＝12,700.80 元/年（1-1.5 万档），3 年无递增、半年一付、保证金 5,000 元。7 月曾流标。面积适中，注册+办公+少量放东西都够。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-pd-shuyuan-59",
+    name: "郫筒书院街59/61号（各25.20㎡）",
+    district: "郫都区",
+    cluster: "郫筒130号公告",
+    type: "商铺",
+    area: 25.2,
+    annualRent: 13003.2,
+    address: "成都市郫都区郫筒街道书院街59号",
+    lng: 103.886255,
+    lat: 30.80319,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（郫都公资竞告〔2026〕130号）",
+    sourceUrl: "https://www.cdggzy.com/sitenew/notice/ZCZY/NoticeContent.aspx?id=5A36599A68DF49FD87FFEF344E2D0F87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12-09",
+    deadline: "2026-12-23 16:00",
+    official: true,
+    notes: "59 号、61 号各 25.20㎡，各 17.2 元/㎡/月＝13,003.20 元/年（1-1.5 万档），3 年无递增、半年一付、保证金 5,000 元。7 月曾流标。两间相邻可选。报名截止 12-23 16:00。"
+  },
+  {
+    id: "seed-pd-tangchang",
+    name: "唐昌崇宁春晓11栋1楼（107.74㎡）",
+    district: "郫都区",
+    type: "商铺",
+    area: 107.74,
+    annualRent: 12928.8,
+    address: "成都市郫都区唐昌镇崇宁春晓小区",
+    lng: 103.827815,
+    lat: 30.918444,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "四川省公共资源交易信息网",
+    sourceUrl: "https://ggzyjy.sc.gov.cn/jyxx/002003/002003001/20261208/1ae32ae3-d8d4-4cee-8de7-2689f5f57f9f.html",
+    contact: "李老师",
+    phone: "18508250608 / 028-87921631",
+    announcedAt: "2026-12-08",
+    deadline: "2026-12-21 16:00",
+    official: true,
+    notes: "107.74㎡ 商业（零售类），6 元/㎡/月＝12,928.80 元/年，5 年无递增——**面积/价格比最好的一条**。⚠ 硬门槛：需 3 年以上零售业态经验 + 经营方案核验（李老师处提交，德源红旗大道北段 221 号）。报名截止 12-21 16:00。唐昌镇距郫筒约 20 分钟。"
+  },
+  {
+    id: "seed-pd-donglin",
+    name: "德源东林艺术村音乐街区1栋1层5号（54.85㎡）",
+    district: "郫都区",
+    type: "商铺",
+    area: 54.85,
+    annualRent: 19746,
+    address: "成都市郫都区德源街道红旗大道南段630号",
+    lng: 103.850509,
+    lat: 30.768947,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（公告转载核对）",
+    sourceUrl: "https://www.cdggzy.com/pidu/site/AssetResource/DealNoticeContent.aspx?id=C9F220BEAF81470186041ED7A2745C87",
+    contact: "叶先生",
+    phone: "13880838355",
+    announcedAt: "2026-12",
+    deadline: "2026-12-16 16:00（今天）",
+    official: true,
+    notes: "54.85㎡，30 元/㎡/月＝19,746 元/年（超 1.5 万预算），**明确允许办公业态**，东林艺术村音乐街区（文创氛围）。⚠ **报名今天（2026-12-16）16:00 截止**，要抢需立即报名。超预算但办公+文创定位好，作参考。"
+  },
+  {
+    id: "seed-tf-lj-10-3",
+    name: "天府太平龙井南苑10栋3号（35.79㎡）",
+    district: "天府新区",
+    cluster: "太平龙井",
+    type: "商铺",
+    area: 35.79,
+    annualRent: 8160,
+    address: "四川天府新区太平街道藕堰巷128号",
+    lng: 104.171785,
+    lat: 30.390182,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（转载页核对）",
+    sourceUrl: "https://m.yfbzb.com/inviteBid/detail/20261210_656039569.html",
+    contact: "成都市公共资源交易服务中心",
+    phone: "028-85987887",
+    announcedAt: "2026-12-10",
+    deadline: "2026-12-21 16:00",
+    official: true,
+    notes: "太平街道办事处资产（约 70 个标的批次），1 层底商 35.79㎡，19 元/㎡/月＝8,160 元/年，**5 年租期前三年不递增**、物业费 3.5 元/㎡/月、保证金 2 万/间。业态允许超市/办公/培训/广告/建材/快递等，禁洗车修车排污。⚠ 原始 cdggzy 直链未被搜索引擎收录，报名前在 cdggzy.com 站内检索『太平街道 龙井』核对原文。报名截止 12-21 16:00。"
+  },
+  {
+    id: "seed-tf-lj-12-10",
+    name: "天府太平龙井东苑12栋10号（36.43㎡）",
+    district: "天府新区",
+    cluster: "太平龙井",
+    type: "商铺",
+    area: 36.43,
+    annualRent: 8286,
+    address: "四川天府新区太平街道藕堰巷77号",
+    lng: 104.171785,
+    lat: 30.390182,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（转载页核对）",
+    sourceUrl: "https://m.yfbzb.com/inviteBid/detail/20261210_656039569.html",
+    contact: "成都市公共资源交易服务中心",
+    phone: "028-85987887",
+    announcedAt: "2026-12-10",
+    deadline: "2026-12-21 16:00",
+    official: true,
+    notes: "1 层底商 36.43㎡，19 元/㎡/月＝8,286 元/年，5 年租期前三年不递增、物业费 3.5 元/㎡/月、保证金 2 万/间。同批约 70 个标的（20-70㎡，19-20 元/㎡/月）。报名截止 12-21 16:00，cdggzy 站内核对原文。"
+  },
+  {
+    id: "seed-tf-lj-10-7",
+    name: "天府太平龙井南苑10栋7号（41.30㎡）",
+    district: "天府新区",
+    cluster: "太平龙井",
+    type: "商铺",
+    area: 41.3,
+    annualRent: 9416,
+    address: "四川天府新区太平街道藕堰巷120号",
+    lng: 104.171785,
+    lat: 30.390182,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（单项转载页核对）",
+    sourceUrl: "https://m.yfbzb.com/inviteBid/detail/20261211_656259309.html",
+    contact: "成都市公共资源交易服务中心",
+    phone: "028-85987887",
+    announcedAt: "2026-12-11",
+    deadline: "2026-12-21 16:00",
+    official: true,
+    notes: "1 层底商 41.30㎡，19 元/㎡/月＝9,416 元/年，5 年租期前三年不递增、物业费 3.5 元/㎡/月、保证金 2 万/间。报名截止 12-21 16:00，cdggzy 站内核对原文。"
+  },
+  {
+    id: "seed-tf-lj-10-4",
+    name: "天府太平龙井南苑10栋4号（51.77㎡）",
+    district: "天府新区",
+    cluster: "太平龙井",
+    type: "商铺",
+    area: 51.77,
+    annualRent: 11182,
+    address: "四川天府新区太平街道藕堰巷126号",
+    lng: 104.171785,
+    lat: 30.390182,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "在挂",
+    source: "成都市公共资源交易服务中心（转载页核对）",
+    sourceUrl: "https://m.yfbzb.com/inviteBid/detail/20261210_656039569.html",
+    contact: "成都市公共资源交易服务中心",
+    phone: "028-85987887",
+    announcedAt: "2026-12-10",
+    deadline: "2026-12-21 16:00",
+    official: true,
+    notes: "1 层底商 51.77㎡，18 元/㎡/月＝11,182 元/年（1-1.5 万档），5 年租期前三年不递增、物业费 3.5 元/㎡/月、保证金 2 万/间。面积最大、总价仍可控的一间。报名截止 12-21 16:00。"
+  },
+  {
+    id: "seed-tf-jitian-179",
+    name: "天府籍田中源路179号（49.48㎡，流标）",
+    district: "天府新区",
+    type: "商铺",
+    area: 49.48,
+    annualRent: 4750,
+    address: "四川天府新区籍田街道中源路179号",
+    lng: 104.11873,
+    lat: 30.282821,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成德眉资交易专区（结果公示）",
+    sourceUrl: "https://www.msggzy.org.cn/front/cdmz/024005/024005002/20261111/cdmz28d33cbd-3ff4-4db6-8f53-cc83c682e755.html",
+    contact: "籍田街道（结果公示渠道）",
+    phone: "028-85987887",
+    announcedAt: "2026-11-11",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "籍田林溪居/新籍苑批次 19 间流标之一：49.48㎡@8 元/㎡/月＝4,750 元/年。同批向山巷 5 号 30.18㎡≈3,259 元/年、中源路 183 号 64.22㎡≈6,165 元/年等**全部流标**＝议价空间大。成交参考：中源路 181 号 19.49㎡@8 元＝1,871 元/年已成交。距主城较远（籍田街道），但天府新区直管区注册价值高。"
+  },
+  {
+    id: "seed-tf-xinkang-335",
+    name: "天府新兴新康家园望城西路335号（81.62㎡，流标）",
+    district: "天府新区",
+    type: "商铺",
+    area: 81.62,
+    annualRent: null,
+    address: "四川天府新区新兴街道望城西路335号",
+    lng: 104.150196,
+    lat: 30.529184,
+    registerStatus: "可注册（待确认）",
+    parking: "待核实",
+    status: "待确认",
+    source: "成德眉资交易专区（结果公示）",
+    sourceUrl: "https://www.msggzy.org.cn/front/cdmz/024005/024005002/20261208/cdmzf86c9a0f-9324-4d2b-8554-4345561d7c35.html",
+    contact: "新兴街道（结果公示渠道）",
+    phone: "028-85987887",
+    announcedAt: "2026-12-08",
+    deadline: "下一轮待定",
+    official: true,
+    notes: "新康家园底商批次 **43 间全部流标**（2026-12-08 公示）：望城西路 335/339/333/448 号、422/424 号等 53-191㎡，同批起拍 15-17 元/㎡/月→小铺约 9,500-16,700 元/年。43 间无人要＝强烈议价/降价重挂信号，电话问下一轮。新兴街道近兴隆湖，位置比籍田好。"
+  }
+];
+
+/* ---------- state ---------- */
+const state = {
+  user: [],
+  records: [],
+  filtered: [],
+  map: null,
+  mapReady: false,
+  mapLoaded: false,
+  infoWindow: null,
+  geocoder: null,
+  markers: {},
+  coords: {},
+  selectedId: null,
+  filters: { q: "", type: "", district: "", status: "", budget: false, softBudget: false, parking: false },
+  geocoding: false,
+  pendingGeocode: [],
+  geoCache: {}
+};
+
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function numOrNull(v) {
+  if (v === null || v === undefined || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+function getAnnual(r) {
+  const a = numOrNull(r.annualRent);
+  if (a !== null) return a;
+  const m = numOrNull(r.monthlyRent);
+  return m === null ? null : m * 12;
+}
+function getMonthly(r) {
+  const m = numOrNull(r.monthlyRent);
+  if (m !== null) return m;
+  const a = numOrNull(r.annualRent);
+  return a === null ? null : a / 12;
+}
+function withinBudget(r) {
+  const a = getAnnual(r);
+  return a !== null && a <= BUDGET;
+}
+function withinSoftBudget(r) {
+  const a = getAnnual(r);
+  return a !== null && a <= SOFT_BUDGET;
+}
+function isOfficial(r) {
+  if (r.official === true) return true;
+  return /公共资源|农交所|园区|管委会|交易|政府|招商/.test(String(r.source || ""));
+}
+function fmtNum(n, digits) {
+  if (n === null || n === undefined || !Number.isFinite(Number(n))) return "—";
+  return Number(n).toLocaleString("zh-CN", { maximumFractionDigits: digits === undefined ? 0 : digits });
+}
+function fmtArea(a) {
+  if (a === null || a === undefined || a === "") return "—";
+  return fmtNum(a, 2) + "㎡";
+}
+function fmtAnnual(a) {
+  if (a === null || a === undefined) return "待询";
+  return "¥" + fmtNum(a, 0) + "/年";
+}
+function fmtMonthly(m) {
+  if (m === null || m === undefined) return "待询";
+  return "¥" + fmtNum(m, 0) + "/月";
+}
+function typeOf(r) { return r.type || "其他"; }
+function typeColor(t) { return TYPE_COLORS[t] || TYPE_COLORS["其他"]; }
+function typeChar(t) { return TYPE_CHARS[t] || "址"; }
+
+function typeBadge(r) {
+  const t = typeOf(r);
+  return `<span class="typebadge" style="--c:${typeColor(t)}">${escapeHtml(t)}</span>`;
+}
+function statusBadge(status) {
+  const cls = status === "在挂" ? "active"
+    : (status === "已截止" ? "expired"
+      : (status === "待确认" ? "pending" : "gray"));
+  return `<span class="status ${cls}">${escapeHtml(status || "—")}</span>`;
+}
+function verifyBadge(s, short) {
+  const text = s || "待核实";
+  let cls = "tag-gray";
+  let label = text;
+  if (text === "已确认可注册") cls = "tag-green";
+  else if (text === "可注册（待确认）") cls = "tag-orange";
+  else if (text === "不可注册") cls = "tag-red";
+  if (short) {
+    if (text === "已确认可注册") label = "可注册";
+    else if (text === "可注册（待确认）") label = "待确认";
+  }
+  return `<span class="tag ${cls}" title="${escapeHtml(text)}">${escapeHtml(label)}</span>`;
+}
+
+/* ---------- localStorage ---------- */
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}") || {}; }
+  catch (e) { return {}; }
+}
+function loadUser() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LS_USER) || "[]");
+    return Array.isArray(data) ? data.filter(Boolean) : [];
+  } catch (e) { return []; }
+}
+function saveUser() {
+  try { localStorage.setItem(LS_USER, JSON.stringify(state.user)); }
+  catch (e) { toast("本地存储失败，可能是浏览器限制"); }
+}
+
+/* ---------- stats / filters / table ---------- */
+function buildFilterOptions() {
+  fillSelect("fType", "全部类型", unique(state.records.map(r => r.type)));
+  fillSelect("fDistrict", "全部区域", unique(state.records.map(r => r.district)));
+  fillSelect("fStatus", "全部状态", unique(state.records.map(r => r.status)));
+}
+function unique(arr) {
+  return [...new Set(arr.filter(v => v !== null && v !== undefined && v !== ""))];
+}
+function fillSelect(id, allLabel, values) {
+  const el = $(id);
+  if (!el) return;
+  const current = el.value;
+  el.innerHTML = `<option value="">${escapeHtml(allLabel)}</option>` +
+    values.sort().map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+  if ([...el.options].some(o => o.value === current)) el.value = current;
+}
+function applyFilters() {
+  const f = state.filters;
+  const q = f.q.trim().toLowerCase();
+  state.filtered = state.records.filter((r) => {
+    if (f.type && r.type !== f.type) return false;
+    if (f.district && r.district !== f.district) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.budget && !withinBudget(r)) return false;
+    if (f.softBudget && !withinSoftBudget(r)) return false;
+    if (f.parking && r.parking !== "有") return false;
+    if (q) {
+      const hay = [r.name, r.address, r.district, r.type, r.source, r.notes, r.contact, r.phone]
+        .join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderStats() {
+  $("statTotal").textContent = state.records.length;
+  $("statBudget").textContent = state.records.filter(withinBudget).length;
+  const softCount = state.records.filter(withinSoftBudget).length;
+  $("statBudgetSub").textContent = `≤1万 最佳 · 放宽 ≤1.5万 共 ${softCount} 条`;
+  $("statOfficial").textContent = state.records.filter(isOfficial).length;
+  $("statActive").textContent = state.records.filter(r => r.status === "在挂").length;
+}
+function renderTable() {
+  const tbody = $("tbody");
+  const rows = state.filtered.slice().sort((a, b) => {
+    const av = getAnnual(a);
+    const bv = getAnnual(b);
+    return (av === null ? Infinity : av) - (bv === null ? Infinity : bv);
+  });
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="empty">没有匹配的房源。试试清空搜索/筛选条件，或点右上角「＋ 录入房源」。</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map((r) => {
+    const annual = getAnnual(r);
+    const selected = state.selectedId === r.id;
+    const tags = [];
+    if (withinBudget(r)) tags.push(`<span class="tag tag-green">≤1万/年</span>`);
+    if (isOfficial(r)) tags.push(`<span class="tag tag-blue" style="background:#eef4ff;color:#2b5bd7;border-color:#d4e2ff">官方来源</span>`);
+    if (r.status === "已截止") tags.push(`<span class="tag tag-red">已截止</span>`);
+    if (r.parking && r.parking !== "待核实") tags.push(`<span class="tag tag-gray">停车：${escapeHtml(r.parking)}</span>`);
+    return `<tr data-id="${escapeHtml(r.id)}" class="${selected ? "selected" : ""}">
+      <td>
+        <div class="row-title">${escapeHtml(r.name)}</div>
+        <div class="row-meta">${escapeHtml(r.source || "未注明来源")}${r.deadline ? " · 截止 " + escapeHtml(r.deadline) : ""}</div>
+        <div class="row-tags">${tags.join("")}</div>
+      </td>
+      <td>${typeBadge(r)}</td>
+      <td class="num">${escapeHtml(fmtArea(r.area))}</td>
+      <td class="num rent ${withinBudget(r) ? "within" : ""}">${annual === null ? '<span class="muted">待询</span>' : "¥" + fmtNum(annual, 0) + "<small>/年</small>"}</td>
+      <td>${escapeHtml(String(r.district || "—").replace(/^成都/, ""))}</td>
+      <td>${statusBadge(r.status)}</td>
+      <td>${verifyBadge(r.registerStatus, true)}</td>
+    </tr>`;
+  }).join("");
+}
+function updateCounts() {
+  const total = state.records.length;
+  const shown = state.filtered.length;
+  $("countPill").textContent = shown === total ? `${total} 条` : `${shown} / ${total} 条`;
+}
+function updateLocatedInfo() {
+  const located = Object.keys(state.markers).length;
+  $("locatedInfo").textContent = `${located} / ${state.records.length} 已定位`;
+}
+
+function refreshAll() {
+  state.records = [...SEED, ...state.user];
+  applyFilters();
+  renderStats();
+  renderTable();
+  updateMarkerVisibility();
+  updateCounts();
+  updateLocatedInfo();
+}
+function refreshView() {
+  applyFilters();
+  if (state.selectedId && !state.filtered.some(r => r.id === state.selectedId)) {
+    state.selectedId = null;
+    if (state.infoWindow) state.infoWindow.close();
+    updateMarkerHighlight();
+  }
+  renderTable();
+  updateMarkerVisibility();
+  updateCounts();
+}
+
+/* ---------- AMap ---------- */
+function setOverlay(html) {
+  const el = $("mapOverlay");
+  el.innerHTML = html;
+  el.classList.remove("hidden");
+}
+function hideOverlay() {
+  $("mapOverlay").classList.add("hidden");
+}
+function showKeyPrompt() {
+  setOverlay(`<div class="overlay-card">
+    <div class="overlay-icon">🗺️</div>
+    <h3>填写高德地图 Key</h3>
+    <p>本页需要 Web端（JS API）的 Key 和安全密钥，才能显示地图并做地址定位。</p>
+    <button class="btn primary" data-open-key>填写 Key</button>
+    <p class="tiny">Key 只保存在你的浏览器 localStorage，不会上传。</p>
+  </div>`);
+  const b = $("mapOverlay").querySelector("[data-open-key]");
+  if (b) b.addEventListener("click", openKeyModal);
+}
+function showMapError(msg) {
+  setOverlay(`<div class="overlay-card">
+    <div class="overlay-icon">⚠️</div>
+    <h3>地图未加载</h3>
+    <p>${escapeHtml(msg)}</p>
+    <button class="btn primary" data-open-key>检查 Key</button>
+    <p class="tiny">可先查看右侧表格；表格与筛选不依赖地图。</p>
+  </div>`);
+  const b = $("mapOverlay").querySelector("[data-open-key]");
+  if (b) b.addEventListener("click", openKeyModal);
+}
+function loadAmap(key, code) {
+  return new Promise((resolve, reject) => {
+    if (window.AMap && window.AMap.Map) return resolve();
+    window._AMapSecurityConfig = { securityJsCode: code || "" };
+    const s = document.createElement("script");
+    s.src = "https://webapi.amap.com/maps?v=2.0&key=" + encodeURIComponent(key) +
+      "&plugin=AMap.Geocoder,AMap.ToolBar,AMap.Scale";
+    s.async = true;
+    s.onload = () => (window.AMap && window.AMap.Map) ? resolve() : reject(new Error("AMap 未就绪"));
+    s.onerror = () => reject(new Error("高德脚本加载失败"));
+    document.head.appendChild(s);
+  });
+}
+async function startMap(key, code) {
+  setOverlay(`<div class="overlay-card"><div class="overlay-icon">🗺️</div><h3>地图加载中…</h3><p>首次加载高德 JS API，请稍候。</p></div>`);
+  try {
+    await loadAmap(key, code);
+    initMap();
+  } catch (e) {
+    showMapError("地图脚本加载失败。请检查网络、Key、安全密钥是否填写正确。");
+  }
+}
+function initMap() {
+  try {
+    state.map = new AMap.Map("map", {
+      zoom: 10,
+      center: [104.45, 30.45],
+      viewMode: "2D",
+      resizeEnable: true
+    });
+  } catch (e) {
+    showMapError("地图初始化失败：" + (e && e.message ? e.message : "未知错误"));
+    return;
+  }
+  state.mapReady = true;
+  state.infoWindow = new AMap.InfoWindow({
+    offset: new AMap.Pixel(0, -22),
+    closeWhenClickMap: true
+  });
+  state.geocoder = new AMap.Geocoder({ city: "成都" });
+  try {
+    state.map.addControl(new AMap.Scale());
+    state.map.addControl(new AMap.ToolBar({ position: "RB" }));
+  } catch (e) { /* optional controls */ }
+
+  state.map.on("complete", () => {
+    state.mapLoaded = true;
+    hideOverlay();
+  });
+  setTimeout(() => {
+    if (!state.mapLoaded) {
+      showMapError("地图加载超时。请检查 Key / 安全密钥，或稍后刷新重试。");
+    }
+  }, 12000);
+
+  geocodeAndMark(state.records, true);
+}
+
+function geocodeAddress(address) {
+  if (state.geoCache[address]) return Promise.resolve(state.geoCache[address]);
+  return new Promise((resolve) => {
+    if (!state.geocoder || !address) return resolve(null);
+    let done = false;
+    const finish = (value) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve(value);
+    };
+    const timer = setTimeout(() => finish(null), 5000);
+    state.geocoder.getLocation(address, (status, result) => {
+      if (status === "complete" && result && result.geocodes && result.geocodes.length) {
+        const loc = result.geocodes[0].location;
+        const pos = [loc.lng, loc.lat];
+        state.geoCache[address] = pos;
+        finish(pos);
+      } else {
+        finish(null);
+      }
+    });
+  });
+}
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+async function geocodeAndMark(records, fit) {
+  if (!state.map) return;
+  if (state.geocoding) {
+    state.pendingGeocode.push({ records, fit });
+    return;
+  }
+  state.geocoding = true;
+  try {
+    for (const r of records) {
+      if (state.markers[r.id]) continue;
+      let pos = state.coords[r.id];
+      if (!pos) {
+        if (r.lng !== undefined && r.lng !== null && r.lat !== undefined && r.lat !== null) {
+          pos = [Number(r.lng), Number(r.lat)];
+        } else if (r.address) {
+          // 最多重试一次，避免高德地理编码偶发限流/超时
+          for (let attempt = 0; attempt < 2 && !pos; attempt++) {
+            pos = await geocodeAddress(r.address);
+            if (!pos) await sleep(350);
+          }
+        }
+        if (pos) state.coords[r.id] = pos;
+      }
+      if (pos) createMarker(r);
+      updateLocatedInfo();
+      await sleep(250);
+    }
+    // 二次补漏：高德地理编码偶发限流时，利用后续成功结果/再试一次
+    const missing = records.filter(r => !state.markers[r.id]);
+    if (missing.length) {
+      await sleep(900);
+      for (const r of missing) {
+        if (state.markers[r.id]) continue;
+        let pos = state.coords[r.id] || state.geoCache[r.address] || null;
+        if (!pos && r.address) pos = await geocodeAddress(r.address);
+        if (pos) {
+          state.coords[r.id] = pos;
+          createMarker(r);
+        }
+        updateLocatedInfo();
+        await sleep(250);
+      }
+    }
+    if (fit) fitView();
+  } finally {
+    state.geocoding = false;
+    updateLocatedInfo();
+  }
+  if (state.pendingGeocode.length) {
+    const pending = state.pendingGeocode.splice(0);
+    for (const p of pending) {
+      await geocodeAndMark(p.records, p.fit);
+    }
+  }
+}
+function markerContent(r, selected) {
+  const color = typeColor(typeOf(r));
+  return `<div class="dot${selected ? " selected" : ""}" style="--pin:${color}" title="${escapeHtml(r.name)}">${escapeHtml(typeChar(typeOf(r)))}</div>`;
+}
+function markerPixelOffset(r) {
+  const key = (x) => x.cluster || x.address || x.id;
+  const same = state.records.filter(x => key(x) === key(r));
+  if (same.length <= 1) return new AMap.Pixel(0, 0);
+  const idx = same.findIndex(x => x.id === r.id);
+  return new AMap.Pixel((idx - (same.length - 1) / 2) * 30, 0);
+}
+function createMarker(r) {
+  const pos = state.coords[r.id];
+  if (!pos) return;
+  const marker = new AMap.Marker({
+    position: pos,
+    offset: markerPixelOffset(r),
+    content: markerContent(r, state.selectedId === r.id),
+    anchor: "center",
+    extData: { id: r.id },
+    zIndex: state.selectedId === r.id ? 300 : 100,
+    title: r.name
+  });
+  marker.on("click", () => selectRecord(r.id, true));
+  marker.setMap(state.map);
+  state.markers[r.id] = marker;
+}
+function updateMarkerVisibility() {
+  if (!state.map) return;
+  const shown = new Set(state.filtered.map(r => r.id));
+  Object.entries(state.markers).forEach(([id, marker]) => {
+    if (shown.has(id)) marker.show(); else marker.hide();
+  });
+}
+function updateMarkerHighlight() {
+  Object.entries(state.markers).forEach(([id, marker]) => {
+    const rec = state.records.find(r => r.id === id);
+    if (rec) marker.setContent(markerContent(rec, id === state.selectedId));
+    marker.setzIndex(id === state.selectedId ? 300 : 100);
+  });
+}
+function fitView() {
+  if (!state.map) return;
+  const markers = state.filtered.map(r => state.markers[r.id]).filter(Boolean);
+  if (markers.length) {
+    state.map.setFitView(markers, true, [70, 50, 70, 60], 14);
+  }
+}
+function selectRecord(id, fromMarker) {
+  const r = state.records.find(x => x.id === id);
+  if (!r) return;
+  state.selectedId = id;
+  document.querySelectorAll("#tbody tr").forEach(tr => {
+    tr.classList.toggle("selected", tr.dataset.id === id);
+  });
+  updateMarkerHighlight();
+  if (fromMarker) {
+    const tr = [...document.querySelectorAll("#tbody tr")].find(x => x.dataset.id === id);
+    if (tr) tr.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  const marker = state.markers[id];
+  if (state.mapReady && marker) {
+    state.map.setZoomAndCenter(Math.max(state.map.getZoom(), 14), marker.getPosition(), true);
+    state.infoWindow.setContent(infoHtml(r));
+    state.infoWindow.open(state.map, marker.getPosition());
+  } else if (!state.mapReady) {
+    toast("地图尚未加载：请先在右上角填写高德 Key");
+  } else {
+    toast("该房源尚未定位：请检查地址，或稍后重试");
+  }
+}
+function infoHtml(r) {
+  const annual = getAnnual(r);
+  const monthly = getMonthly(r);
+  const sourceLink = r.sourceUrl
+    ? `<a href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener">查看原始公告 ↗</a>`
+    : `<span class="muted">无来源链接</span>`;
+  const resultLink = r.resultUrl
+    ? ` · <a href="${escapeHtml(r.resultUrl)}" target="_blank" rel="noopener">结果公示 ↗</a>`
+    : "";
+  return `<div class="iw">
+    <div class="iw-badges">${typeBadge(r)}${statusBadge(r.status)}${withinBudget(r) ? '<span class="tag tag-green">≤1万/年</span>' : ""}${isOfficial(r) ? '<span class="tag tag-gray">官方来源</span>' : ""}</div>
+    <h3>${escapeHtml(r.name)}</h3>
+    <div class="iw-addr">${escapeHtml(r.address || "地址未填写")}</div>
+    <div class="iw-grid">
+      <div><span>年租</span><b>${escapeHtml(fmtAnnual(annual))}</b></div>
+      <div><span>月租</span><b>${escapeHtml(fmtMonthly(monthly))}</b></div>
+      <div><span>面积</span><b>${escapeHtml(fmtArea(r.area))}</b></div>
+      <div><span>停车</span><b>${escapeHtml(r.parking || "待核实")}</b></div>
+      <div><span>可注册</span><b>${escapeHtml(r.registerStatus || "待核实")}</b></div>
+      <div><span>截止</span><b>${escapeHtml(r.deadline || "—")}</b></div>
+    </div>
+    ${r.notes ? `<p class="iw-note">${escapeHtml(r.notes)}</p>` : ""}
+    <div class="iw-foot">${r.contact ? "联系人：" + escapeHtml(r.contact) + (r.phone ? " · " : "") : ""}${r.phone ? escapeHtml(r.phone) : ""}</div>
+    <div class="iw-link">${sourceLink}${resultLink}</div>
+  </div>`;
+}
+
+/* ---------- modals ---------- */
+function openModal(id) {
+  const el = $(id);
+  if (!el) return;
+  el.classList.add("open");
+  el.setAttribute("aria-hidden", "false");
+}
+function closeModal(id) {
+  const el = $(id);
+  if (!el) return;
+  el.classList.remove("open");
+  el.setAttribute("aria-hidden", "true");
+}
+function openKeyModal() {
+  const s = loadSettings();
+  $("keyInput").value = s.key || APP_CONFIG.amapKey || "";
+  $("codeInput").value = s.securityCode || APP_CONFIG.amapSecurityCode || "";
+  openModal("keyModal");
+}
+function openAddModal() {
+  $("addForm").reset();
+  const district = $("addForm").querySelector('[name="district"]');
+  if (district) district.value = "成都东部新区";
+  openModal("addModal");
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* ---------- add / import / export ---------- */
+function readForm() {
+  const form = $("addForm");
+  const fd = new FormData(form);
+  const obj = {};
+  fd.forEach((v, k) => { obj[k] = typeof v === "string" ? v.trim() : v; });
+  return obj;
+}
+function saveAdd() {
+  const d = readForm();
+  if (!d.name) return toast("请填写名称");
+  if (!d.address) return toast("请填写地址（用于地图定位）");
+  const monthly = numOrNull(d.monthlyRent);
+  const annual = numOrNull(d.annualRent);
+  if (monthly === null && annual === null) {
+    // allow 待询
+  }
+  const rec = {
+    id: "user-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+    name: d.name,
+    district: d.district || "成都东部新区",
+    type: d.type || "其他",
+    area: numOrNull(d.area),
+    monthlyRent: monthly,
+    annualRent: annual !== null ? annual : (monthly !== null ? monthly * 12 : null),
+    address: d.address,
+    registerStatus: d.registerStatus || "待核实",
+    parking: d.parking || "待核实",
+    status: d.status || "在挂",
+    source: d.source || "其他",
+    sourceUrl: d.sourceUrl || "",
+    contact: d.contact || "",
+    phone: d.phone || "",
+    announcedAt: "",
+    deadline: "",
+    official: isOfficial({ source: d.source }),
+    notes: d.notes || ""
+  };
+  state.user.push(rec);
+  saveUser();
+  buildFilterOptions();
+  refreshAll();
+  closeModal("addModal");
+  toast("已保存到本机（localStorage）");
+  if (state.mapReady) {
+    geocodeAndMark([rec], false).then(() => {
+      if (state.markers[rec.id]) selectRecord(rec.id, false);
+    });
+  }
+}
+function exportData() {
+  const records = [...SEED, ...state.user];
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    note: "成都工作室/仓库/车库选址看板导出；公开挂牌摘录，需电话核实。",
+    records
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  a.href = url;
+  a.download = `chengdu-studio-listings-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("已导出 JSON");
+}
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : []);
+      const seen = new Set(state.records.map(r => (r.name || "") + "|" + (r.address || "")));
+      const additions = [];
+      arr.forEach((x) => {
+        if (!x || !x.name || !x.address) return;
+        const key = x.name + "|" + x.address;
+        if (seen.has(key)) return;
+        seen.add(key);
+        additions.push({
+          id: x.id || ("imp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
+          name: String(x.name),
+          district: x.district || "其他",
+          cluster: x.cluster || "",
+          type: x.type || "其他",
+          area: numOrNull(x.area),
+          monthlyRent: numOrNull(x.monthlyRent),
+          annualRent: numOrNull(x.annualRent),
+          address: String(x.address),
+          registerStatus: x.registerStatus || "待核实",
+          parking: x.parking || "待核实",
+          status: x.status || "参考",
+          source: x.source || "导入",
+          sourceUrl: x.sourceUrl || "",
+          resultUrl: x.resultUrl || "",
+          contact: x.contact || "",
+          phone: x.phone || "",
+          announcedAt: x.announcedAt || "",
+          deadline: x.deadline || "",
+          official: x.official === true,
+          notes: x.notes || ""
+        });
+      });
+      if (!additions.length) return toast("没有新的可导入记录（需要 name 和 address）");
+      state.user.push(...additions);
+      saveUser();
+      buildFilterOptions();
+      refreshAll();
+      if (state.mapReady) geocodeAndMark(additions, false);
+      toast(`已导入 ${additions.length} 条`);
+    } catch (e) {
+      toast("导入失败：JSON 格式不正确");
+    }
+    $("fileImport").value = "";
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+/* ---------- events ---------- */
+function bindEvents() {
+  $("btnKey").addEventListener("click", openKeyModal);
+  $("btnAdd").addEventListener("click", openAddModal);
+  $("btnExport").addEventListener("click", exportData);
+  $("btnImport").addEventListener("click", () => $("fileImport").click());
+  $("fileImport").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) importData(f);
+  });
+  $("saveKey").addEventListener("click", () => {
+    const key = $("keyInput").value.trim();
+    const code = $("codeInput").value.trim();
+    if (!key || !code) return toast("请同时填写 Key 和安全密钥");
+    localStorage.setItem(LS_SETTINGS, JSON.stringify({ key, securityCode: code }));
+    location.reload();
+  });
+  $("saveAdd").addEventListener("click", saveAdd);
+
+  $("fSearch").addEventListener("input", (e) => {
+    state.filters.q = e.target.value;
+    refreshView();
+  });
+  $("fType").addEventListener("change", (e) => { state.filters.type = e.target.value; refreshView(); });
+  $("fDistrict").addEventListener("change", (e) => { state.filters.district = e.target.value; refreshView(); });
+  $("fStatus").addEventListener("change", (e) => { state.filters.status = e.target.value; refreshView(); });
+  $("fBudget").addEventListener("change", (e) => { state.filters.budget = e.target.checked; refreshView(); });
+  $("fSoftBudget").addEventListener("change", (e) => { state.filters.softBudget = e.target.checked; refreshView(); });
+  $("fParking").addEventListener("change", (e) => { state.filters.parking = e.target.checked; refreshView(); });
+
+  $("tbody").addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-id]");
+    if (!tr) return;
+    selectRecord(tr.dataset.id, false);
+  });
+
+  document.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const modal = btn.closest(".modal");
+      if (modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+  });
+  document.querySelectorAll(".modal").forEach((modal) => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal.open").forEach((m) => {
+        m.classList.remove("open");
+        m.setAttribute("aria-hidden", "true");
+      });
+    }
+  });
+}
+
+/* ---------- init ---------- */
+function init() {
+  state.user = loadUser();
+  state.records = [...SEED, ...state.user];
+  buildFilterOptions();
+  refreshAll();
+  bindEvents();
+  const s = loadSettings();
+  const key = (s.key || APP_CONFIG.amapKey || "").trim();
+  const code = (s.securityCode || APP_CONFIG.amapSecurityCode || "").trim();
+  if (key && code) {
+    startMap(key, code);
+  } else {
+    showKeyPrompt();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

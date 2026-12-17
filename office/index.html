@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
@@ -343,6 +343,7 @@
     </div>
   </div>
   <div class="actions">
+    <a class="btn" href="chengdu-shangzhu.html">🏠 商住/住办页</a>
     <button class="btn primary" id="btnAdd">＋ 录入房源</button>
     <button class="btn" id="btnKey">高德 Key</button>
     <button class="btn" id="btnImport">导入 JSON</button>
@@ -385,7 +386,7 @@
     <div class="panel-head">
       <div>
         <h2>地图</h2>
-        <p>点击标记 → 表格高亮；点击表格行 → 地图定位</p>
+        <p>点击标记 ↔ 表格行双向联动；<b>筛选时地图自动只显示并定位到匹配结果</b></p>
       </div>
       <span class="pill" id="locatedInfo">0 已定位</span>
     </div>
@@ -393,7 +394,7 @@
       <div id="map"></div>
       <div id="mapOverlay" class="map-overlay"></div>
     </div>
-    <div class="map-hint" id="mapHint">地图标记为地址近似定位；挂牌价格与状态以原始公告/电话为准。</div>
+    <div class="map-hint" id="mapHint">筛选（搜索/类型/区域/状态/预算）会同步隐藏地图上不匹配的标记，并自动缩放到剩余结果；地图标记为地址近似定位，价格以原始公告/电话为准。</div>
   </section>
 
   <section class="panel table-panel">
@@ -414,7 +415,7 @@
             <th>年租</th>
             <th>区域</th>
             <th>状态</th>
-            <th>可注册</th>
+            <th>住/注册</th>
           </tr>
         </thead>
         <tbody id="tbody"></tbody>
@@ -510,6 +511,10 @@
               <option value="办公室/工作室">办公室 / 工作室</option>
               <option value="园区/厂房">园区 / 厂房</option>
               <option value="商铺">商铺</option>
+              <option value="商住公寓">商住公寓</option>
+              <option value="LOFT">LOFT</option>
+              <option value="一居室">一居室</option>
+              <option value="人才公寓/保租房">人才公寓 / 保租房</option>
               <option value="其他">其他</option>
             </select>
           </label>
@@ -522,11 +527,13 @@
           <label>年租（元）
             <input name="annualRent" type="number" min="0" step="0.01" placeholder="与月租二选一即可" />
           </label>
-          <label>可注册状态
+          <label>住/注册状态
             <select name="registerStatus">
               <option value="待核实">待核实</option>
               <option value="可注册（待确认）">可注册（待确认）</option>
               <option value="已确认可注册">已确认可注册</option>
+              <option value="商住可注册">商住可注册</option>
+              <option value="纯住宅（不可注册）">纯住宅（不可注册）</option>
               <option value="不可注册">不可注册</option>
             </select>
           </label>
@@ -619,6 +626,10 @@ const TYPE_COLORS = {
   "办公室/工作室": "#2563eb",
   "园区/厂房": "#1f7a5c",
   "商铺": "#a45a05",
+  "商住公寓": "#0e7490",
+  "LOFT": "#be185d",
+  "一居室": "#15803d",
+  "人才公寓/保租房": "#6d28d9",
   "其他": "#64748b"
 };
 const TYPE_CHARS = {
@@ -627,6 +638,10 @@ const TYPE_CHARS = {
   "办公室/工作室": "办",
   "园区/厂房": "园",
   "商铺": "铺",
+  "商住公寓": "住",
+  "LOFT": "Lo",
+  "一居室": "居",
+  "人才公寓/保租房": "才",
   "其他": "址"
 };
 
@@ -2412,9 +2427,12 @@ function verifyBadge(s, short) {
   if (text === "已确认可注册") cls = "tag-green";
   else if (text === "可注册（待确认）") cls = "tag-orange";
   else if (text === "不可注册") cls = "tag-red";
+  else if (text === "商住可注册") cls = "tag-green";
+  else if (text === "纯住宅（不可注册）") cls = "tag-red";
   if (short) {
     if (text === "已确认可注册") label = "可注册";
     else if (text === "可注册（待确认）") label = "待确认";
+    else if (text === "纯住宅（不可注册）") label = "纯住宅";
   }
   return `<span class="tag ${cls}" title="${escapeHtml(text)}">${escapeHtml(label)}</span>`;
 }
@@ -2539,8 +2557,28 @@ function refreshView() {
     updateMarkerHighlight();
   }
   renderTable();
-  updateMarkerVisibility();
+  syncMapToFilter();
   updateCounts();
+}
+
+let filterFitTimer = null;
+function syncMapToFilter() {
+  updateMarkerVisibility();
+  if (!state.mapReady) return;
+  clearTimeout(filterFitTimer);
+  // 防抖：输入搜索词时不至于每敲一个字就跳一次地图
+  filterFitTimer = setTimeout(() => {
+    const markers = state.filtered.map(r => state.markers[r.id]).filter(Boolean);
+    if (markers.length) {
+      state.map.setFitView(markers, true, [70, 50, 70, 60], 14);
+    }
+    const hint = $("mapHint");
+    if (hint) {
+      hint.textContent = state.filtered.length === state.records.length
+        ? "筛选（搜索/类型/区域/状态/预算）会同步隐藏地图上不匹配的标记，并自动缩放到剩余结果；地图标记为地址近似定位，价格以原始公告/电话为准。"
+        : `地图已同步筛选：显示 ${state.filtered.length} / ${state.records.length} 条（其余标记已隐藏）；清除筛选可恢复全部。`;
+    }
+  }, 420);
 }
 
 /* ---------- AMap ---------- */
@@ -2704,6 +2742,7 @@ async function geocodeAndMark(records, fit) {
   } finally {
     state.geocoding = false;
     updateLocatedInfo();
+    updateMarkerVisibility();
   }
   if (state.pendingGeocode.length) {
     const pending = state.pendingGeocode.splice(0);
@@ -2737,6 +2776,9 @@ function createMarker(r) {
   });
   marker.on("click", () => selectRecord(r.id, true));
   marker.setMap(state.map);
+  // 新建标记也要遵守当前筛选（比如地理编码完成时用户已勾了筛选条件）
+  if (state.filtered.some(x => x.id === r.id)) marker.show();
+  else marker.hide();
   state.markers[r.id] = marker;
 }
 function updateMarkerVisibility() {
@@ -3052,4 +3094,3 @@ document.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
-

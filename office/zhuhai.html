@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>珠海 · 商住楼 / 独租一居室看板</title>
+<style>
+  :root{
+    --bg:#f4f7f5;
+    --panel:#ffffff;
+    --ink:#172521;
+    --muted:#64756f;
+    --line:#e2eae6;
+    --green:#1f7a5c;
+    --green-2:#e7f3ee;
+    --orange:#c96a08;
+    --orange-2:#fff3e3;
+    --red:#b83b2e;
+    --red-2:#fdecea;
+    --blue:#2563eb;
+    --blue-2:#eaf1ff;
+    --purple:#7c3aed;
+    --gray:#64748b;
+    --gray-2:#f1f5f4;
+    --shadow:0 10px 30px rgba(18,45,38,.08);
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:14px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--green);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,input,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+
+  .topbar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:18px 22px 12px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:280px}
+  .logo{
+    width:46px;height:46px;flex:0 0 46px;border-radius:14px;
+    background:linear-gradient(135deg,#1f7a5c,#2ea37a);
+    color:#fff;font-weight:800;font-size:16px;letter-spacing:.5px;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 18px rgba(31,122,92,.28);
+  }
+  .brand h1{font-size:19px;margin:0 0 2px;font-weight:700;letter-spacing:.3px}
+  .brand p{margin:0;color:var(--muted);font-size:12px}
+  .actions{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{
+    border:1px solid var(--line);
+    background:#fff;
+    padding:9px 14px;
+    border-radius:10px;
+    font-size:13px;
+    transition:.15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{border-color:#c9d8d2;background:#fbfdfc}
+  .btn.primary{
+    background:linear-gradient(135deg,#1f7a5c,#2a9b77);
+    border-color:#1f7a5c;color:#fff;
+    box-shadow:0 6px 14px rgba(31,122,92,.22);
+  }
+  .btn.primary:hover{filter:brightness(1.04);background:linear-gradient(135deg,#1f7a5c,#2a9b77)}
+  .btn.danger{color:var(--red);border-color:#f1c9c4}
+  .btn.danger:hover{background:var(--red-2)}
+
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:12px;
+    padding:6px 22px 12px;
+  }
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;
+    box-shadow:0 4px 16px rgba(18,45,38,.03);
+  }
+  .stat span{display:block;color:var(--muted);font-size:12px}
+  .stat b{display:block;font-size:26px;line-height:1.2;margin:3px 0 2px;letter-spacing:.5px}
+  .stat small{color:#8a9994;font-size:11px}
+
+  .filters{
+    display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;
+    padding:0 22px 14px;
+  }
+  .field{display:flex;flex-direction:column;gap:4px;min-width:120px}
+  .field.grow{flex:1;min-width:220px}
+  .field label{font-size:11px;color:var(--muted);padding-left:2px}
+  .field input,.field select{
+    border:1px solid var(--line);background:#fff;border-radius:10px;
+    padding:9px 11px;outline:none;width:100%;
+  }
+  .field input:focus,.field select:focus{border-color:#8fc2af;box-shadow:0 0 0 3px rgba(31,122,92,.1)}
+  .check{
+    display:flex;align-items:center;gap:6px;font-size:12px;color:#3d524c;
+    padding:9px 12px;background:#fff;border:1px solid var(--line);border-radius:10px;
+    user-select:none;white-space:nowrap;
+  }
+  .check input{accent-color:var(--green);width:15px;height:15px;margin:0}
+
+  .layout{
+    display:grid;
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    gap:16px;
+    padding:0 22px 18px;
+  }
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .panel-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+    padding:14px 16px 10px;
+  }
+  .panel-head h2{margin:0;font-size:15px}
+  .panel-head p{margin:2px 0 0;color:var(--muted);font-size:12px}
+  .pill{
+    background:var(--green-2);color:var(--green);
+    border:1px solid #cfe8de;border-radius:999px;
+    padding:4px 10px;font-size:12px;white-space:nowrap;
+  }
+  .map-panel{display:flex;flex-direction:column;min-height:620px}
+  .map-box{position:relative;flex:1;min-height:520px;background:#e9efec}
+  #map{width:100%;height:100%;min-height:520px}
+  .map-overlay{
+    position:absolute;inset:0;z-index:20;
+    background:rgba(238,244,241,.82);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;padding:22px;
+  }
+  .map-overlay.hidden{display:none}
+  .overlay-card{
+    max-width:390px;text-align:center;background:#fff;border-radius:16px;
+    border:1px solid var(--line);padding:24px 28px;box-shadow:0 18px 50px rgba(18,45,38,.14);
+  }
+  .overlay-icon{font-size:30px;line-height:1;margin-bottom:8px}
+  .overlay-card h3{margin:0 0 6px;font-size:16px}
+  .overlay-card p{margin:0 0 14px;color:var(--muted);font-size:12px}
+  .overlay-card .tiny{margin:10px 0 0;color:#92a29c}
+  .map-hint{
+    padding:8px 16px;font-size:11px;color:#7d8e88;border-top:1px solid var(--line);
+    background:#fbfdfc;
+  }
+
+  .table-panel{display:flex;flex-direction:column;min-height:620px;max-height:720px}
+  .table-scroll{flex:1;overflow:auto;padding:0 6px 6px}
+  table{width:100%;border-collapse:collapse;min-width:600px}
+  thead th{
+    position:sticky;top:0;z-index:2;
+    background:#f8fbfa;color:#6b7d76;font-weight:600;font-size:11px;
+    text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);
+    white-space:nowrap;
+  }
+  tbody td:nth-child(5), thead th:nth-child(5){white-space:nowrap}
+  tbody td{
+    padding:11px 7px;border-bottom:1px solid #edf3f0;vertical-align:top;
+  }
+  tbody tr{cursor:pointer;transition:background .12s ease}
+  tbody tr:hover{background:#f7fbf9}
+  tbody tr.selected{
+    background:#eef8f4;
+    box-shadow:inset 3px 0 0 var(--green);
+  }
+  tbody tr.selected .row-title{color:var(--green)}
+  .row-title{font-weight:650;font-size:12.5px;line-height:1.4;color:#22332e}
+  .row-title.hit{color:var(--green)}
+  .row-meta{font-size:11px;color:#7b8c86;margin-top:3px;line-height:1.4}
+  .row-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+  .tag{
+    display:inline-flex;align-items:center;gap:3px;
+    font-size:10px;line-height:1.5;border-radius:5px;padding:1px 5px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .tag-green{background:#e9f6f0;color:#157250;border-color:#cde9de}
+  .tag-orange{background:#fff3e3;color:#a45a05;border-color:#f4dabb}
+  .tag-red{background:#fdecea;color:#a83225;border-color:#f5cbc5}
+  .tag-gray{background:#f1f5f4;color:#5f716b;border-color:#e1e9e5}
+  .typebadge{
+    display:inline-flex;align-items:center;justify-content:center;
+    padding:2px 7px;border-radius:6px;font-size:10.5px;font-weight:600;
+    color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);
+    border:1px solid color-mix(in srgb,var(--c) 25%,#fff);
+    white-space:nowrap;
+  }
+  .dot{
+    width:32px;height:32px;border-radius:50%;
+    background:var(--pin,#64748b);
+    border:2px solid #fff;
+    box-shadow:0 3px 10px rgba(0,0,0,.28);
+    color:#fff;font-weight:700;font-size:13px;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease,box-shadow .15s ease;
+    cursor:pointer;
+  }
+  .dot.selected{
+    box-shadow:0 0 0 6px rgba(37,99,235,.22),0 4px 12px rgba(0,0,0,.35);
+    transform:scale(1.18);
+  }
+  .status{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:600;white-space:nowrap}
+  .status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .status.active{color:#17805c}
+  .status.expired{color:#b83b2e}
+  .status.pending{color:#c96a08}
+  .status.gray{color:#7b8c86}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:12px}
+  .num small{font-size:10px;color:#879791;margin-left:1px}
+  .rent{font-weight:650}
+  .rent.within{color:var(--green)}
+  .muted{color:#92a29c}
+  .table-note{
+    padding:10px 16px 12px;border-top:1px solid var(--line);
+    font-size:11px;color:#899994;background:#fbfdfc;
+  }
+  .empty{padding:46px 16px;text-align:center;color:#889993;font-size:12px}
+
+  footer{padding:0 22px 26px}
+  details.sources{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:12px 16px;box-shadow:0 4px 16px rgba(18,45,38,.03);
+  }
+  details.sources summary{cursor:pointer;font-weight:600;font-size:12.5px;color:#3a5049}
+  .source-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:12px}
+  .source-grid h4{margin:0 0 6px;font-size:12px;color:#3a5049}
+  .source-grid ul{margin:0;padding-left:18px;color:#63766f;font-size:12px}
+  .source-grid li{margin:4px 0}
+  .tiny{font-size:11px;color:#93a29d}
+  .foot-note{font-size:11px;color:#93a29d;margin:10px 2px 0;line-height:1.6}
+
+  /* modal */
+  .modal{
+    position:fixed;inset:0;z-index:100;
+    background:rgba(16,32,27,.46);
+    display:none;align-items:center;justify-content:center;padding:20px;
+    backdrop-filter:blur(3px);
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    background:#fff;border-radius:18px;width:min(560px,100%);
+    max-height:92vh;display:flex;flex-direction:column;
+    box-shadow:0 26px 80px rgba(10,28,22,.32);
+    overflow:hidden;
+  }
+  .modal-card.wide{width:min(820px,100%)}
+  .modal-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:16px 20px;border-bottom:1px solid var(--line);
+  }
+  .modal-head h3{margin:0;font-size:16px}
+  .icon-btn{
+    width:30px;height:30px;border:0;background:#f4f8f6;border-radius:8px;
+    font-size:18px;line-height:1;color:#61746d;
+  }
+  .icon-btn:hover{background:#e9f1ed}
+  .modal-body{padding:18px 20px;overflow:auto}
+  .modal-foot{
+    display:flex;justify-content:flex-end;gap:8px;
+    padding:14px 20px;border-top:1px solid var(--line);background:#fbfdfc;
+  }
+  .steps{margin:0 0 16px;padding-left:20px;color:#5d716a;font-size:12px}
+  .steps li{margin:5px 0}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+  .form-grid .full{grid-column:1/-1}
+  .form-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:#52665f}
+  .form-grid input,.form-grid select,.form-grid textarea{
+    border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;outline:none;width:100%;
+  }
+  .form-grid input:focus,.form-grid select:focus,.form-grid textarea:focus{
+    border-color:#8fc2af;box-shadow:0 0 0 3px rgba(31,122,92,.1);
+  }
+  .form-grid textarea{resize:vertical;min-height:52px}
+  .key-field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:12px;color:#52665f}
+  .key-field input{border:1px solid var(--line);border-radius:9px;padding:9px 10px;outline:none}
+  .key-field input:focus{border-color:#8fc2af;box-shadow:0 0 0 3px rgba(31,122,92,.1)}
+  .key-help{background:#f7fbf9;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:12px;color:#5e716a;margin-top:4px}
+  .key-help code{background:#edf4f1;border-radius:4px;padding:1px 4px;font-size:11px}
+
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:#18342b;color:#fff;padding:10px 16px;border-radius:10px;
+    font-size:12.5px;opacity:0;pointer-events:none;transition:.2s ease;z-index:200;
+    max-width:86vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22);
+  }
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* info window */
+  .iw{width:308px;max-width:100%;padding:2px 0}
+  .iw-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px;align-items:center}
+  .iw h3{margin:0 0 5px;font-size:14px;line-height:1.4}
+  .iw-addr{font-size:11.5px;color:#6c7f78;margin-bottom:10px;line-height:1.45}
+  .iw-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;margin-bottom:10px}
+  .iw-grid div{display:flex;flex-direction:column;gap:1px}
+  .iw-grid span{font-size:10px;color:#93a29d}
+  .iw-grid b{font-size:12px;font-weight:650;color:#2b4039}
+  .iw-note{font-size:11px;color:#687b74;background:#f7faf9;border-radius:8px;padding:8px 9px;margin:0 0 9px;line-height:1.55}
+  .iw-foot{font-size:11px;color:#6a7d76;margin-bottom:6px}
+  .iw-link{font-size:11.5px;font-weight:600}
+
+  @media (max-width: 1100px){
+    .layout{grid-template-columns:1fr}
+    .map-panel,.table-panel{min-height:auto;max-height:none}
+    .map-box,#map{min-height:430px}
+    .table-panel{max-height:640px}
+  }
+  @media (max-width: 760px){
+    .topbar{padding:14px 14px 8px}
+    .brand h1{font-size:16px}
+    .stats{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 14px 10px}
+    .filters{padding:0 14px 12px}
+    .layout{padding:0 14px 14px}
+    .source-grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .stat b{font-size:22px}
+    .map-box,#map{min-height:360px}
+    footer{padding:0 14px 20px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">CD</div>
+    <div>
+      <h1>珠海 · 商住楼 / 独租一居室看板</h1>
+      <p>月租 ≤1200 佳（≤2000 放宽）· 可注册商住 LOFT 重点 · 保租房935元起 · 横琴/高新一免两减</p>
+    </div>
+  </div>
+  <div class="actions"><a class="btn" href="index.html">成都选址</a><a class="btn" href="chengdu-shangzhu.html">成都·住办</a><a class="btn" href="sanya.html">三亚</a><a class="btn" href="zhuhai.html">珠海</a><a class="btn" href="foshan.html">佛山</a><a class="btn" href="boao.html">博鳌</a>
+    <button class="btn primary" id="btnAdd">＋ 录入房源</button>
+    <button class="btn" id="btnKey">高德 Key</button>
+    <button class="btn" id="btnImport">导入 JSON</button>
+    <button class="btn" id="btnExport">导出 JSON</button>
+    <input type="file" id="fileImport" accept="application/json,.json" hidden />
+  </div>
+</header>
+
+<section class="stats" aria-label="概览">
+  <div class="stat"><span>候选房源</span><b id="statTotal">0</b><small>平台/官方挂牌</small></div>
+  <div class="stat"><span>预算内线索</span><b id="statBudget">0</b><small id="statBudgetSub">月租 ≤1200 元 · 含待确认</small></div>
+  <div class="stat"><span>官方来源</span><b id="statOfficial">0</b><small>政府公告 / 头部平台</small></div>
+  <div class="stat"><span>挂网中</span><b id="statActive">0</b><small>有效在挂</small></div>
+</section>
+
+<section class="filters" aria-label="筛选">
+  <div class="field grow">
+    <label for="fSearch">搜索</label>
+    <input id="fSearch" type="search" placeholder="名称、地址、来源、备注…" />
+  </div>
+  <div class="field">
+    <label for="fType">类型</label>
+    <select id="fType"><option value="">全部类型</option></select>
+  </div>
+  <div class="field">
+    <label for="fDistrict">区域</label>
+    <select id="fDistrict"><option value="">全部区域</option></select>
+  </div>
+  <div class="field">
+    <label for="fStatus">状态</label>
+    <select id="fStatus"><option value="">全部状态</option></select>
+  </div>
+  <label class="check"><input type="checkbox" id="fBudget" /> 仅 ≤1200/月</label>
+  <label class="check"><input type="checkbox" id="fSoftBudget" /> ≤2000/月（放宽）</label>
+  <label class="check"><input type="checkbox" id="fParking" /> 有停车</label>
+</section>
+
+<main class="layout">
+  <section class="panel map-panel">
+    <div class="panel-head">
+      <div>
+        <h2>地图</h2>
+        <p>点击标记 ↔ 表格行双向联动；<b>筛选时地图自动只显示并定位到匹配结果</b></p>
+      </div>
+      <span class="pill" id="locatedInfo">0 已定位</span>
+    </div>
+    <div class="map-box">
+      <div id="map"></div>
+      <div id="mapOverlay" class="map-overlay"></div>
+    </div>
+    <div class="map-hint" id="mapHint">筛选会同步隐藏并缩放到匹配结果；坐标为小区级近似定位；平台挂牌价需实地核验。</div>
+  </section>
+
+  <section class="panel table-panel">
+    <div class="panel-head">
+      <div>
+        <h2>候选房源</h2>
+        <p>按月租从低到高排序；行与地图标记双向联动</p>
+      </div>
+      <span class="pill" id="countPill">0 条</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>名称 / 来源</th>
+            <th>类型</th>
+            <th>面积</th>
+            <th>月租</th>
+            <th>区域</th>
+            <th>状态</th>
+            <th>住/注册</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="table-note">
+      提示：平台挂牌价需实地核验；『可注册』以挂牌描述为准，签约前核产权为商/办公用途（一址一照政策下须能出场地证明）；保租房需该区工作+社保/劳动合同，纯居住不能注册。
+    </div>
+  </section>
+</main>
+
+<footer>
+  <details class="sources"><summary>数据来源与合规说明（点击展开）</summary><div class="source-grid"><div><h4>一级来源（政府/国企）</h4><ul><li>珠海市保障性住房管理平台（住建局）房源库与配租公告</li><li>高新区/金湾区/斗门区政府网（一免两减、配租公告）、横琴合作区官网、万科泊寓官网</li></ul></div><div><h4>二级来源（平台挂牌·需实地核验）</h4><ul><li>贝壳/链家、58同城、安居客、房天下——挂牌价未实地核验</li><li>禁止渠道：小红书、闲鱼、抖音、中介引流帖（未使用）</li></ul></div></div><p class="tiny">保租房咨询：珠海市住房租赁有限公司 0756-6331410/6331420。高新区人才住房『一免两减』（首年免租、次年30%、第三年50%）走『珠海住无忧』小程序，本科即可，自主创业提供工商登记材料也符合智汇公馆申请条件。</p></details>
+  <p class="foot-note">珠海商住/一居看板 · 2026-12-18 · 平台挂牌需实地核验 · 保租房平台 bzxzf.zhszjj.com · 0756-6331410</p>
+</footer>
+
+<!-- Key modal -->
+<div class="modal" id="keyModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="keyModalTitle">
+    <div class="modal-head">
+      <h3 id="keyModalTitle">高德地图 Key</h3>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <ol class="steps">
+        <li>打开 <a href="https://lbs.amap.com/" target="_blank" rel="noopener">lbs.amap.com</a>（高德开放平台），注册并登录，完成开发者实名认证。</li>
+        <li>进入控制台 → 应用管理 → 创建新应用 → 添加 Key。</li>
+        <li>服务平台选择 <b>Web端（JS API）</b>，创建后会得到 Key 和「安全密钥」。</li>
+        <li>把 Key 与安全密钥填在下面；本页面只做本地展示，Key 不会上传。</li>
+      </ol>
+      <label class="key-field">Web端（JS API）Key
+        <input id="keyInput" type="text" autocomplete="off" placeholder="例如：2f8c…" />
+      </label>
+      <label class="key-field">安全密钥（jscode）
+        <input id="codeInput" type="text" autocomplete="off" placeholder="与 Key 配套的 securityJsCode" />
+      </label>
+      <div class="key-help">
+        控制台：<a href="https://console.amap.com/dev/key/app" target="_blank" rel="noopener">console.amap.com/dev/key/app</a> ·
+        文档：<a href="https://lbs.amap.com/api/javascript-api-v2/prerequisites" target="_blank" rel="noopener">JS API 2.0 准备</a>
+        <br />本地打开测试时，建议先不要在控制台设置域名白名单；如果设置了，需要加入你实际访问的域名。
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>取消</button>
+      <button class="btn primary" id="saveKey">保存并重载</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add listing modal -->
+<div class="modal" id="addModal" aria-hidden="true">
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="addModalTitle">
+    <div class="modal-head">
+      <h3 id="addModalTitle">录入房源</h3>
+      <button class="icon-btn" data-close aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="addForm">
+        <div class="form-grid">
+          <label class="full">名称 *
+            <input name="name" required placeholder="例如：XX园区 X 栋 X 层" />
+          </label>
+          <label>区域 / 区县
+            <input name="district" list="districtList" value="成都东部新区" />
+          </label>
+          <label>类型 *
+            <select name="type" required>
+              <option value="仓库">仓库</option>
+              <option value="车库/车位">车库 / 车位</option>
+              <option value="办公室/工作室">办公室 / 工作室</option>
+              <option value="园区/厂房">园区 / 厂房</option>
+              <option value="商铺">商铺</option>
+              <option value="商住公寓">商住公寓</option>
+              <option value="LOFT">LOFT</option>
+              <option value="一居室">一居室</option>
+              <option value="人才公寓/保租房">人才公寓 / 保租房</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label>面积（㎡）
+            <input name="area" type="number" min="0" step="0.01" placeholder="例如 80" />
+          </label>
+          <label>月租（元）
+            <input name="monthlyRent" type="number" min="0" step="0.01" placeholder="与年租二选一即可" />
+          </label>
+          <label>年租（元）
+            <input name="annualRent" type="number" min="0" step="0.01" placeholder="与月租二选一即可" />
+          </label>
+          <label>住/注册状态
+            <select name="registerStatus">
+              <option value="待核实">待核实</option>
+              <option value="可注册（待确认）">可注册（待确认）</option>
+              <option value="已确认可注册">已确认可注册</option>
+              <option value="商住可注册">商住可注册</option>
+              <option value="纯住宅（不可注册）">纯住宅（不可注册）</option>
+              <option value="不可注册">不可注册</option>
+            </select>
+          </label>
+          <label>停车
+            <select name="parking">
+              <option value="待核实">待核实</option>
+              <option value="有">有</option>
+              <option value="无">无</option>
+              <option value="路边/公共">路边 / 公共</option>
+            </select>
+          </label>
+          <label>挂牌状态
+            <select name="status">
+              <option value="在挂">在挂</option>
+              <option value="已截止">已截止</option>
+              <option value="已租/售">已租 / 售</option>
+              <option value="参考">参考</option>
+            </select>
+          </label>
+          <label>来源
+            <select name="source">
+              <option value="成都公共资源交易">成都公共资源交易</option>
+              <option value="成都农交所">成都农交所</option>
+              <option value="园区/管委会招商">园区 / 管委会招商</option>
+              <option value="58同城（手动浏览）">58同城（手动浏览）</option>
+              <option value="安居客（手动浏览）">安居客（手动浏览）</option>
+              <option value="其他平台（手动浏览）">其他平台（手动浏览）</option>
+              <option value="中介/朋友">中介 / 朋友</option>
+              <option value="其他">其他</option>
+            </select>
+          </label>
+          <label class="full">地址 *（用于地图定位）
+            <input name="address" required placeholder="尽量写到门牌号或园区楼栋" />
+          </label>
+          <label class="full">来源链接
+            <input name="sourceUrl" type="url" placeholder="https://…" />
+          </label>
+          <label>联系人
+            <input name="contact" />
+          </label>
+          <label>电话
+            <input name="phone" />
+          </label>
+          <label class="full">备注
+            <textarea name="notes" rows="2" placeholder="产权用途、是否可注册、停车、押付方式、截止时间…"></textarea>
+          </label>
+        </div>
+        <datalist id="districtList">
+          <option value="香洲区"></option>
+          <option value="横琴合作区"></option>
+          <option value="金湾区"></option>
+          <option value="斗门区"></option>
+          <option value="高新区"></option>
+          <option value="其他"></option>
+        </datalist>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close>取消</button>
+      <button class="btn primary" id="saveAdd">保存到本机</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   成都 · 工作室/仓库/车库选址看板  v0.1
+   - 单文件、本地优先；数据存 localStorage
+   - 高德 JS API 2.0：Key + securityJsCode 在页面内填写
+   ============================================================ */
+
+const APP_CONFIG = {
+  amapKey: "772ded388b0bd94eb027115ac9ca91d0",
+  amapSecurityCode: "00a9193bc04f902ac0e0428bab49aea3"
+};
+
+const LS_SETTINGS = "cityfinder.zhuhai.settings.v1";
+const LS_USER = "cityfinder.zhuhai.user.v1";
+const BUDGET = 14400;
+const SOFT_BUDGET = 24000;
+
+const TYPE_COLORS = {
+  "仓库": "#c96a08",
+  "车库/车位": "#7c3aed",
+  "办公室/工作室": "#2563eb",
+  "园区/厂房": "#1f7a5c",
+  "商铺": "#a45a05",
+  "商住公寓": "#0e7490",
+  "LOFT": "#be185d",
+  "一居室": "#15803d",
+  "人才公寓/保租房": "#6d28d9",
+  "其他": "#64748b"
+};
+const TYPE_CHARS = {
+  "仓库": "仓",
+  "车库/车位": "车",
+  "办公室/工作室": "办",
+  "园区/厂房": "园",
+  "商铺": "铺",
+  "商住公寓": "住",
+  "LOFT": "Lo",
+  "一居室": "居",
+  "人才公寓/保租房": "才",
+  "其他": "址"
+};
+
+/* ---------- 初始公开挂牌线索（均为公开公告摘录） ---------- */
+const SEED = [
+  {
+    "id": "zh1",
+    "name": "西江月 · 斗门白藤头",
+    "district": "斗门区",
+    "type": "一居室",
+    "area": 45,
+    "monthlyRent": 900,
+    "annualRent": 10800,
+    "address": "珠海市斗门区湖心路1008号",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "58同城（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.58.com/zufang/88795716256603x.shtml",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-12-18",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "45㎡ 精装 **900 元/月**，押一付一。斗门白藤头是珠海低价一居聚集地。",
+    "lng": 113.356288,
+    "lat": 22.152441
+  },
+  {
+    "id": "zh2",
+    "name": "蜗居公寓 · 香洲前山",
+    "district": "香洲区",
+    "type": "一居室",
+    "area": 32,
+    "monthlyRent": 650,
+    "annualRent": 7800,
+    "address": "珠海市香洲区前山片区",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "贝壳（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.zu.ke.com/zufang/qianshan/rco21f10050000003l0l2/",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-12-18",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "30-35㎡ 单间 **650-1150 元/月**，押一付一。香洲前山的低价单间。",
+    "lng": 113.525558,
+    "lat": 22.251493
+  },
+  {
+    "id": "zh3",
+    "name": "翰林金寓 · 金湾三灶（吉珠南门）",
+    "district": "金湾区",
+    "type": "一居室",
+    "area": 34.76,
+    "monthlyRent": 1000,
+    "annualRent": 12000,
+    "address": "珠海市金湾区三灶镇翰林金寓",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "房多多（平台挂牌·需实地核验）",
+    "sourceUrl": "https://m.qfang.com/zhuhai/rent/10094566",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-11-20",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "34.76㎡ 一室一厅精装 **1000 元/月**，近吉珠南门。",
+    "lng": 113.392412,
+    "lat": 22.045224
+  },
+  {
+    "id": "zh4",
+    "name": "泊寓（万科）横琴村屋改造店 · 官方渠道",
+    "district": "横琴合作区",
+    "type": "一居室",
+    "area": 26,
+    "monthlyRent": 969,
+    "annualRent": 11628,
+    "address": "珠海市横琴新区石山村泊寓横琴店",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "泊寓官网（一级半·官方渠道）",
+    "sourceUrl": "https://www.inboyu.com/zhuhai/house-type/list",
+    "contact": "泊寓横琴",
+    "phone": "0756-6847042",
+    "announcedAt": "2026-12",
+    "deadline": "常年招商",
+    "official": true,
+    "notes": "横琴村屋改造单间 15-36㎡ **609-1149 元/月起**，标准一房26㎡ **969 元/月**，押一付一。**横琴≤1200 的唯一官方渠道**（横琴市场化公寓普遍2000+）。电话 0756-6847042。",
+    "lng": 113.492723,
+    "lat": 22.133735
+  },
+  {
+    "id": "zh5",
+    "name": "美景花园独卫单间 · 拱北",
+    "district": "香洲区",
+    "type": "一居室",
+    "area": 26,
+    "monthlyRent": 1200,
+    "annualRent": 14400,
+    "address": "珠海市香洲区水湾路221号",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "58同城（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.58.com/hezu/89709528982619x.shtml",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-12-18",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "26㎡ 精装独卫单间 **1200 元/月**，押一付一，免管理费网费，拱北口岸生活圈。",
+    "lng": 113.56231,
+    "lat": 22.227647
+  },
+  {
+    "id": "zh6",
+    "name": "天地源上唐府（商业）复式单间 · 高新金鼎",
+    "district": "高新区",
+    "type": "商住公寓",
+    "area": 36,
+    "monthlyRent": 1330,
+    "annualRent": 15960,
+    "address": "珠海市高新区兴和西路26号",
+    "registerStatus": "商住可注册",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "安居客（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.zu.anjuke.com/fangyuan/4817371264802825",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-12-14",
+    "deadline": "以平台为准（付1押1+99元/月服务费）",
+    "official": false,
+    "notes": "36㎡ 复式单间 **1330 元/月**，商业性质（可商住），珠海北站400m，带健身房/会议室配套。注册需核产权。",
+    "lng": 113.553956,
+    "lat": 22.403794
+  },
+  {
+    "id": "zh7",
+    "name": "龙光玖龙湖（商住楼）复式 · 斗门白蕉",
+    "district": "斗门区",
+    "type": "商住公寓",
+    "area": 41.09,
+    "monthlyRent": 1200,
+    "annualRent": 14400,
+    "address": "珠海市斗门区龙德路32号",
+    "registerStatus": "商住可注册",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "安居客（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.zu.anjuke.com/fangyuan/4707272752014340?isauction=1&shangquan_id=10712",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-09-11",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "商住楼 复式2室 41.09㎡ **1200 元/月**，押二付一；同盘60.23㎡ 3室 1500。珠海可注册商住的入门价（注册属性需现场确认）。",
+    "lng": 113.296228,
+    "lat": 22.209134
+  },
+  {
+    "id": "zh8",
+    "name": "富元广场 LOFT（明写可注册执照）· 斗门白蕉",
+    "district": "斗门区",
+    "type": "LOFT",
+    "area": 45,
+    "monthlyRent": 1400,
+    "annualRent": 16800,
+    "address": "珠海市斗门区珠峰大道富元广场",
+    "registerStatus": "商住可注册",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "房天下（平台挂牌·需实地核验）",
+    "sourceUrl": "https://m.fang.com/zf/zh/1_50111446.html",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-09-27",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "★45㎡ 1室 LOFT **1400 元/月（包管理费、网费）**，挂牌原文『**可注册营业执照**』——珠海可注册最低价候选。押二付一。",
+    "lng": 113.316961,
+    "lat": 22.181648
+  },
+  {
+    "id": "zh9",
+    "name": "美吉丽鼎通国际 复式（可注册/商住两用）· 高新金鼎",
+    "district": "高新区",
+    "type": "LOFT",
+    "area": 59.5,
+    "monthlyRent": 1400,
+    "annualRent": 16800,
+    "address": "珠海市高新区金鼎金峰中路193号",
+    "registerStatus": "商住可注册",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "房多多/正顺好房（平台挂牌·需实地核验）",
+    "sourceUrl": "https://m.qfang.com/zhuhai/rent/10066638",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-08",
+    "deadline": "以平台为准（面议）",
+    "official": false,
+    "notes": "复式 59.5-62㎡ **1400 元/月**，标题明写『**精装复式公寓 可注册公司**』『可商住两用』——面积大价低。",
+    "lng": 113.538783,
+    "lat": 22.379564
+  },
+  {
+    "id": "zh10",
+    "name": "首开龙湖天钜（商住楼）· 高新金鼎",
+    "district": "高新区",
+    "type": "商住公寓",
+    "area": 38.86,
+    "monthlyRent": 1500,
+    "annualRent": 18000,
+    "address": "珠海市高新区金鼎首开龙湖天钜",
+    "registerStatus": "商住可注册",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "安居客（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.zu.anjuke.com/fangyuan/4862464309289989",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-12-02",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "商住楼 2室 38.86㎡ **1500 元/月**，付1押2。",
+    "lng": 113.53901,
+    "lat": 22.375795
+  },
+  {
+    "id": "zh11",
+    "name": "金奥园精装一居 · 高新金鼎",
+    "district": "高新区",
+    "type": "一居室",
+    "area": 45,
+    "monthlyRent": 1500,
+    "annualRent": 18000,
+    "address": "珠海市高新区金峰西路9号",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "58同城（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.58.com/zufang/88788397021915x.shtml",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-12-16",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "45㎡ 精装 **1500 元/月**，押二付一，高新金鼎生活圈。",
+    "lng": 113.520952,
+    "lat": 22.375411
+  },
+  {
+    "id": "zh12",
+    "name": "珠海奥园广场（商住楼·可注册）复式 · 香洲上冲",
+    "district": "香洲区",
+    "type": "LOFT",
+    "area": 40.67,
+    "monthlyRent": 1600,
+    "annualRent": 19200,
+    "address": "珠海市香洲区梅界路奥园广场",
+    "registerStatus": "商住可注册",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "安居客/58（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.zu.anjuke.com/fangyuan/4739853137142786",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-09-13",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "复式1房 40.67㎡ **1600 元/月**，挂牌原文『**公寓都可注册公司、办营业执照**』，4.6m 层高 LOFT；同盘2房 41.97㎡ 1900。香洲主城可注册最低价。",
+    "lng": 113.515895,
+    "lat": 22.281541
+  },
+  {
+    "id": "zh13",
+    "name": "龙光玖云著（商住两用可注册）· 香洲兰埔",
+    "district": "香洲区",
+    "type": "商住公寓",
+    "area": 37.85,
+    "monthlyRent": 2400,
+    "annualRent": 28800,
+    "address": "珠海市香洲区九洲大道西1045号",
+    "registerStatus": "商住可注册",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "58同城（平台挂牌·需实地核验）",
+    "sourceUrl": "https://zh.58.com/zufang/88737224295517x.shtml",
+    "contact": "",
+    "phone": "",
+    "announcedAt": "2026-12-18",
+    "deadline": "以平台为准",
+    "official": false,
+    "notes": "1室 37.85㎡ **2400 元/月**，标题『**商住两用可注册营业执照**』——超放宽线，主城可注册价位参考。",
+    "lng": 113.548068,
+    "lat": 22.236824
+  },
+  {
+    "id": "zh14",
+    "name": "惠景悦来新寓保租房（一房一厅945）· 高新",
+    "district": "高新区",
+    "type": "人才公寓/保租房",
+    "area": 40.28,
+    "monthlyRent": 945,
+    "annualRent": 11340,
+    "address": "珠海市高新区惠景悦来新寓",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "珠海市保障性住房管理平台（住建局·一级）",
+    "sourceUrl": "https://bzxzf.zhszjj.com/outerProjectbook/fwinfoView?id=61da5d50cc1b4526bd3b054937b181b9",
+    "contact": "市住房租赁公司",
+    "phone": "0756-6331410",
+    "announcedAt": "2026-12",
+    "deadline": "动态配租",
+    "official": true,
+    "notes": "★**40.28㎡ 一房一厅精装 945 元/月**——全市最低一房一厅档（保租房=市场价9折以下）。条件：年满16岁、本市无房+该区工作社保/劳动合同。纯居住不能注册。",
+    "lng": 113.533404,
+    "lat": 22.371893
+  },
+  {
+    "id": "zh15",
+    "name": "佳兆业金域都荟保租房（117套新开放）· 金湾",
+    "district": "金湾区",
+    "type": "人才公寓/保租房",
+    "area": 53.16,
+    "monthlyRent": 935.62,
+    "annualRent": 11227.44,
+    "address": "珠海市金湾区南水镇佳兆业金域都荟",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "珠海市保障性住房管理平台（住建局·一级）",
+    "sourceUrl": "https://bzxzf.zhszjj.com/outerProjectbook/fwinfoView?id=495571846e924cfe9165176d70e98ae5",
+    "contact": "金湾区住建",
+    "phone": "0756-7263363",
+    "announcedAt": "2026-11-23",
+    "deadline": "117套 2026-11-23 起开放申请",
+    "official": true,
+    "notes": "**53.16㎡ 一房一厅 935.62 元/月**（评估22元×80%=17.6元/㎡），117套新开放。条件：年满16岁、金湾/经开区单位劳动合同1年以上+连续3个月社保。纯居住不能注册。电话 0756-7263363。",
+    "lng": 113.209291,
+    "lat": 22.020415
+  },
+  {
+    "id": "zh16",
+    "name": "高新区人才住房『一免两减』（首年免租）",
+    "district": "高新区",
+    "type": "人才公寓/保租房",
+    "area": 41,
+    "monthlyRent": 0,
+    "annualRent": 0,
+    "address": "珠海市高新区唐家湾主园区",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "在挂",
+    "source": "高新区管委会（2026-11第二批配租公告·一级）",
+    "sourceUrl": "https://www.zhuhai-hitech.gov.cn/zhgxghj/gkmlpt/content/3/3959/post_3959263.html",
+    "contact": "高新区住建",
+    "phone": "以珠海住无忧小程序为准",
+    "announcedAt": "2026-11",
+    "deadline": "通道长期开放",
+    "official": true,
+    "notes": "★**首年免租、次年30%、第三年50%**：2025-08-01后新引进、在高新区企业就业、**本科及以上/中级职称/技师/港澳人才**即可。走『珠海住无忧』小程序。单价示例智汇公馆37元/㎡、惠景悦来30元/㎡。纯居住不能注册但**成本近乎为零**。",
+    "lng": 113.555318,
+    "lat": 22.371205
+  },
+  {
+    "id": "zh17",
+    "name": "智汇公馆保租房（自主创业可申请）· 高新",
+    "district": "高新区",
+    "type": "人才公寓/保租房",
+    "area": 41,
+    "monthlyRent": 1365,
+    "annualRent": 16380,
+    "address": "珠海市高新区智汇公馆",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "待确认",
+    "source": "珠海市保障性住房管理平台（分配方案·一级）",
+    "sourceUrl": "https://bzxzf.zhszjj.com/outerProjectbook/infoOpenZcfg?id=170ab40553a245c2903af5b920938798",
+    "contact": "市住房租赁公司",
+    "phone": "0756-6331410",
+    "announcedAt": "2026",
+    "deadline": "动态配租",
+    "official": true,
+    "notes": "596套，一房约41㎡ **33.3元/㎡≈1365 元/月**（市场9折）。条件：在高新区工作即可，**自主创业提供工商登记材料也符合**——对注册公司者友好。若叠加『一免两减』首年0元。纯居住不能注册。",
+    "lng": 113.547876,
+    "lat": 22.373979
+  },
+  {
+    "id": "zh18",
+    "name": "横琴『合寓』彩虹苑（国资平台）",
+    "district": "横琴合作区",
+    "type": "一居室",
+    "area": 30,
+    "monthlyRent": 1268,
+    "annualRent": 15216,
+    "address": "珠海市横琴新区彩虹苑",
+    "registerStatus": "纯住宅（不可注册）",
+    "parking": "待核实",
+    "status": "待确认",
+    "source": "横琴国资租房平台（官方）·珠海特区报",
+    "sourceUrl": "https://pub-zhtb.hizh.cn/s/202507/23/AP6880ddcee4b0f4cf84e3ab15.html",
+    "contact": "横琴国资『合』小程序",
+    "phone": "以平台为准",
+    "announcedAt": "2025-07",
+    "deadline": "动态配租",
+    "official": true,
+    "notes": "彩虹苑 **1268-3129 元/月**（国资平台直租）。横琴市场化公寓2000-5000，**≤1500 在横琴只能泊寓村屋或合寓低区**。条件：横琴社保+无自有产权房。纯居住不能注册。",
+    "lng": 113.540869,
+    "lat": 22.127831
+  }
+];
+
+/* ---------- state ---------- */
+const state = {
+  user: [],
+  records: [],
+  filtered: [],
+  map: null,
+  mapReady: false,
+  mapLoaded: false,
+  infoWindow: null,
+  geocoder: null,
+  markers: {},
+  coords: {},
+  selectedId: null,
+  filters: { q: "", type: "", district: "", status: "", budget: false, softBudget: false, parking: false },
+  geocoding: false,
+  pendingGeocode: [],
+  geoCache: {}
+};
+
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(v) {
+  return String(v == null ? "" : v).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+function numOrNull(v) {
+  if (v === null || v === undefined || v === "") return null;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+}
+function getAnnual(r) {
+  const a = numOrNull(r.annualRent);
+  if (a !== null) return a;
+  const m = numOrNull(r.monthlyRent);
+  return m === null ? null : m * 12;
+}
+function getMonthly(r) {
+  const m = numOrNull(r.monthlyRent);
+  if (m !== null) return m;
+  const a = numOrNull(r.annualRent);
+  return a === null ? null : a / 12;
+}
+function withinBudget(r) {
+  const a = getAnnual(r);
+  return a !== null && a <= BUDGET;
+}
+function withinSoftBudget(r) {
+  const a = getAnnual(r);
+  return a !== null && a <= SOFT_BUDGET;
+}
+function isOfficial(r) {
+  if (r.official === true) return true;
+  return /公共资源|农交所|园区|管委会|交易|政府|招商/.test(String(r.source || ""));
+}
+function fmtNum(n, digits) {
+  if (n === null || n === undefined || !Number.isFinite(Number(n))) return "—";
+  return Number(n).toLocaleString("zh-CN", { maximumFractionDigits: digits === undefined ? 0 : digits });
+}
+function fmtArea(a) {
+  if (a === null || a === undefined || a === "") return "—";
+  return fmtNum(a, 2) + "㎡";
+}
+function fmtAnnual(a) {
+  if (a === null || a === undefined) return "待询";
+  return "¥" + fmtNum(a, 0) + "/年";
+}
+function fmtMonthly(m) {
+  if (m === null || m === undefined) return "待询";
+  return "¥" + fmtNum(m, 0) + "/月";
+}
+function typeOf(r) { return r.type || "其他"; }
+function typeColor(t) { return TYPE_COLORS[t] || TYPE_COLORS["其他"]; }
+function typeChar(t) { return TYPE_CHARS[t] || "址"; }
+
+function typeBadge(r) {
+  const t = typeOf(r);
+  return `<span class="typebadge" style="--c:${typeColor(t)}">${escapeHtml(t)}</span>`;
+}
+function statusBadge(status) {
+  const cls = status === "在挂" ? "active"
+    : (status === "已截止" ? "expired"
+      : (status === "待确认" ? "pending" : "gray"));
+  return `<span class="status ${cls}">${escapeHtml(status || "—")}</span>`;
+}
+function verifyBadge(s, short) {
+  const text = s || "待核实";
+  let cls = "tag-gray";
+  let label = text;
+  if (text === "已确认可注册") cls = "tag-green";
+  else if (text === "可注册（待确认）") cls = "tag-orange";
+  else if (text === "不可注册") cls = "tag-red";
+  else if (text === "商住可注册") cls = "tag-green";
+  else if (text === "纯住宅（不可注册）") cls = "tag-red";
+  if (short) {
+    if (text === "已确认可注册") label = "可注册";
+    else if (text === "可注册（待确认）") label = "待确认";
+    else if (text === "纯住宅（不可注册）") label = "纯住宅";
+  }
+  return `<span class="tag ${cls}" title="${escapeHtml(text)}">${escapeHtml(label)}</span>`;
+}
+
+/* ---------- localStorage ---------- */
+function loadSettings() {
+  try { return JSON.parse(localStorage.getItem(LS_SETTINGS) || "{}") || {}; }
+  catch (e) { return {}; }
+}
+function loadUser() {
+  try {
+    const data = JSON.parse(localStorage.getItem(LS_USER) || "[]");
+    return Array.isArray(data) ? data.filter(Boolean) : [];
+  } catch (e) { return []; }
+}
+function saveUser() {
+  try { localStorage.setItem(LS_USER, JSON.stringify(state.user)); }
+  catch (e) { toast("本地存储失败，可能是浏览器限制"); }
+}
+
+/* ---------- stats / filters / table ---------- */
+function buildFilterOptions() {
+  fillSelect("fType", "全部类型", unique(state.records.map(r => r.type)));
+  fillSelect("fDistrict", "全部区域", unique(state.records.map(r => r.district)));
+  fillSelect("fStatus", "全部状态", unique(state.records.map(r => r.status)));
+}
+function unique(arr) {
+  return [...new Set(arr.filter(v => v !== null && v !== undefined && v !== ""))];
+}
+function fillSelect(id, allLabel, values) {
+  const el = $(id);
+  if (!el) return;
+  const current = el.value;
+  el.innerHTML = `<option value="">${escapeHtml(allLabel)}</option>` +
+    values.sort().map(v => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join("");
+  if ([...el.options].some(o => o.value === current)) el.value = current;
+}
+function applyFilters() {
+  const f = state.filters;
+  const q = f.q.trim().toLowerCase();
+  state.filtered = state.records.filter((r) => {
+    if (f.type && r.type !== f.type) return false;
+    if (f.district && r.district !== f.district) return false;
+    if (f.status && r.status !== f.status) return false;
+    if (f.budget && !withinBudget(r)) return false;
+    if (f.softBudget && !withinSoftBudget(r)) return false;
+    if (f.parking && r.parking !== "有") return false;
+    if (q) {
+      const hay = [r.name, r.address, r.district, r.type, r.source, r.notes, r.contact, r.phone]
+        .join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderStats() {
+  $("statTotal").textContent = state.records.length;
+  $("statBudget").textContent = state.records.filter(withinBudget).length;
+  const softCount = state.records.filter(withinSoftBudget).length;
+  $("statBudgetSub").textContent = `≤1200/月 最佳 · 放宽 ≤2000/月 共 ${softCount} 条`;
+  $("statOfficial").textContent = state.records.filter(isOfficial).length;
+  $("statActive").textContent = state.records.filter(r => r.status === "在挂").length;
+}
+function renderTable() {
+  const tbody = $("tbody");
+  const rows = state.filtered.slice().sort((a, b) => {
+    const av = getAnnual(a);
+    const bv = getAnnual(b);
+    return (av === null ? Infinity : av) - (bv === null ? Infinity : bv);
+  });
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="empty">没有匹配的房源。试试清空搜索/筛选条件，或点右上角「＋ 录入房源」。</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map((r) => {
+    const annual = getAnnual(r);
+    const selected = state.selectedId === r.id;
+    const tags = [];
+    if (withinBudget(r)) tags.push(`<span class="tag tag-green">≤1200/月</span>`);
+    if (isOfficial(r)) tags.push(`<span class="tag tag-blue" style="background:#eef4ff;color:#2b5bd7;border-color:#d4e2ff">官方来源</span>`);
+    if (r.status === "已截止") tags.push(`<span class="tag tag-red">已截止</span>`);
+    if (r.parking && r.parking !== "待核实") tags.push(`<span class="tag tag-gray">停车：${escapeHtml(r.parking)}</span>`);
+    return `<tr data-id="${escapeHtml(r.id)}" class="${selected ? "selected" : ""}">
+      <td>
+        <div class="row-title">${escapeHtml(r.name)}</div>
+        <div class="row-meta">${escapeHtml(r.source || "未注明来源")}${r.deadline ? " · 截止 " + escapeHtml(r.deadline) : ""}</div>
+        <div class="row-tags">${tags.join("")}</div>
+      </td>
+      <td>${typeBadge(r)}</td>
+      <td class="num">${escapeHtml(fmtArea(r.area))}</td>
+      <td class="num rent ${withinBudget(r) ? "within" : ""}">${annual === null ? '<span class="muted">待询</span>' : "¥" + fmtNum(getMonthly(r), 0) + "<small>/月</small>"}</td>
+      <td>${escapeHtml(String(r.district || "—").replace(/^成都/, ""))}</td>
+      <td>${statusBadge(r.status)}</td>
+      <td>${verifyBadge(r.registerStatus, true)}</td>
+    </tr>`;
+  }).join("");
+}
+function updateCounts() {
+  const total = state.records.length;
+  const shown = state.filtered.length;
+  $("countPill").textContent = shown === total ? `${total} 条` : `${shown} / ${total} 条`;
+}
+function updateLocatedInfo() {
+  const located = Object.keys(state.markers).length;
+  $("locatedInfo").textContent = `${located} / ${state.records.length} 已定位`;
+}
+
+function refreshAll() {
+  state.records = [...SEED, ...state.user];
+  applyFilters();
+  renderStats();
+  renderTable();
+  updateMarkerVisibility();
+  updateCounts();
+  updateLocatedInfo();
+}
+function refreshView() {
+  applyFilters();
+  if (state.selectedId && !state.filtered.some(r => r.id === state.selectedId)) {
+    state.selectedId = null;
+    if (state.infoWindow) state.infoWindow.close();
+    updateMarkerHighlight();
+  }
+  renderTable();
+  syncMapToFilter();
+  updateCounts();
+}
+
+let filterFitTimer = null;
+function syncMapToFilter() {
+  updateMarkerVisibility();
+  if (!state.mapReady) return;
+  clearTimeout(filterFitTimer);
+  // 防抖：输入搜索词时不至于每敲一个字就跳一次地图
+  filterFitTimer = setTimeout(() => {
+    const markers = state.filtered.map(r => state.markers[r.id]).filter(Boolean);
+    if (markers.length) {
+      state.map.setFitView(markers, true, [70, 50, 70, 60], 14);
+    }
+    const hint = $("mapHint");
+    if (hint) {
+      hint.textContent = state.filtered.length === state.records.length
+        ? "筛选会同步隐藏并缩放到匹配结果；坐标为小区级近似定位；平台挂牌价需实地核验。"
+        : `地图已同步筛选：显示 ${state.filtered.length} / ${state.records.length} 条（其余标记已隐藏）；清除筛选可恢复全部。`;
+    }
+  }, 420);
+}
+
+/* ---------- AMap ---------- */
+function setOverlay(html) {
+  const el = $("mapOverlay");
+  el.innerHTML = html;
+  el.classList.remove("hidden");
+}
+function hideOverlay() {
+  $("mapOverlay").classList.add("hidden");
+}
+function showKeyPrompt() {
+  setOverlay(`<div class="overlay-card">
+    <div class="overlay-icon">🗺️</div>
+    <h3>填写高德地图 Key</h3>
+    <p>本页需要 Web端（JS API）的 Key 和安全密钥，才能显示地图并做地址定位。</p>
+    <button class="btn primary" data-open-key>填写 Key</button>
+    <p class="tiny">Key 只保存在你的浏览器 localStorage，不会上传。</p>
+  </div>`);
+  const b = $("mapOverlay").querySelector("[data-open-key]");
+  if (b) b.addEventListener("click", openKeyModal);
+}
+function showMapError(msg) {
+  setOverlay(`<div class="overlay-card">
+    <div class="overlay-icon">⚠️</div>
+    <h3>地图未加载</h3>
+    <p>${escapeHtml(msg)}</p>
+    <button class="btn primary" data-open-key>检查 Key</button>
+    <p class="tiny">可先查看右侧表格；表格与筛选不依赖地图。</p>
+  </div>`);
+  const b = $("mapOverlay").querySelector("[data-open-key]");
+  if (b) b.addEventListener("click", openKeyModal);
+}
+function loadAmap(key, code) {
+  return new Promise((resolve, reject) => {
+    if (window.AMap && window.AMap.Map) return resolve();
+    window._AMapSecurityConfig = { securityJsCode: code || "" };
+    const s = document.createElement("script");
+    s.src = "https://webapi.amap.com/maps?v=2.0&key=" + encodeURIComponent(key) +
+      "&plugin=AMap.Geocoder,AMap.ToolBar,AMap.Scale";
+    s.async = true;
+    s.onload = () => (window.AMap && window.AMap.Map) ? resolve() : reject(new Error("AMap 未就绪"));
+    s.onerror = () => reject(new Error("高德脚本加载失败"));
+    document.head.appendChild(s);
+  });
+}
+async function startMap(key, code) {
+  setOverlay(`<div class="overlay-card"><div class="overlay-icon">🗺️</div><h3>地图加载中…</h3><p>首次加载高德 JS API，请稍候。</p></div>`);
+  try {
+    await loadAmap(key, code);
+    initMap();
+  } catch (e) {
+    showMapError("地图脚本加载失败。请检查网络、Key、安全密钥是否填写正确。");
+  }
+}
+function initMap() {
+  try {
+    state.map = new AMap.Map("map", {
+      zoom: 10,
+      center: [113.57, 22.27],
+      viewMode: "2D",
+      resizeEnable: true
+    });
+  } catch (e) {
+    showMapError("地图初始化失败：" + (e && e.message ? e.message : "未知错误"));
+    return;
+  }
+  state.mapReady = true;
+  state.infoWindow = new AMap.InfoWindow({
+    offset: new AMap.Pixel(0, -22),
+    closeWhenClickMap: true
+  });
+  state.geocoder = new AMap.Geocoder({ city: "珠海" });
+  try {
+    state.map.addControl(new AMap.Scale());
+    state.map.addControl(new AMap.ToolBar({ position: "RB" }));
+  } catch (e) { /* optional controls */ }
+
+  state.map.on("complete", () => {
+    state.mapLoaded = true;
+    hideOverlay();
+  });
+  setTimeout(() => {
+    if (!state.mapLoaded) {
+      showMapError("地图加载超时。请检查 Key / 安全密钥，或稍后刷新重试。");
+    }
+  }, 12000);
+
+  geocodeAndMark(state.records, true);
+}
+
+function geocodeAddress(address) {
+  if (state.geoCache[address]) return Promise.resolve(state.geoCache[address]);
+  return new Promise((resolve) => {
+    if (!state.geocoder || !address) return resolve(null);
+    let done = false;
+    const finish = (value) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      resolve(value);
+    };
+    const timer = setTimeout(() => finish(null), 5000);
+    state.geocoder.getLocation(address, (status, result) => {
+      if (status === "complete" && result && result.geocodes && result.geocodes.length) {
+        const loc = result.geocodes[0].location;
+        const pos = [loc.lng, loc.lat];
+        state.geoCache[address] = pos;
+        finish(pos);
+      } else {
+        finish(null);
+      }
+    });
+  });
+}
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+async function geocodeAndMark(records, fit) {
+  if (!state.map) return;
+  if (state.geocoding) {
+    state.pendingGeocode.push({ records, fit });
+    return;
+  }
+  state.geocoding = true;
+  try {
+    for (const r of records) {
+      if (state.markers[r.id]) continue;
+      let pos = state.coords[r.id];
+      if (!pos) {
+        if (r.lng !== undefined && r.lng !== null && r.lat !== undefined && r.lat !== null) {
+          pos = [Number(r.lng), Number(r.lat)];
+        } else if (r.address) {
+          // 最多重试一次，避免高德地理编码偶发限流/超时
+          for (let attempt = 0; attempt < 2 && !pos; attempt++) {
+            pos = await geocodeAddress(r.address);
+            if (!pos) await sleep(350);
+          }
+        }
+        if (pos) state.coords[r.id] = pos;
+      }
+      if (pos) createMarker(r);
+      updateLocatedInfo();
+      await sleep(250);
+    }
+    // 二次补漏：高德地理编码偶发限流时，利用后续成功结果/再试一次
+    const missing = records.filter(r => !state.markers[r.id]);
+    if (missing.length) {
+      await sleep(900);
+      for (const r of missing) {
+        if (state.markers[r.id]) continue;
+        let pos = state.coords[r.id] || state.geoCache[r.address] || null;
+        if (!pos && r.address) pos = await geocodeAddress(r.address);
+        if (pos) {
+          state.coords[r.id] = pos;
+          createMarker(r);
+        }
+        updateLocatedInfo();
+        await sleep(250);
+      }
+    }
+    if (fit) fitView();
+  } finally {
+    state.geocoding = false;
+    updateLocatedInfo();
+    updateMarkerVisibility();
+  }
+  if (state.pendingGeocode.length) {
+    const pending = state.pendingGeocode.splice(0);
+    for (const p of pending) {
+      await geocodeAndMark(p.records, p.fit);
+    }
+  }
+}
+function markerContent(r, selected) {
+  const color = typeColor(typeOf(r));
+  return `<div class="dot${selected ? " selected" : ""}" style="--pin:${color}" title="${escapeHtml(r.name)}">${escapeHtml(typeChar(typeOf(r)))}</div>`;
+}
+function markerPixelOffset(r) {
+  const key = (x) => x.cluster || x.address || x.id;
+  const same = state.records.filter(x => key(x) === key(r));
+  if (same.length <= 1) return new AMap.Pixel(0, 0);
+  const idx = same.findIndex(x => x.id === r.id);
+  return new AMap.Pixel((idx - (same.length - 1) / 2) * 30, 0);
+}
+function createMarker(r) {
+  const pos = state.coords[r.id];
+  if (!pos) return;
+  const marker = new AMap.Marker({
+    position: pos,
+    offset: markerPixelOffset(r),
+    content: markerContent(r, state.selectedId === r.id),
+    anchor: "center",
+    extData: { id: r.id },
+    zIndex: state.selectedId === r.id ? 300 : 100,
+    title: r.name
+  });
+  marker.on("click", () => selectRecord(r.id, true));
+  marker.setMap(state.map);
+  // 新建标记也要遵守当前筛选（比如地理编码完成时用户已勾了筛选条件）
+  if (state.filtered.some(x => x.id === r.id)) marker.show();
+  else marker.hide();
+  state.markers[r.id] = marker;
+}
+function updateMarkerVisibility() {
+  if (!state.map) return;
+  const shown = new Set(state.filtered.map(r => r.id));
+  Object.entries(state.markers).forEach(([id, marker]) => {
+    if (shown.has(id)) marker.show(); else marker.hide();
+  });
+}
+function updateMarkerHighlight() {
+  Object.entries(state.markers).forEach(([id, marker]) => {
+    const rec = state.records.find(r => r.id === id);
+    if (rec) marker.setContent(markerContent(rec, id === state.selectedId));
+    marker.setzIndex(id === state.selectedId ? 300 : 100);
+  });
+}
+function fitView() {
+  if (!state.map) return;
+  const markers = state.filtered.map(r => state.markers[r.id]).filter(Boolean);
+  if (markers.length) {
+    state.map.setFitView(markers, true, [70, 50, 70, 60], 14);
+  }
+}
+function selectRecord(id, fromMarker) {
+  const r = state.records.find(x => x.id === id);
+  if (!r) return;
+  state.selectedId = id;
+  document.querySelectorAll("#tbody tr").forEach(tr => {
+    tr.classList.toggle("selected", tr.dataset.id === id);
+  });
+  updateMarkerHighlight();
+  if (fromMarker) {
+    const tr = [...document.querySelectorAll("#tbody tr")].find(x => x.dataset.id === id);
+    if (tr) tr.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  const marker = state.markers[id];
+  if (state.mapReady && marker) {
+    state.map.setZoomAndCenter(Math.max(state.map.getZoom(), 14), marker.getPosition(), true);
+    state.infoWindow.setContent(infoHtml(r));
+    state.infoWindow.open(state.map, marker.getPosition());
+  } else if (!state.mapReady) {
+    toast("地图尚未加载：请先在右上角填写高德 Key");
+  } else {
+    toast("该房源尚未定位：请检查地址，或稍后重试");
+  }
+}
+function infoHtml(r) {
+  const annual = getAnnual(r);
+  const monthly = getMonthly(r);
+  const sourceLink = r.sourceUrl
+    ? `<a href="${escapeHtml(r.sourceUrl)}" target="_blank" rel="noopener">查看原始公告 ↗</a>`
+    : `<span class="muted">无来源链接</span>`;
+  const resultLink = r.resultUrl
+    ? ` · <a href="${escapeHtml(r.resultUrl)}" target="_blank" rel="noopener">结果公示 ↗</a>`
+    : "";
+  return `<div class="iw">
+    <div class="iw-badges">${typeBadge(r)}${statusBadge(r.status)}${withinBudget(r) ? '<span class="tag tag-green">≤1200/月</span>' : ""}${isOfficial(r) ? '<span class="tag tag-gray">官方来源</span>' : ""}</div>
+    <h3>${escapeHtml(r.name)}</h3>
+    <div class="iw-addr">${escapeHtml(r.address || "地址未填写")}</div>
+    <div class="iw-grid">
+      <div><span>年租</span><b>${escapeHtml(fmtAnnual(annual))}</b></div>
+      <div><span>月租</span><b>${escapeHtml(fmtMonthly(monthly))}</b></div>
+      <div><span>面积</span><b>${escapeHtml(fmtArea(r.area))}</b></div>
+      <div><span>停车</span><b>${escapeHtml(r.parking || "待核实")}</b></div>
+      <div><span>可注册</span><b>${escapeHtml(r.registerStatus || "待核实")}</b></div>
+      <div><span>截止</span><b>${escapeHtml(r.deadline || "—")}</b></div>
+    </div>
+    ${r.notes ? `<p class="iw-note">${escapeHtml(r.notes)}</p>` : ""}
+    <div class="iw-foot">${r.contact ? "联系人：" + escapeHtml(r.contact) + (r.phone ? " · " : "") : ""}${r.phone ? escapeHtml(r.phone) : ""}</div>
+    <div class="iw-link">${sourceLink}${resultLink}</div>
+  </div>`;
+}
+
+/* ---------- modals ---------- */
+function openModal(id) {
+  const el = $(id);
+  if (!el) return;
+  el.classList.add("open");
+  el.setAttribute("aria-hidden", "false");
+}
+function closeModal(id) {
+  const el = $(id);
+  if (!el) return;
+  el.classList.remove("open");
+  el.setAttribute("aria-hidden", "true");
+}
+function openKeyModal() {
+  const s = loadSettings();
+  $("keyInput").value = s.key || APP_CONFIG.amapKey || "";
+  $("codeInput").value = s.securityCode || APP_CONFIG.amapSecurityCode || "";
+  openModal("keyModal");
+}
+function openAddModal() {
+  $("addForm").reset();
+  const district = $("addForm").querySelector('[name="district"]');
+  if (district) district.value = "成都东部新区";
+  openModal("addModal");
+}
+
+/* ---------- toast ---------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
+/* ---------- add / import / export ---------- */
+function readForm() {
+  const form = $("addForm");
+  const fd = new FormData(form);
+  const obj = {};
+  fd.forEach((v, k) => { obj[k] = typeof v === "string" ? v.trim() : v; });
+  return obj;
+}
+function saveAdd() {
+  const d = readForm();
+  if (!d.name) return toast("请填写名称");
+  if (!d.address) return toast("请填写地址（用于地图定位）");
+  const monthly = numOrNull(d.monthlyRent);
+  const annual = numOrNull(d.annualRent);
+  if (monthly === null && annual === null) {
+    // allow 待询
+  }
+  const rec = {
+    id: "user-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+    name: d.name,
+    district: d.district || "成都东部新区",
+    type: d.type || "其他",
+    area: numOrNull(d.area),
+    monthlyRent: monthly,
+    annualRent: annual !== null ? annual : (monthly !== null ? monthly * 12 : null),
+    address: d.address,
+    registerStatus: d.registerStatus || "待核实",
+    parking: d.parking || "待核实",
+    status: d.status || "在挂",
+    source: d.source || "其他",
+    sourceUrl: d.sourceUrl || "",
+    contact: d.contact || "",
+    phone: d.phone || "",
+    announcedAt: "",
+    deadline: "",
+    official: isOfficial({ source: d.source }),
+    notes: d.notes || ""
+  };
+  state.user.push(rec);
+  saveUser();
+  buildFilterOptions();
+  refreshAll();
+  closeModal("addModal");
+  toast("已保存到本机（localStorage）");
+  if (state.mapReady) {
+    geocodeAndMark([rec], false).then(() => {
+      if (state.markers[rec.id]) selectRecord(rec.id, false);
+    });
+  }
+}
+function exportData() {
+  const records = [...SEED, ...state.user];
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    note: "成都工作室/仓库/车库选址看板导出；公开挂牌摘录，需电话核实。",
+    records
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const d = new Date();
+  const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  a.href = url;
+  a.download = `chengdu-studio-listings-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("已导出 JSON");
+}
+function importData(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.records) ? parsed.records : []);
+      const seen = new Set(state.records.map(r => (r.name || "") + "|" + (r.address || "")));
+      const additions = [];
+      arr.forEach((x) => {
+        if (!x || !x.name || !x.address) return;
+        const key = x.name + "|" + x.address;
+        if (seen.has(key)) return;
+        seen.add(key);
+        additions.push({
+          id: x.id || ("imp-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6)),
+          name: String(x.name),
+          district: x.district || "其他",
+          cluster: x.cluster || "",
+          type: x.type || "其他",
+          area: numOrNull(x.area),
+          monthlyRent: numOrNull(x.monthlyRent),
+          annualRent: numOrNull(x.annualRent),
+          address: String(x.address),
+          registerStatus: x.registerStatus || "待核实",
+          parking: x.parking || "待核实",
+          status: x.status || "参考",
+          source: x.source || "导入",
+          sourceUrl: x.sourceUrl || "",
+          resultUrl: x.resultUrl || "",
+          contact: x.contact || "",
+          phone: x.phone || "",
+          announcedAt: x.announcedAt || "",
+          deadline: x.deadline || "",
+          official: x.official === true,
+          notes: x.notes || ""
+        });
+      });
+      if (!additions.length) return toast("没有新的可导入记录（需要 name 和 address）");
+      state.user.push(...additions);
+      saveUser();
+      buildFilterOptions();
+      refreshAll();
+      if (state.mapReady) geocodeAndMark(additions, false);
+      toast(`已导入 ${additions.length} 条`);
+    } catch (e) {
+      toast("导入失败：JSON 格式不正确");
+    }
+    $("fileImport").value = "";
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+/* ---------- events ---------- */
+function bindEvents() {
+  $("btnKey").addEventListener("click", openKeyModal);
+  $("btnAdd").addEventListener("click", openAddModal);
+  $("btnExport").addEventListener("click", exportData);
+  $("btnImport").addEventListener("click", () => $("fileImport").click());
+  $("fileImport").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    if (f) importData(f);
+  });
+  $("saveKey").addEventListener("click", () => {
+    const key = $("keyInput").value.trim();
+    const code = $("codeInput").value.trim();
+    if (!key || !code) return toast("请同时填写 Key 和安全密钥");
+    localStorage.setItem(LS_SETTINGS, JSON.stringify({ key, securityCode: code }));
+    location.reload();
+  });
+  $("saveAdd").addEventListener("click", saveAdd);
+
+  $("fSearch").addEventListener("input", (e) => {
+    state.filters.q = e.target.value;
+    refreshView();
+  });
+  $("fType").addEventListener("change", (e) => { state.filters.type = e.target.value; refreshView(); });
+  $("fDistrict").addEventListener("change", (e) => { state.filters.district = e.target.value; refreshView(); });
+  $("fStatus").addEventListener("change", (e) => { state.filters.status = e.target.value; refreshView(); });
+  $("fBudget").addEventListener("change", (e) => { state.filters.budget = e.target.checked; refreshView(); });
+  $("fSoftBudget").addEventListener("change", (e) => { state.filters.softBudget = e.target.checked; refreshView(); });
+  $("fParking").addEventListener("change", (e) => { state.filters.parking = e.target.checked; refreshView(); });
+
+  $("tbody").addEventListener("click", (e) => {
+    const tr = e.target.closest("tr[data-id]");
+    if (!tr) return;
+    selectRecord(tr.dataset.id, false);
+  });
+
+  document.querySelectorAll("[data-close]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const modal = btn.closest(".modal");
+      if (modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+  });
+  document.querySelectorAll(".modal").forEach((modal) => {
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".modal.open").forEach((m) => {
+        m.classList.remove("open");
+        m.setAttribute("aria-hidden", "true");
+      });
+    }
+  });
+}
+
+/* ---------- init ---------- */
+function init() {
+  state.user = loadUser();
+  state.records = [...SEED, ...state.user];
+  buildFilterOptions();
+  refreshAll();
+  bindEvents();
+  const s = loadSettings();
+  const key = (s.key || APP_CONFIG.amapKey || "").trim();
+  const code = (s.securityCode || APP_CONFIG.amapSecurityCode || "").trim();
+  if (key && code) {
+    startMap(key, code);
+  } else {
+    showKeyPrompt();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>

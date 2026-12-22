@@ -81,6 +81,8 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
 <p><strong>台面必须做的三件事</strong>： 1. 四块 P1 的<strong>厚度必须一致</strong>（±0.05），否则展开后不平； 2. 每块 P1 的内缘开一个 <strong>26×4 的锁槽</strong>（距中心 90），供锁爪咬合； 3. 所有边 <strong>R3 起</strong>，外角 <strong>R20</strong>。</p>
 <h3>3.2 托盘组</h3>
 <div class="tw"><table><thead><tr><th>件号</th><th>名称</th><th>数量</th><th>材料</th><th>尺寸</th><th>工艺</th><th>关键公差</th></tr></thead><tbody><tr><td>T1</td><td>托盘体</td><td>1</td><td>6061-T6</td><td>220×220×36，四角 R18，内腔</td><td>CNC 铣内腔</td><td>内腔 ±0.1；四臂槽 45°±0.05°</td></tr><tr><td>T2</td><td>太阳轮</td><td>1</td><td>40Cr</td><td>m=1, z=35</td><td>滚齿 + 调质</td><td>7 级精度</td></tr><tr><td>T3</td><td>行星轮</td><td>4</td><td>40Cr</td><td>m=1, z=10</td><td>滚齿</td><td>7 级</td></tr><tr><td>T4</td><td>齿条</td><td>4</td><td>40Cr</td><td>m=1，L=180</td><td>插齿/滚齿</td><td>齿距累积 ≤0.03</td></tr><tr><td>T5</td><td>棘轮</td><td>1</td><td>65Mn</td><td>Ø90，90 齿</td><td>冲压</td><td>—</td></tr><tr><td>T6</td><td>棘爪</td><td>1</td><td>65Mn</td><td>—</td><td>冲压 + 热处理</td><td>弹力 3±0.5 N</td></tr><tr><td>T7</td><td>中心轴</td><td>1</td><td>304</td><td>Ø12×60</td><td>车</td><td>Ø12 h6</td></tr><tr><td>T8</td><td>旋钮</td><td>1</td><td>6061 + TPE 包胶</td><td>Ø48×12，全周 R4</td><td>CNC + 包胶</td><td>—</td></tr></tbody></table></div>
+<blockquote>T1 的俯视 + A–A 剖视补在 <strong>SN-T6-C-06</strong>（<code>drawings/svg_sheets.py</code> 的 <code>s6()</code>）。 外形、四角 R18、转环座 Ø184 与四臂槽方向已按现有口径落图； <strong>内腔/齿轮腔的深度与安装孔原文档没有定量，图中用虚线标明为待校核，不作为加工图。</strong></blockquote>
+<figure><img src="assets/SN-T6-C-06-托盘T1.png" alt="托盘 T1 俯视与 A–A 剖视（方案级）"><figcaption>托盘 T1 俯视与 A–A 剖视（方案级）</figcaption></figure>
 <h3>3.3 臂组</h3>
 <div class="tw"><table><thead><tr><th>件号</th><th>名称</th><th>数量</th><th>材料</th><th>尺寸</th><th>工艺</th><th>关键公差</th></tr></thead><tbody><tr><td>A1</td><td>外臂</td><td>4</td><td>6061 方管</td><td>46×26×2，L=150</td><td>型材切割 + 端头 R6</td><td>直线度 0.3/150</td></tr><tr><td>A2</td><td>内臂</td><td>4</td><td>6061 方管</td><td>36×18×2，L=150</td><td>同上</td><td>与外臂间隙 0.15–0.25</td></tr><tr><td>A3</td><td>臂端托板</td><td>4</td><td>6061</td><td>70×70×6，四角 R8</td><td>CNC</td><td>共面 ±0.05</td></tr><tr><td>A4</td><td>板固定螺钉</td><td>8</td><td>304</td><td>M5×12 蝶形</td><td>标准件</td><td>—</td></tr></tbody></table></div>
 <p><strong>四根 A3 必须共面 ±0.05</strong>，这是台面不翘的前提。</p>
@@ -120,6 +122,7 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
 <hr>
 <h2>7. 折叠腿（必需件）</h2>
 <p>900 台面在 250 宽的中岛上，左右各 325 悬臂，<strong>不配腿一定晃</strong>。</p>
+<blockquote><strong>2026-12-23 复核</strong>：已按本节参数做出第一版概念模型，见 <a href="13-折叠腿结构草案.md">13 折叠腿结构草案</a>。但 640 mm 与 §2 的 150 mm 底座高度、 以及 <a href="11-双杯托底座方案.md">11 §3</a> 的「中岛顶面≈650」高度估算不闭合； 另外“南北两侧向外 300”与“铰接于臂端托板（±275,±275）”也不能同时满足。 先实测地面高度并确认铰点，再定长度；<strong>不要按 640 下料</strong>。</blockquote>
 <div class="tw"><table><thead><tr><th>项</th><th>参数</th></tr></thead><tbody><tr><td>数量</td><td>2 条</td></tr><tr><td>位置</td><td>南北两侧板下方，向外 300 处</td></tr><tr><td>材料</td><td>6061 方管 20×20，长 640 可调 ±30</td></tr><tr><td>铰接</td><td>上端铰接于臂端托板</td></tr><tr><td>落地</td><td>M8 可调脚杯 + 硅胶垫</td></tr><tr><td>收纳</td><td>展开时向下摆 110°，过死点自锁；收拢时贴回板底</td></tr><tr><td>承载</td><td>单腿 ≥ 40 kg</td></tr><tr><td>外观</td><td>与臂同色，棱边 R3</td></tr></tbody></table></div>
 <hr>
 <h2>8. 装配工艺（工序卡）</h2>

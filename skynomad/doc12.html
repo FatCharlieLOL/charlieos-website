@@ -54,12 +54,13 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
   .noprint{display:none}
 }
 </style></head><body><div class="page" id="doc"><h1>12 · 3D 打印制作指南（杯托底座）</h1>
-<div class="tw"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>适用</td><td>SN-T6-C 双杯托底座（图 04 / 05）的<strong>杯托塞、下法兰、顶块、连杆</strong></td></tr><tr><td>打印机</td><td>拓竹 A1 mini / A1 / P1P / P1S / X1C 等消费级 FDM</td></tr><tr><td>版本</td><td>v1.0</td></tr><tr><td>日期</td><td>2026-12-15</td></tr><tr><td>前置</td><td><a href="11-双杯托底座方案.md">11 双杯托底座方案</a>　<a href="10-工程制造文件.md">10 工程制造文件</a></td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody><tr><td>适用</td><td>SN-T6-C 双杯托底座（图 04 / 05）的<strong>杯托塞组、旋钮、下法兰、连杆、立柱</strong></td></tr><tr><td>打印机</td><td>拓竹 A1 mini / A1 / P1P / P1S / X1C 等消费级 FDM</td></tr><tr><td>版本</td><td>v1.1</td></tr><tr><td>日期</td><td>2026-12-23</td></tr><tr><td>前置</td><td><a href="11-双杯托底座方案.md">11 双杯托底座方案</a>　<a href="10-工程制造文件.md">10 工程制造文件</a></td></tr></tbody></table></div>
 <blockquote><strong>一句话</strong>：<strong>接口件（塞、法兰、顶块）打印，承力主路（立柱、连杆）尽量买金属。</strong> 打印件夏天会蠕变，别让它在 60 ℃ 下长期受力。</blockquote>
+<blockquote><strong>v1.1 口径</strong>：尺寸与五金按 <a href="../print/README.md">print/README.md</a> 的 7 个 v2 STL 校准：顶块 <strong>20×20×16</strong>，连杆凸台 <strong>Ø80×14</strong>（本体 240×50×10，总高 24）；立柱连接用 M8×25 内六角螺栓。</blockquote>
 <hr>
 <h2>1. 适用机型与打印范围</h2>
 <div class="tw"><table><thead><tr><th>机型</th><th>成型体积</th><th>封闭</th><th>能打什么</th></tr></thead><tbody><tr><td>A1 mini</td><td>180×180×180</td><td>否</td><td>PETG / TPU</td></tr><tr><td>A1</td><td>256×256×256</td><td>否</td><td>PETG / TPU</td></tr><tr><td>P1P</td><td>256³</td><td>否（可加罩）</td><td>加罩后 ASA / ABS</td></tr><tr><td>P1S / X1C</td><td>256³</td><td>是</td><td>ASA / ABS / PA-CF</td></tr></tbody></table></div>
-<p>⚠️ <strong>A1 mini 打不了整根连杆</strong>：连杆 240×50，最小包围 205 &gt; 180。 两条路：① 换 A1/P1；② 连杆中段切开，两半搭接 + 2×M5 锁。</p>
+<p>⚠️ <strong>A1 mini 打不了整根连杆</strong>：连杆 STL 外包尺寸 <strong>240×80×24</strong>（本体 240×50×10，中央凸台 Ø80×14），放不进 180×180 热床。 两条路：① 换 A1/P1；② 连杆中段切开，两半搭接 + 2×M5 锁。</p>
 <hr>
 <h2>2. 材料选择</h2>
 <p>车内中岛暴晒可到 <strong>60–70 ℃</strong>，且桌板常常一挂就是几小时 → 考察的是<strong>长期静载下的蠕变</strong>，不是瞬时强度。</p>
@@ -70,18 +71,18 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
 <hr>
 <h2>3. 打印件 / 外购件清单</h2>
 <h3>3.1 打印</h3>
-<div class="tw"><table><thead><tr><th>件号</th><th>名称</th><th>数量</th><th>材料</th><th>备注</th></tr></thead><tbody><tr><td>B1</td><td>杯托塞锥壳</td><td>2</td><td>ASA / PETG</td><td>立着打</td></tr><tr><td>B1b</td><td>顶块</td><td>6</td><td><strong>TPU 95A</strong></td><td>接触杯托内壁，防滑不刮伤</td></tr><tr><td>B1c</td><td>锥形推块</td><td>2</td><td>PETG / 钢</td><td>可买</td></tr><tr><td>B3</td><td>下法兰</td><td>2</td><td>ASA / PETG</td><td>平放</td></tr><tr><td>B5</td><td>连杆</td><td>1</td><td>ASA（或 6061 外购）</td><td>躺平，100 % 填充</td></tr><tr><td>B4</td><td>立柱</td><td>2</td><td><strong>建议外购铝管</strong></td><td>打印须竖打并加铜螺母</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>件号</th><th>名称</th><th>数量</th><th>材料</th><th>STL 外包尺寸（mm）</th><th>备注</th></tr></thead><tbody><tr><td>B1</td><td>杯托塞壳体</td><td>2</td><td>ASA / PETG</td><td>Ø56×52</td><td>立着打；顶部 M8 过孔 Ø8.6</td></tr><tr><td>B1b</td><td>顶块</td><td>6</td><td><strong>TPU 95A</strong></td><td>20×20×16</td><td>内斜面 45°，外槽配 O 圈；每个壳体 3 件</td></tr><tr><td>B1c</td><td>锥形推块</td><td>2</td><td>ASA / PETG</td><td>Ø44×24</td><td>顶部压 M8 热熔螺母</td></tr><tr><td>B2</td><td>旋钮</td><td>2</td><td>ASA / PETG</td><td>Ø80×16</td><td>底面六角窝 13.2 A/F × 深 8，扣住 M8 螺栓头</td></tr><tr><td>B3</td><td>下法兰</td><td>2</td><td>ASA / PETG</td><td>Ø95×10</td><td>平放；底面 Ø14×6 沉孔、4×Ø12 硅胶窝</td></tr><tr><td>B5</td><td>连杆</td><td>1</td><td>ASA / PA-CF（或 6061 外购）</td><td>240×80×24</td><td>本体 240×50×10 + 中心凸台 Ø80×14；躺平，100 % 填充</td></tr><tr><td>B4</td><td>立柱</td><td>2</td><td><strong>建议外购铝管</strong></td><td>Ø40×50</td><td>两端压 M8 热熔螺母；打印件竖打</td></tr></tbody></table></div>
 <h3>3.2 外购</h3>
-<div class="tw"><table><thead><tr><th>件</th><th>规格</th><th>说明</th></tr></thead><tbody><tr><td>M8 螺杆</td><td>304，L=70</td><td>杯托塞涨紧</td></tr><tr><td>M8 螺柱 / 螺钉</td><td>304，L=20</td><td>连杆—立柱</td></tr><tr><td>热熔铜螺母</td><td>M5、M8</td><td>全部螺纹都用它</td></tr><tr><td>轴承</td><td>51105 + 6205</td><td>回转单元</td></tr><tr><td>硅胶垫</td><td>Ø12×2，60A</td><td>法兰底面</td></tr><tr><td>铝管</td><td>Ø40×2，L=50</td><td>立柱</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>件</th><th>规格</th><th>数量</th><th>用在哪</th></tr></thead><tbody><tr><td>六角头螺栓</td><td>M8×70，头 13 A/F</td><td>2</td><td>旋钮 → 壳体 → 锥形推块</td></tr><tr><td>热熔铜螺母</td><td>M8，外径约 9.6</td><td>6</td><td>锥形推块 ×2、立柱两端 ×4</td></tr><tr><td>热熔铜螺母</td><td>M5，外径约 6.4</td><td>4</td><td>连杆中心凸台</td></tr><tr><td>内六角螺栓</td><td>M8×25</td><td>2</td><td>立柱顶 → 连杆</td></tr><tr><td>内六角螺栓</td><td>M8×25</td><td>2</td><td>法兰底 → 立柱</td></tr><tr><td>内六角螺栓</td><td>M5×12</td><td>4</td><td>回转单元 → 连杆凸台</td></tr><tr><td>O 形圈</td><td>内径 56 × 线径 2</td><td>2</td><td>每组的 3 个顶块共用 1 圈，顶块复位</td></tr><tr><td>硅胶垫</td><td>Ø12×2，60A</td><td>8</td><td>法兰底面（4 窝 ×2 件）</td></tr><tr><td>轴承</td><td>51105 + 6205</td><td>各 1</td><td>回转单元</td></tr><tr><td>铝管</td><td>Ø40×2，L=50</td><td>2</td><td>立柱（推荐；也可按 07 STL 打印）</td></tr></tbody></table></div>
 <hr>
 <h2>4. 打印件设计要点</h2>
 <p>在原生图上必须改这几处，否则打出来不能用：</p>
-<div class="tw"><table><thead><tr><th>位置</th><th>改动</th><th>原因</th></tr></thead><tbody><tr><td>连杆中心凸台</td><td>底缘加 <strong>45° 倒角</strong></td><td>免支撑</td></tr><tr><td>连杆两端孔</td><td>改成<strong>热熔螺母沉孔</strong></td><td>打印螺纹必滑丝</td></tr><tr><td>杯托塞锥壳</td><td>内部开敞、侧壁 3 条导向槽，槽宽 +0.3</td><td>免支撑、顶块能滑</td></tr><tr><td>杯托塞锥壳</td><td>顶部 Ø8.6 通孔（M8 螺杆自由通过）</td><td>—</td></tr><tr><td>下法兰</td><td>底面留 4×Ø12 浅窝（深 1.2）嵌硅胶垫</td><td>粘接定位</td></tr><tr><td>所有水平孔</td><td>孔口加倒角 C0.5</td><td>免支撑、好穿螺栓</td></tr><tr><td>尖角</td><td>全部 R≥1</td><td>打印件尖角易裂</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>位置</th><th>改动</th><th>原因</th></tr></thead><tbody><tr><td>连杆中心凸台</td><td>Ø80×14，底缘加 <strong>45° 倒角</strong></td><td>与 v2 STL 一致，免支撑</td></tr><tr><td>连杆两端孔</td><td>Ø8.6 通孔 + Ø14×6 沉孔</td><td>M8×25 从连杆上方穿入立柱端的铜螺母，不在打印件上做螺纹</td></tr><tr><td>旋钮</td><td>底面六角窝 13.2 A/F × 深 8</td><td>扣住 M8×70 六角头</td></tr><tr><td>杯托塞壳体</td><td>顶部 Ø8.6 通孔（M8 螺杆自由通过）</td><td>—</td></tr><tr><td>杯托塞壳体</td><td>内部开敞；3×20×16 顶块行程窗 + 3×6×4 防转槽</td><td>免支撑、顶块能滑</td></tr><tr><td>顶块</td><td>20×20×16；内斜面 45°；外侧 O 圈槽 3.6×3.4</td><td>与锥块贴合，行程 16，适配 Ø56–88</td></tr><tr><td>下法兰</td><td>底面留 4×Ø12 浅窝（深 1.2）嵌硅胶垫</td><td>粘接定位</td></tr><tr><td>所有水平孔</td><td>孔口加倒角 C0.5</td><td>免支撑、好穿螺栓</td></tr><tr><td>尖角</td><td>全部 R≥1</td><td>打印件尖角易裂</td></tr></tbody></table></div>
 <p><strong>过盈配合</strong>：打印孔会缩 0.1–0.3，压铜螺母前先用废料打一个试孔。</p>
 <hr>
-<h2>5. 热熔螺母孔位表</h2>
-<blockquote>孔径 = 铜螺母实测外径 − 0.15（过盈）；埋深 = 螺母长度 + 1。</blockquote>
-<div class="tw"><table><thead><tr><th>位置</th><th>螺纹</th><th>打印孔径</th><th>埋深</th><th>数量</th></tr></thead><tbody><tr><td>连杆两端（接立柱）</td><td>M8</td><td><strong>Ø9.8 ±0.1</strong></td><td>14</td><td>2</td></tr><tr><td>连杆中心凸台（接回转单元）</td><td>M5</td><td><strong>Ø6.6 ±0.1</strong></td><td>10</td><td>4</td></tr><tr><td>下法兰（接立柱）</td><td>M8</td><td>Ø9.8</td><td>14</td><td>2</td></tr><tr><td>杯托塞顶（锁紧环）</td><td>M8 通孔</td><td>Ø8.6</td><td>通</td><td>2</td></tr><tr><td>顶块固定（备用）</td><td>M3</td><td>Ø3.2</td><td>通</td><td>6</td></tr></tbody></table></div>
+<h2>5. 热熔螺母与沉孔</h2>
+<blockquote>只有下列三处压热熔铜螺母：<strong>锥形推块 M8、立柱两端 M8、连杆凸台 M5</strong>。 连杆两端与下法兰的 M8 是<strong>通孔 + 沉孔</strong>（螺栓从外侧穿入立柱端的铜螺母），不要在打印件上做螺纹。 孔径 = 铜螺母实测外径 − 0.15（过盈）；埋深 = 螺母长度 + 1。</blockquote>
+<div class="tw"><table><thead><tr><th>位置</th><th>螺纹 / 用途</th><th>打印孔</th><th>深度</th><th>数量</th></tr></thead><tbody><tr><td>锥形推块顶部</td><td>M8 热熔螺母</td><td><strong>Ø9.8 ±0.1</strong></td><td>12</td><td>2</td></tr><tr><td>立柱两端</td><td>M8 热熔螺母</td><td><strong>Ø9.8 ±0.1</strong></td><td>12</td><td>4</td></tr><tr><td>连杆中心凸台顶面</td><td>M5 热熔螺母</td><td><strong>Ø6.6 ±0.1</strong></td><td>8</td><td>4</td></tr><tr><td>连杆两端</td><td>M8 过孔 + 沉孔</td><td>Ø8.6 通孔；沉孔 Ø14×6</td><td>6</td><td>2</td></tr><tr><td>下法兰底面</td><td>M8 过孔 + 沉孔</td><td>Ø8.6 通孔；沉孔 Ø14×6</td><td>6</td><td>2</td></tr><tr><td>杯托塞壳体顶盖</td><td>M8 过孔</td><td>Ø8.6</td><td>通</td><td>2</td></tr></tbody></table></div>
 <p><strong>压入</strong>：烙铁 220–240 ℃，垂直压到底，溢料趁热抹平；压完自然冷却 5 分钟再拧。</p>
 <hr>
 <h2>6. 切片参数（Bambu Studio）</h2>
@@ -90,7 +91,7 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
 <h3>6.2 按材料</h3>
 <div class="tw"><table><thead><tr><th>参数</th><th>PETG</th><th>ASA</th></tr></thead><tbody><tr><td>喷嘴</td><td>245 ℃</td><td>260 ℃</td></tr><tr><td>热床</td><td>80 ℃</td><td>100 ℃</td></tr><tr><td>风扇</td><td>30–40 %</td><td><strong>0–20 %</strong></td></tr><tr><td>封闭仓</td><td>—</td><td><strong>必须</strong></td></tr><tr><td>底板</td><td>纹理 PEI</td><td>纹理 PEI + 胶棒</td></tr><tr><td>裙边</td><td>可选</td><td><strong>5 mm 裙边</strong></td></tr><tr><td>干燥</td><td>65 ℃×4 h</td><td>80 ℃×4 h</td></tr></tbody></table></div>
 <h3>6.3 摆放方向（决定强度，别搞反）</h3>
-<div class="tw"><table><thead><tr><th>件</th><th>朝向</th><th>为什么</th></tr></thead><tbody><tr><td>杯托塞锥壳</td><td><strong>轴向垂直</strong>，锥口朝下</td><td>涨紧时环向应力在层内</td></tr><tr><td>下法兰</td><td>平放</td><td>受压</td></tr><tr><td>连杆</td><td><strong>躺平</strong>，长度在 XY</td><td>弯曲应力沿长度 = 层内</td></tr><tr><td>立柱（若打印）</td><td>竖打</td><td>弯矩在层内</td></tr><tr><td>顶块</td><td>平放</td><td>受压</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>件</th><th>朝向</th><th>为什么</th></tr></thead><tbody><tr><td>杯托塞壳体</td><td><strong>轴向垂直</strong>，开口朝下</td><td>涨紧时环向应力在层内</td></tr><tr><td>下法兰</td><td>平放</td><td>受压</td></tr><tr><td>连杆</td><td><strong>躺平</strong>，长度在 XY</td><td>弯曲应力沿长度 = 层内</td></tr><tr><td>立柱（若打印）</td><td>竖打</td><td>弯矩在层内</td></tr><tr><td>顶块</td><td>平放</td><td>受压</td></tr></tbody></table></div>
 <blockquote><strong>铁律</strong>：受力方向一定不能和层间方向垂直。垂直就断。</blockquote>
 <hr>
 <h2>7. 打印后处理</h2>
@@ -101,10 +102,10 @@ figcaption{font-size:12px;color:var(--sub);margin-top:8px}
 <blockquote><strong>第 1 项最关键</strong>。PETG 件不过这一关就换 ASA。</blockquote>
 <hr>
 <h2>9. 装配顺序</h2>
-<p>① 热熔螺母 → ② 杯托塞塞入两个杯托、拧滚花环胀紧 → ③ 下法兰压上 → ④ 立柱旋入 → ⑤ 连杆套上、M8 锁紧 → ⑥ 回转单元 + 托盘 → ⑦ 台面。</p>
+<ol><li><code>03</code> 顶部压 M8 热熔螺母；<code>07</code> 两端各压一颗 M8；<code>06</code> 凸台压 4×M5。</li><li><code>02</code> 三个顶块装进 <code>01</code> 的三个侧窗；每组把 1 个 O 圈套在三个顶块的外槽里。</li><li><code>03</code> 从壳体底部放进内腔，顶块内斜面贴住锥面。</li><li>M8×70 从壳体顶部穿下，拧进锥形推块；把 <code>04</code> 旋钮扣到螺栓头上（六角窝）。</li><li>壳体塞进杯托，转旋钮 → 顶块外伸张紧；另一杯托照做。</li><li><code>05</code> 法兰压在中岛面，M8×25 从法兰底面穿过拧进 <code>07</code> 立柱。</li><li><code>06</code> 连杆套上两根立柱，M8×25 从连杆上方穿过沉孔锁紧。</li></ol>
 <hr>
 <h2>10. 常见失败与对策</h2>
-<div class="tw"><table><thead><tr><th>症状</th><th>原因</th><th>对策</th></tr></thead><tbody><tr><td>铜螺母转圈</td><td>孔大 / 温度低</td><td>孔径减 0.2，烙铁升 10 ℃</td></tr><tr><td>塞子拧紧后裂</td><td>环向层间受拉</td><td>锥壳立着打，墙加到 6 圈</td></tr><tr><td>连杆夏天变弯</td><td>PETG 蠕变</td><td>换 ASA 或买 6061</td></tr><tr><td>顶块刮伤杯托</td><td>TPU 太硬 / 有毛刺</td><td>95A、去毛刺、加硅胶垫</td></tr><tr><td>打印孔插不进螺栓</td><td>收缩</td><td>孔加 0.2 余量，或后扩</td></tr><tr><td>法兰翘边</td><td>ASA 收缩</td><td>裙边、封闭、慢风扇</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>症状</th><th>原因</th><th>对策</th></tr></thead><tbody><tr><td>铜螺母转圈</td><td>孔大 / 温度低</td><td>孔径减 0.2，烙铁升 10 ℃</td></tr><tr><td>塞子拧紧后裂</td><td>环向层间受拉</td><td>壳体立着打，墙加到 6 圈</td></tr><tr><td>连杆夏天变弯</td><td>PETG 蠕变</td><td>换 ASA 或买 6061</td></tr><tr><td>顶块刮伤杯托</td><td>TPU 太硬 / 有毛刺</td><td>95A、去毛刺、加硅胶垫</td></tr><tr><td>打印孔插不进螺栓</td><td>收缩</td><td>孔加 0.2 余量，或后扩</td></tr><tr><td>法兰翘边</td><td>ASA 收缩</td><td>裙边、封闭、慢风扇</td></tr></tbody></table></div>
 <hr>
 <h2>11. 边界</h2>
 <ul><li>本文件<strong>不改变</strong>结构承载验算（见 <a href="11-双杯托底座方案.md">11 号文件 §5</a>），只解决「怎么造出来」。</li><li>打印件在 70 ℃ 下的长期强度<strong>低于</strong>铝件，<strong>不要</strong>用它替代折叠腿。</li><li>暴晒后若发现桌面下垂，先查打印件蠕变，再查齿轮。</li></ul></div></body></html>

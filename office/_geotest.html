@@ -17,7 +17,7 @@
     window._AMapSecurityConfig = { securityJsCode: cfg.amapSecurityCode };
     await new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "https://webapi.amap.com/maps?v=2.0&key=" + encodeURIComponent(cfg.amapKey) + "&plugin=AMap.Geocoder";
+      script.src = "https://webapi.amap.com/maps?v=2.0&key=" + encodeURIComponent(cfg.amapKey) + "&plugin=AMap.Geocoder,AMap.PlaceSearch";
       script.onload = resolve;
       script.onerror = () => reject(new Error("AMap script error"));
       document.head.appendChild(script);
@@ -80,8 +80,38 @@
       results.push({ id: q.id, label: q.label, address: q.address, result });
       await new Promise((resolve) => setTimeout(resolve, 350));
     }
-    out.textContent = JSON.stringify(results, null, 2);
-    document.title = "geotest DONE " + results.length;
+    const poiResults = [];
+    if (window.AMap && AMap.PlaceSearch) {
+      const placeSearch = new AMap.PlaceSearch({ city: "成都", pageSize: 8, extensions: "all" });
+      for (const keyword of ["家乐福 双桥子", "苏宁易购 双桥子", "双桥子 停车楼", "家乐福双桥子店停车场"]) {
+        const result = await new Promise((resolve) => {
+          const timer = setTimeout(() => resolve({ status: "timeout" }), 9000);
+          placeSearch.search(keyword, (status, result) => {
+            clearTimeout(timer);
+            if (status === "complete" && result && result.poiList) {
+              resolve({
+                status,
+                count: result.poiList.count,
+                pois: result.poiList.pois.slice(0, 8).map((p) => ({
+                  name: p.name,
+                  address: p.address,
+                  lng: p.location && p.location.lng,
+                  lat: p.location && p.location.lat,
+                  type: p.type,
+                  distance: p.distance
+                }))
+              });
+            } else {
+              resolve({ status, info: result && result.info });
+            }
+          });
+        });
+        poiResults.push({ keyword, result });
+        await new Promise((resolve) => setTimeout(resolve, 350));
+      }
+    }
+    out.textContent = JSON.stringify({ geocode: results, poi: poiResults }, null, 2);
+    document.title = "geotest DONE " + results.length + " / poi " + poiResults.length;
   } catch (error) {
     out.textContent = "ERROR: " + (error && error.stack ? error.stack : String(error));
     document.title = "geotest ERROR";
